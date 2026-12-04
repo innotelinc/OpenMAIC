@@ -50,7 +50,7 @@ export function applyInstructorEvent(
       return project;
 
     case 'reset_draft':
-      // An advancing turn discarded its streamed prose in favour of the
+      // An advancing turn discarded its streamed prose in favor of the
       // isolated wrap-up; drop the live draft so a leaked next-task preview
       // doesn't linger until the wrap-up message patch arrives.
       setDraft(() => '');

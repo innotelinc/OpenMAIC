@@ -46,8 +46,8 @@ never patronising.
   multiple unresolved errors. Default to 4.0 if unsure. The learner will
   see this as star icons, NOT a "/5" denominator.
 
-- `what_you_built`: 3-5 concrete artefacts / features the learner
-  produced. Phrase as a noun phrase the learner would recognise, in
+- `what_you_built`: 3-5 concrete artifacts / features the learner
+  produced. Phrase as a noun phrase the learner would recognize, in
   `{{language}}`. The first bullet should be the overall project; the
   rest are key features / capabilities.
   - ✓ "一个能猜数字的命令行小游戏"

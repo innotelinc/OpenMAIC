@@ -452,7 +452,7 @@ describe('PBL v2 Planner — scenario completion gate (no LLM needed)', () => {
     const p = scenarioProject();
     const roundTripped = JSON.parse(JSON.stringify(p)) as PBLProjectV2;
     expect(roundTripped).toEqual(p);
-    // And it is still recognised as a valid v2 project + still coherent.
+    // And it is still recognized as a valid v2 project + still coherent.
     expect(plannerCompletionGaps(roundTripped, { scenarioRoleplay: true })).toEqual([]);
   });
 });
@@ -461,7 +461,7 @@ describe('PBL v2 Planner — targetLanguage overrides detection (UI locale path)
   it('Planner uses targetLanguage when present, ignoring outline content', async () => {
     // Outline content is in English (LeetCode/CSV style) but the
     // user explicitly chose zh-CN in the UI switcher. The Planner
-    // MUST honour the UI choice — this is the regression we fixed.
+    // MUST honor the UI choice — this is the regression we fixed.
     const outline: SceneOutline = {
       id: 'o',
       type: 'pbl',

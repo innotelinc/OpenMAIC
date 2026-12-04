@@ -9,7 +9,7 @@
  * the adapter will accept, and vice versa.
  *
  * Workflow files live flat in the Next.js `public/` directory and are
- * recognised by filename: must end in `.json` and either start with
+ * recognized by filename: must end in `.json` and either start with
  * "comfyui" or contain "workflow" (case-insensitive).
  *
  * IMPORTANT: this module is reachable from client bundles (imported by

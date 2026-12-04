@@ -101,7 +101,7 @@ vi.mock('@/lib/server/agent-runtime/owner-scoped-documents', () => ({
   getBackgroundDocumentStore: mocks.getOwnerScopedDocumentStore,
 }));
 
-// Skills are orthogonal to the behaviour under test; pin the runner to a
+// Skills are orthogonal to the behavior under test; pin the runner to a
 // deployment with NO installed skills so no user-skill store is touched.
 vi.mock('@/lib/server/agent-runtime/skills', async (importActual) => {
   const actual = await importActual<typeof import('@/lib/server/agent-runtime/skills')>();

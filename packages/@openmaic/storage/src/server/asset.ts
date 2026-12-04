@@ -484,7 +484,7 @@ function servedLabel(
  * degrading into a 500 in those hosts, which is the difference between a
  * client that stops and a client that retries a paid operation forever.
  *
- * Only these declared asset codes are recognised, as a fallback after the
+ * Only these declared asset codes are recognized, as a fallback after the
  * class check, so nothing else can dress itself up as a contract error by accident:
  * a PostgreSQL error's `code` is a SQLSTATE, and no SQLSTATE spells
  * `ASSET_NOT_FOUND`.

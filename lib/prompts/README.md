@@ -72,7 +72,7 @@ interpolate('hello {{missing}}', {}) === 'hello {{missing}}'
 ```
 
 This is intentional for partial-render scenarios but means a typo in a
-placeholder name ships literal `{{…}}` text to the LLM. Defence:
+placeholder name ships literal `{{…}}` text to the LLM. Defense:
 
 - `tests/prompts/templates.test.ts` lints placeholder naming in the app
   templates. Rendered-prompt tests assert that no `{{…}}` tokens survive, for
@@ -92,7 +92,7 @@ The cheapest feedback loop is the template smoke suite:
 pnpm test tests/prompts
 ```
 
-For end-to-end classroom behaviour, use the whiteboard eval harness on one
+For end-to-end classroom behavior, use the whiteboard eval harness on one
 scenario. It sends each scripted user turn to `/api/chat/pi`, which runs the Pi
 director with the default legacy child, so start the server with the native
 child runtime explicitly off:

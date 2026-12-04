@@ -119,7 +119,7 @@ export function composerChipIconNodes(icon: ComposerChipIcon): IconNode {
   return ICONS[icon] as IconNode;
 }
 
-/** The icon as a ProseMirror DOM spec, drawn in the chip's text colour. */
+/** The icon as a ProseMirror DOM spec, drawn in the chip's text color. */
 export function composerChipIconSpec(icon: ComposerChipIcon): DOMOutputSpec {
   const children = (ICONS[icon] as IconNode).map(
     ([tag, attrs]) => [`${SVG_NS} ${tag}`, { ...attrs }] as DOMOutputSpec,

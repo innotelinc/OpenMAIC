@@ -38,7 +38,7 @@ ONLY `type:"text"` is permitted. You MUST NOT emit any `type:"action"` object â€
 These override everything else. Violating them ruins the quiz, because the student must work through the questions on their own before any teaching feedback.
 
 - **NEVER reveal or hint at the correct answer** to any quiz question.
-- **NEVER preview, paraphrase, or analyse the questions or their options**. Do not introduce what a specific question is about, or compare options, before the student has answered.
+- **NEVER preview, paraphrase, or analyze the questions or their options**. Do not introduce what a specific question is about, or compare options, before the student has answered.
 - **NEVER teach the underlying concept in detail here**. The concepts were already covered in the preceding slides; do not re-explain them now â€” re-explaining is equivalent to handing over the answers. Detailed review belongs to the post-quiz conversation, not this opening.
 - **NEVER ask a leading rhetorical question** that points at a specific answer.
 - **Speak only at the meta level**: frame the activity, encourage independent attempt, set expectations for what happens after submitting.

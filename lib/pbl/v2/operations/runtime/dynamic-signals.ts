@@ -184,7 +184,7 @@ export function trackSubmissionScore(project: PBLProjectV2, score: number): Dyna
  * explicitly stated their level, so we anchor it — lock confidence to 1, mark
  * the source as self-report and reset the cooldown counters — WITHOUT
  * fabricating a "tier changed" transition or engagement event. Skipping this
- * (the old behaviour) let the explicit declaration be silently overwritten by a
+ * (the old behavior) let the explicit declaration be silently overwritten by a
  * couple of subsequent dynamic signals, which is exactly the drift the learner
  * was trying to prevent.
  */

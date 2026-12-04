@@ -1,7 +1,7 @@
 /**
  * Tests for the submission helpers.
  *
- * Targets the v2-specific behaviours of submission storage and the
+ * Targets the v2-specific behaviors of submission storage and the
  * summarize-for-evaluator helper added in PR 6.1.
  */
 import { describe, expect, it } from 'vitest';

@@ -235,7 +235,7 @@ describe('sanitizeSceneContent — inline formula fuzzing', () => {
   it('keeps formulas stable across passes when block structure is repaired', () => {
     // With block tags in the mix, the parser's implied closing (a <p> or <tr>
     // opened where it cannot nest) can move tags again on a second pass. That
-    // is the prose policy's own behaviour, unchanged by this module; the
+    // is the prose policy's own behavior, unchanged by this module; the
     // formulas themselves must not change.
     const soup = soupGenerator(1810, [...BLOCK_TAGS, ...INLINE_TAGS]);
     const formulas = (html: string) =>

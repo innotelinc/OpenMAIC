@@ -182,7 +182,7 @@ function neutralizeSkillEnvelopeClose(body: string): string {
 }
 
 /**
- * The de-prioritisation preamble user-authored skill text is wrapped in, and
+ * The de-prioritization preamble user-authored skill text is wrapped in, and
  * the fence that bounds the text.
  *
  * This is a SECURITY BOUNDARY: a user-controlled skill body must never read as
@@ -373,7 +373,7 @@ export async function findSkill(
  * draft and that is all a skill is on the wire. Nothing parses it for the agent
  * (skills are listed in the system prompt and opened with pi's native `read`),
  * so this exists for ONE reason: the session's `skillId` still feeds the
- * outline-constraint pointer, so the server recognises the structure in the
+ * outline-constraint pointer, so the server recognizes the structure in the
  * text instead.
  *
  * ONLY THE LEADING HANDLE, and only one. A message may mention several skills —
@@ -401,7 +401,7 @@ export function leadingSkillHandle(prompt: string): string | null {
  *
  * Token boundaries come from the composer's own definition
  * (`lib/workbench/composer-tokens`), and a handle is what the composer paints a
- * pill around (`skillHandleName`), so the server recognises exactly the runs of
+ * pill around (`skillHandleName`), so the server recognizes exactly the runs of
  * text the user saw highlighted — no second, drifting definition of "a handle".
  *
  * Forgiving in the same way every other handle reader here is: an unknown handle

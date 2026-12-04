@@ -29,7 +29,7 @@ const TYPES: { type: QuizQuestionType; labelKey: string; Icon: LucideIcon; tint:
 
 /**
  * Popover body for the inline "Add question" button — a small menu of the
- * three question types, each with its accent colour. Each entry appends a blank
+ * three question types, each with its accent color. Each entry appends a blank
  * question of that type (one undo step) and closes the popover via Radix's
  * PopoverClose.
  */

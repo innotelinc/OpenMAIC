@@ -140,7 +140,7 @@ export interface PBLScenarioActGoals {
     /** The authored `successWhen` text — what this beat asked the learner to
      *  do, shown read-only ("this act's goal"). NOT the internal tag. */
     goal: string;
-    /** The single skill this beat practised (from the beat's `skillFocus`),
+    /** The single skill this beat practiced (from the beat's `skillFocus`),
      *  surfaced as a small label next to the goal. Undefined = none authored. */
     skillFocus?: string;
     /** The final evaluator's judgement of whether the learner covered this
@@ -326,7 +326,7 @@ export type PBLRuntimeEvent =
 /** What sort of signal drove a proficiency score update.
  *
  *  Static (pre-PBL) kinds derive from outline / scene / quiz / bio
- *  content; dynamic (in-PBL) kinds derive from learner behaviour
+ *  content; dynamic (in-PBL) kinds derive from learner behavior
  *  during the project. The engine treats them uniformly — each is
  *  reduced to a `direction` + `weight` and folded into the EWMA
  *  score by `applySignal`.
@@ -456,7 +456,7 @@ export interface PBLChatMessage {
   id: string;
   /** Which agent emitted this. Undefined for learner messages. */
   agentId?: string;
-  /** Quick role-type tag so the renderer can pick avatar/colour
+  /** Quick role-type tag so the renderer can pick avatar/color
    *  without looking up the role record. */
   roleType: PBLRoleType;
   content: string;

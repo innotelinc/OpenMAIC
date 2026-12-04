@@ -1,6 +1,6 @@
 // Unit tests for the pure aggregate <-> normalized adapter, independent of any
 // backend. The backend contract exercises these too, but pinning them here locks
-// the split/reassemble semantics a future HTTP backend must also honour.
+// the split/reassemble semantics a future HTTP backend must also honor.
 import { describe, expect, test } from 'vitest';
 import { DSL_VERSION, DSL_VERSION_KEY } from '@openmaic/dsl';
 import { reassembleDocument, splitDocument } from '../src/document/adapter.js';

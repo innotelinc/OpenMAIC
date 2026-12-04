@@ -7,7 +7,7 @@
  * session list has no order column at all — so a custom order is a per-browser
  * view preference, persisted in `localStorage` beside the rail's width and the
  * panes' collapse flags. It is NOT synced across devices and NOT partitioned per account, exactly like those
- * neighbours; a server field is the follow-up, not something to fake here.
+ * neighbors; a server field is the follow-up, not something to fake here.
  *
  * Everything in this file is pure. The rules that matter:
  *
@@ -63,7 +63,7 @@ export function applyCustomOrder<T extends { readonly id: string }>(
  * `ids` is the FLAT display sequence of everything of that kind (every folder's
  * members, then the unfiled ones, then the saved ones — or every session), not
  * just the sub-list being dragged in. Dropping is always expressed relative to
- * a concrete neighbour, so a move inside one folder cannot disturb any other
+ * a concrete neighbor, so a move inside one folder cannot disturb any other
  * list: the item simply lands beside a row that is already in that list.
  *
  * A no-op drop (onto itself) returns the input unchanged rather than a

@@ -97,7 +97,7 @@ function incompatibleSchemaError(dbName: string): Error {
  *
  * There is deliberately **no `principal` column here**. A principal is a
  * server-side concept derived from an authenticated session — the browser
- * backend has no session to derive one from, so modelling it here would mean
+ * backend has no session to derive one from, so modeling it here would mean
  * storing a value the client itself supplies, which authorizes nothing. The
  * registry gains its principal column when it gains a server backend.
  */

@@ -292,7 +292,7 @@ export function WorkspaceRail({
   // ── Drag to reorder ──────────────────────────────────────────────────
   // The rail wires events and renders; every decision about the resulting
   // sequence is made by the pure module. A drop is always expressed relative
-  // to a concrete neighbour.
+  // to a concrete neighbor.
   const handleReorder = useCallback(
     (_kind: DragKind, dragId: string, target: DropTarget) => {
       const next = reorderIds(
@@ -311,7 +311,7 @@ export function WorkspaceRail({
 
   /**
    * The keyboard's version of the same gesture: Alt+↑/↓ on a focused row moves
-   * it past its neighbour *in the list it is displayed in*, which is what the
+   * it past its neighbor *in the list it is displayed in*, which is what the
    * user can see. React keys rows by id, so the focused button survives the
    * move and focus travels with it.
    */

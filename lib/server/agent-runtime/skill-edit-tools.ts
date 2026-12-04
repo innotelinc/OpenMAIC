@@ -7,7 +7,7 @@
  * for a reason that is easy to miss.
  *
  * A user Skill reaches the agent through `listSkills`, which wraps the stored
- * text in a de-prioritisation preamble and a synthetic frontmatter block before
+ * text in a de-prioritization preamble and a synthetic frontmatter block before
  * pi's native `read` tool ever sees it. The agent therefore has NEVER seen the
  * bytes that are actually in the database, and `str_replace` anchors taken from
  * a `read` of SKILL.md would miss. `read_skill` with `detail: 'source'` is the
@@ -153,7 +153,7 @@ function textProjection(skill: UserSkillRecord): string {
 // prose — the agent can write one from a fetched page or an uploaded material,
 // so untrusted web content can arrive here laundered as "user-authored".
 //
-// `listSkills` normally de-prioritises this text with `wrapUserSkillContent`,
+// `listSkills` normally de-prioritizes this text with `wrapUserSkillContent`,
 // but this tool deliberately strips that: byte-exact anchors are the whole
 // reason it exists. So the framing has to come from a fence around the text
 // rather than from an edit to the text.

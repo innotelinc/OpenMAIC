@@ -40,7 +40,7 @@ including completed read-only projects.
 Only a new project's initial Hero entry uses the loading barrier, and only while
 open/prepare is actually in flight. Continue Project, busy/completed studies and
 idle recovery states remain usable. A bounded wait releases the barrier without
-cancelling or repeating an unconfirmed request; error/recovery controls and return
+canceling or repeating an unconfirmed request; error/recovery controls and return
 remain accessible. Tutorial eligibility is independent of this loading policy:
 an unseen learner with no drafting interaction can still see the guide after recovery.
 Transient visibility/online reconnection and HTTP/SSE revision gaps keep the current

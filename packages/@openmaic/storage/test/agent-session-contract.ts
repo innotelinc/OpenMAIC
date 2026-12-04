@@ -304,7 +304,7 @@ export function runAgentSessionStoreContract(
       // The run is queued (behind the ask), so the row is not "waiting for you".
       expect(await store.getSession('session-1')).toMatchObject({ status: 'queued' });
       expect(await store.getSession('session-1')).not.toHaveProperty('awaitingAnswer');
-      // Cancelling the queued attachment settles the row again: the question
+      // Canceling the queued attachment settles the row again: the question
       // it was asked is still the open one.
       await store.requestCancel('session-1', { settle: true });
       expect(await store.getSession('session-1')).toMatchObject({
@@ -474,7 +474,7 @@ export function runAgentSessionStoreContract(
       await store.createSession(makeAgentSessionInput());
       // One non-update, a run of ten updates, then another non-update, read in
       // pages of six. Compaction ranks each PAGE (not the whole remainder):
-      // the first row of a page has no left neighbour, so it is always kept —
+      // the first row of a page has no left neighbor, so it is always kept —
       // that is what lets a live SSE tail forward a delta the moment it lands
       // (its `prev` is NULL at the page edge, so it can never be compacted
       // away). The extra middle frames at a boundary (6, 7) are harmless: the
@@ -514,7 +514,7 @@ export function runAgentSessionStoreContract(
       const store = makeStore();
       await store.createSession(makeAgentSessionInput());
       // The cursor sits ON a message_update (the previous poll forwarded it).
-      // A fresh burst of deltas arrives with no non-update neighbour on either
+      // A fresh burst of deltas arrives with no non-update neighbor on either
       // side. Page-local compaction must still forward the first frame — the
       // delta that proves the stream is alive — instead of compacting the
       // whole burst away because the cursor row happens to be an update too.

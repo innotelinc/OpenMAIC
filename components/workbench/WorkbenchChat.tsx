@@ -9,7 +9,7 @@
  * and `chat/chat-timeline.tsx` for the layout rules.
  *
  * The composer never closes: the session is a conversation, and a run ending
- * (succeeded/failed/cancelled) just means the agent is listening again.
+ * (succeeded/failed/canceled) just means the agent is listening again.
  * Every submit goes to `POST /messages`, steered into a live run, or
  * driving a new run on an idle session. An `ask_user` question card's answer is
  * the same submit with the option's label as its text — the answer protocol is
@@ -991,7 +991,7 @@ export function WorkbenchChat({
   }, [takeoverKey]);
 
   // The event stream is what lifts the stopping label: whatever terminal status
-  // lands (cancelled normally, or succeeded/failed if the run beat the cancel to
+  // lands (canceled normally, or succeeded/failed if the run beat the cancel to
   // the finish line) means the run is no longer live, and the composer goes back
   // to being a composer.
   // being a composer.

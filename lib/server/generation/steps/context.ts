@@ -18,7 +18,7 @@ export type StepLogger = ReturnType<typeof createLogger>;
 /** What every step may use besides its input. */
 export interface StepContext<Event = never> {
   /**
-   * The caller went away. Only the steps that support it honour it (today:
+   * The caller went away. Only the steps that support it honor it (today:
    * the outline step, which stops streaming); the others run to completion.
    */
   signal?: AbortSignal;

@@ -54,7 +54,7 @@ export interface SequencerView {
 export interface SequencerPorts {
   /**
    * Play narration audio by its media key. Resolves `true` once it played to
-   * its end (or the step was cancelled), `false` when it could not start, in
+   * its end (or the step was canceled), `false` when it could not start, in
    * which case the reading timer paces the speech instead.
    */
   playAudio(ref: string, control: StepControl): Promise<boolean>;
@@ -88,7 +88,7 @@ export class SceneSequencer {
   }
 
   /**
-   * Play a scene's actions from the start, cancelling any run in progress.
+   * Play a scene's actions from the start, canceling any run in progress.
    * Resolves `'completed'` after the last action, `'cancelled'` when another
    * run or {@link cancel} interrupted it.
    */

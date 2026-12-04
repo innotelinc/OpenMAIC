@@ -461,7 +461,7 @@ describe('server-backed media retry', () => {
       });
 
     /**
-     * The local media table, modelled for real.
+     * The local media table, modeled for real.
      *
      * Several of these cases are about what the row lifecycle does BETWEEN two
      * attempts -- whether a row is removed, restored or written over -- which a
@@ -575,7 +575,7 @@ describe('server-backed media retry', () => {
     // A retry that was handed bytes and then failed for some OTHER reason must
     // not be the thing that throws them away: the next retry would go back to a
     // provider for media this browser is still holding. The local table is
-    // modelled for real here, because the defect was in what the row lifecycle
+    // modeled for real here, because the defect was in what the row lifecycle
     // does between the two attempts.
     it('keeps the bytes when the retry fails for an unrelated reason', async () => {
       serveImage();
@@ -738,13 +738,13 @@ describe('server-backed media retry', () => {
       expect(isRetryableMediaFailure(task!)).toBe(true);
     });
 
-    // Two independent defences keep the retained bytes: the row is not removed
+    // Two independent defenses keep the retained bytes: the row is not removed
     // before the attempt, and the attempt's failure record is written around
     // whatever bytes it was given rather than over them. Together they pass any
     // test either one would pass, which is how a refactor deletes one of them
     // without a single case turning red. These two cases each need exactly one.
 
-    // Only the first defence is in play: the failure record cannot be written
+    // Only the first defense is in play: the failure record cannot be written
     // at all, so nothing restores a row that was removed up front.
     it('keeps the only copy when the failure record cannot be written', async () => {
       serveImage();
@@ -769,7 +769,7 @@ describe('server-backed media retry', () => {
       await expect((rows.get(rowKey)?.blob as Blob).text()).resolves.toBe('server-image');
     });
 
-    // Only the second defence is in play: the row survives the attempt, so what
+    // Only the second defense is in play: the row survives the attempt, so what
     // matters is what the failure record does to it. Written from the bytes the
     // attempt was given, it replaces the row with itself and records the new
     // failure; written from a refusal that carries none, it replaces the media

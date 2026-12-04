@@ -48,7 +48,7 @@ export interface ModelPickerGroup {
    * endpoint); undefined draws none.
    */
   icon?: string | null;
-  /** A single-colour logo that is inverted on a dark background. */
+  /** A single-color logo that is inverted on a dark background. */
   invertIcon?: boolean;
 }
 

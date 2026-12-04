@@ -303,7 +303,7 @@ const fake = vi.hoisted(() => {
     async prompt(input: unknown): Promise<void> {
       this.promptCalls += 1;
       // The prompt becomes the first user message of the conversation (real pi
-      // behaviour) — folded into the entry tree via message_end so the
+      // behavior) — folded into the entry tree via message_end so the
       // runner's post-settle undelivered-message check counts it as delivered.
       const message = Array.isArray(input)
         ? input[0]

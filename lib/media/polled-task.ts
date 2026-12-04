@@ -41,7 +41,7 @@ export interface RunPolledTaskOptions<T> {
   label: string;
   formatTimeout?: (context: PolledTaskTimeoutContext) => string;
   /**
-   * Cancels the wait between polls. Without it a cancelled generation still
+   * Cancels the wait between polls. Without it a canceled generation still
    * sleeps out its full interval before noticing, so an abort can take a whole
    * poll period to take effect.
    */

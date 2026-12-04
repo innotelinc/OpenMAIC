@@ -25,7 +25,7 @@ export class PauseGate {
     return () => this.listeners.delete(listener);
   }
 
-  /** Resolves once the gate is open (immediately when it is) or the run is cancelled. */
+  /** Resolves once the gate is open (immediately when it is) or the run is canceled. */
   whenOpen(signal: AbortSignal): Promise<void> {
     if (!this.pausedState || signal.aborted) return Promise.resolve();
     return new Promise((resolve) => {
@@ -42,7 +42,7 @@ export class PauseGate {
   }
 }
 
-/** What a running step needs to honour pause and cancellation. */
+/** What a running step needs to honor pause and cancellation. */
 export interface StepControl {
   readonly signal: AbortSignal;
   readonly gate: PauseGate;
@@ -50,7 +50,7 @@ export interface StepControl {
 
 /**
  * Wait `ms` of playing time: the countdown stops while the gate is paused and
- * the wait resolves early (without error) when the run is cancelled.
+ * the wait resolves early (without error) when the run is canceled.
  * `skip` resolves it early on demand (e.g. the learner dismisses a card).
  */
 export function pausableDelay(

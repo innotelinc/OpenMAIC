@@ -1071,4 +1071,4 @@ When redistributing the repository as a whole, the terms of each bundled package
 ## License
 
 MIT — see [LICENSE](LICENSE). Copyright © 2026 Innotel Inc. and the
-upstream authors. Upstream material remains under its own licence.
+upstream authors. Upstream material remains under its own license.

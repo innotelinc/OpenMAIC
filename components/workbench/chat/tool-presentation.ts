@@ -10,7 +10,7 @@
  * the reference's. PPT-import and video/image tools are not registered upstream
  * and have no rows. The folder/rename stage tools and the
  * roster/voice-clone tools arrived on the integration base after this slice was
- * written and gained their rows with the folder-organisation and
+ * written and gained their rows with the folder-organization and
  * roster/voice-registration tools.)
  *
  * ## The rule
@@ -19,8 +19,8 @@
  * tool's own STRUCTURED output — the `details` object each course tool already
  * returns — and never from parsing its prose. `details` is the tool telling
  * the program what happened (`{courseTitle, pages}`, `{order, title}`); the
- * text content is the tool telling the MODEL what happened. Summarising from
- * the first is a lookup; summarising from the second would be a parser with a
+ * text content is the tool telling the MODEL what happened. Summarizing from
+ * the first is a lookup; summarizing from the second would be a parser with a
  * model on the other end of it.
  *
  * The raw wire format is never destroyed, only demoted: the card body renders
@@ -81,7 +81,7 @@ import { defaultWorkbenchTranslator, type WorkbenchTranslator } from '@/lib/i18n
  *
  *  - `finish` — the retired harness tool.
  * `fetch_url` stays visible: its argument is a URL the user or web_search
- * surfaced, something the reader can actually recognise.
+ * surfaced, something the reader can actually recognize.
  */
 const HIDDEN_TOOLS = new Set(['finish']);
 

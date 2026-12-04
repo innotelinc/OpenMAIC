@@ -53,7 +53,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
  * catch ACCIDENTAL silencing: a vitest `include`/`exclude` change, a missing
  * environment variable, a renamed suite file, a dropped workflow step. Those
  * are the ways this coverage actually disappears, and they are all caught.
- * It is not a defence against someone deliberately faking coverage from inside
+ * It is not a defense against someone deliberately faking coverage from inside
  * `test/` — and it does not need to be, because that person can merge changes
  * to the production sources just as easily.
  */

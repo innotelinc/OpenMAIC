@@ -400,7 +400,7 @@ describe('proxy-media session negative cache', () => {
     const b = fetchProxiedMediaUrl(URL);
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    // Only caller A is cancelled — with the DOM abort contract (AbortError).
+    // Only caller A is canceled — with the DOM abort contract (AbortError).
     owner.abort();
     await expect(a).rejects.toMatchObject({ name: 'AbortError' });
 

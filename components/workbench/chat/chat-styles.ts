@@ -46,11 +46,11 @@ export const wbStyles = {
    *  - `info` / `success`: no frame at all. A 13px icon and one line of muted
    *    12px text, quieter than the agent's prose by a whole step.
    *  - `error`: the tool card's failure skin (hairline `--wb-danger-line`,
-   *    `--wb-danger-soft` wash) at notice density. The colour lives in the
+   *    `--wb-danger-soft` wash) at notice density. The color lives in the
    *    icon, the border and the wash — the SENTENCE stays foreground text, so
    *    it reads as a product notice instead of a `console.error` line.
    *
-   * Both themes come for free: every colour is a `.wbchat` token mapped onto
+   * Both themes come for free: every color is a `.wbchat` token mapped onto
    * the app's shadcn variables (`--destructive` flips with `.dark`).
    */
   systemNotice: {
@@ -85,7 +85,7 @@ export const wbStyles = {
    * Degrading the block form to a plain underlined link is an edit to `base` +
    * `block` here and to nothing else.
    *
-   * Three states, three weights of one colour, driven by `data-state`:
+   * Three states, three weights of one color, driven by `data-state`:
    * `closed` is neutral ("this exists"), `background` is accent text ("it is
    * open over there"), `active` is an accent wash ("this is what you see") —
    * the same sentence the right pane's active tab and the rail's active row
@@ -223,7 +223,7 @@ export const wbStyles = {
    * surface, same shadow) and changes one thing: the hairline goes accent, which
    * is the rail's whole vocabulary for "this one is yours to act on".
    *
-   * No elevation of its own, no colour of its own, no second type scale. A
+   * No elevation of its own, no color of its own, no second type scale. A
    * takeover that also shouted would read as a modal, and this blocks nothing —
    * the dismiss control hands the box straight back.
    *

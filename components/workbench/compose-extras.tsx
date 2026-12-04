@@ -619,7 +619,7 @@ export function useComposerMaterials(
       setMaterials((items) => items.filter((item) => !snapshot.has(item)));
     },
     clear: () => {
-      // Uploads are not cancelled by clear. Keep their reservations so a late
+      // Uploads are not canceled by clear. Keep their reservations so a late
       // success remains counted when its pill appears after this reset.
       stagedObjects.current.clear();
       slotLedger.current.clearCompleted();
@@ -761,7 +761,7 @@ export function AttachButton({
  * The composer's classroom-mention entry, between attach and skill. Clicking
  * opens the SAME course picker the `@` keystroke opens — the surface's
  * `openMention` focuses the textarea first, because the picker's ↑/↓/Enter
- * contract lives there. Purely presentational, like its two neighbours.
+ * contract lives there. Purely presentational, like its two neighbors.
  */
 export function AtSignButton({
   onClick,

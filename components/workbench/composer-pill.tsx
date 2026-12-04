@@ -14,7 +14,7 @@
  * The register is deliberately quiet. The workbench composer is a single input
  * box and this row sits directly above it: it is a receipt for what is attached,
  * not a second control panel. So: one line, 11px, a hairline, a wash at ~8%
- * strength, and colour only where colour carries meaning (accent = a skill is
+ * strength, and color only where color carries meaning (accent = a skill is
  * steering the turn, ref = these elements are pinned on the canvas right now,
  * danger = this one failed). The remove affordance stays at low contrast until
  * the pill is hovered — a row of six bright ✕ glyphs is the loudest thing on a

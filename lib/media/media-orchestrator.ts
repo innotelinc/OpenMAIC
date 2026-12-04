@@ -801,11 +801,11 @@ async function fetchAsBlob(url: string): Promise<Blob> {
   // failed URL (4xx) is not re-fetched by later retries.
   //
   // Deliberately unabortable. The provider call that produced this URL has
-  // already been billed, so cancelling the download throws away work that is
+  // already been billed, so canceling the download throws away work that is
   // paid for — and the shared proxy cache would record the cancellation as a
   // transient failure against the URL, which after three aborts blocks it for
   // every consumer in the session. Letting the download finish costs a few
-  // seconds after a Stop; cancelling it costs the image.
+  // seconds after a Stop; canceling it costs the image.
   if (url.startsWith('http://') || url.startsWith('https://')) {
     const res = await fetchProxiedMediaUrl(url);
     if (!res.ok) {

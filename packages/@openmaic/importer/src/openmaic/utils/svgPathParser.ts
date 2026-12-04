@@ -2,7 +2,7 @@
  * Compute the bounding-box max corner of an SVG path's `d` attribute.
  *
  * Used by the PPTX import pipeline to derive a `viewBox` when the shape's
- * path has been customised and no longer matches the preset dimensions.
+ * path has been customized and no longer matches the preset dimensions.
  *
  * Implementation notes:
  * - Handles standard absolute commands: M, L, H, V, C, S, Q, T, A, Z.

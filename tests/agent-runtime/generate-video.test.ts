@@ -557,7 +557,7 @@ describe('generate_video tool', () => {
       controller.signal,
     )) as ToolResult;
     expect(result.isError).toBeUndefined();
-    // A cancelled chat must not orphan a billable provider job: the detached
+    // A canceled chat must not orphan a billable provider job: the detached
     // job runs on its own timeout signal and still completes.
     controller.abort();
     providerCall.resolve({

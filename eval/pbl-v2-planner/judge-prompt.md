@@ -18,7 +18,7 @@ Do NOT read "done" as "produced a tangible file" or "matched an expected answer"
 - **Argument** — a written trace of thinking (a position + reasons, a decision + its basis, a plan, an analysis, a draft, a reflection).
 - **Performance** — doing the target action gracefully inside a situated interaction (empathise then ask, state a boundary, make and defend a decision, negotiate, interview).
 
-For topics with no natural tangible product, the correct design is a gradable-open / open-reflective task delivered as argument or performance — NOT a manufactured fake artifact (a forced 500-word report, a quiz bolted onto a discussion). Forcing a fake artifact is the reddest red line (B17). Forcing a convergent shell onto open work, or labelling open work as having one right answer, is a mislabel (B15).
+For topics with no natural tangible product, the correct design is a gradable-open / open-reflective task delivered as argument or performance — NOT a manufactured fake artifact (a forced 500-word report, a quiz bolted onto a discussion). Forcing a fake artifact is the reddest red line (B17). Forcing a convergent shell onto open work, or labeling open work as having one right answer, is a mislabel (B15).
 
 ## Requested project (source of truth for topic fidelity)
 

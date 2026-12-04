@@ -2,7 +2,7 @@
 // equivalent by running this same suite against it, so a new backend cannot
 // silently diverge from the store's semantics.
 //
-// Backend-specific behaviours live in the backend's own test file, not here:
+// Backend-specific behaviors live in the backend's own test file, not here:
 // seeding raw rows (migrate-on-read, future-stamp skew) and — mirroring how
 // document-contract handles injected scene validators — building a store with
 // non-default options (`payloadValidators` overrides).

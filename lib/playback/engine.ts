@@ -613,7 +613,7 @@ export class PlaybackEngine {
 
     // Notify progress BEFORE advancing the cursor so the snapshot points at
     // the current action.  On restore the same action will be replayed — this
-    // is the desired behaviour for speech (user may have only heard half).
+    // is the desired behavior for speech (user may have only heard half).
     this.callbacks.onProgress?.(this.getSnapshot());
 
     this.actionIndex++;
@@ -636,7 +636,7 @@ export class PlaybackEngine {
         // Estimated reading time when no pre-generated audio (TTS disabled).
         // The estimate (CJK vs word-based pace, 2s floor, speed-adjusted) lives
         // in @/lib/choreography so the video exporter dwells identically.
-        // Cancelled on pause; resume() calls processNext directly.
+        // Canceled on pause; resume() calls processNext directly.
         const scheduleReadingTimer = () => {
           if (!this.isCurrentGeneration(generation)) return;
           const speed = this.callbacks.getPlaybackSpeed?.() ?? 1;

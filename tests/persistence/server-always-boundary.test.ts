@@ -165,7 +165,7 @@ export function legacyModuleValueImports(files: readonly SourceFile[]): string[]
 /**
  * Name-based by nature: it cannot follow a store threaded through other
  * functions (for example a caller that stops forwarding `learnerKey` so a
- * default store arrives as `injectedKv`). The behavioural test
+ * default store arrives as `injectedKv`). The behavioral test
  * tests/pbl/v2/server-learner-key.test.ts is the guard for that.
  *
  * The runtime learner key must come from runtime configuration (the
@@ -247,7 +247,7 @@ export function legacyWrites(files: readonly SourceFile[]): string[] {
  * to nothing a legacy store holds. Statically: no Dexie (so no handle of its
  * own on a legacy database), no construction of the legacy schema, no
  * database deletion, no localStorage removal or clear, and none of the quiz
- * helpers that delete legacy keys. The behavioural proof is
+ * helpers that delete legacy keys. The behavioral proof is
  * tests/legacy-browser-import/import.test.ts, which compares every legacy
  * database byte for byte before and after an import.
  */

@@ -51,7 +51,7 @@ import type { SceneOutline } from '../../../outline-types.js';
 import { appendProficiencyUpdatedRuntimeEvent } from './runtime-events.js';
 
 // ---------------------------------------------------------------------------
-// Tunable constants — keep these grouped so the algorithm's behaviour
+// Tunable constants — keep these grouped so the algorithm's behavior
 // is auditable from one place.
 // ---------------------------------------------------------------------------
 
@@ -463,7 +463,7 @@ export function analyzeQuizAccuracy(results: PriorQuizResult[]): ProficiencySign
   if (totalScored === 0) return null;
   const accuracy = totalCorrect / totalScored;
   // Map: 0% → -1 (strong beginner), 50% → 0, 100% → +1 (strong advanced).
-  // Cap at ±1 just in case of rounding artefacts.
+  // Cap at ±1 just in case of rounding artifacts.
   const direction = clamp((accuracy - 0.5) * 2, -1, 1);
   return {
     kind: 'quiz_accuracy',
@@ -618,7 +618,7 @@ export function aggregateSignals(
     // emptyAssessment): see DEFAULT_TIER for the rationale.
     return { ...emptyAssessment(), source };
   }
-  // Static batch aggregation is NOT the same maths as the dynamic
+  // Static batch aggregation is NOT the same math as the dynamic
   // EWMA. EWMA is designed to resist single-observation flips over
   // time; a static batch of "facts that all hold right now" should
   // settle on a fixed point in one shot.
@@ -820,7 +820,7 @@ export function applyQuizSnapshot(
     return { ...next, source: 'pre-play' };
   }
   // Pre-play recalibration is allowed to skip the dynamic gates —
-  // quiz results are a high-quality measured behaviour, not noise.
+  // quiz results are a high-quality measured behavior, not noise.
   const ts = nowIso();
   return {
     ...next,

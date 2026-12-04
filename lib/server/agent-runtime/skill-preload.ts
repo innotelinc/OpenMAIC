@@ -380,7 +380,7 @@ export async function buildSkillPreload(input: {
 
   if (injected.length === 0) {
     // Nothing loadable. Still name what was asked for — a silent no-op is the
-    // behaviour this file replaces.
+    // behavior this file replaces.
     return {
       ...named,
       text: deferred.length ? `${input.text}\n\n${deferredNote(deferred, 0)}` : input.text,

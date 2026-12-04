@@ -282,7 +282,7 @@ export function removeElementRefValue(
   return next.length === refs.length ? (refs as ElementRef[]) : next;
 }
 
-/** Add if absent, drop if present — the pick layer's click behaviour. */
+/** Add if absent, drop if present — the pick layer's click behavior. */
 export function toggleElementRef(refs: readonly ElementRef[], ref: ElementRef): ElementRef[] {
   return refs.some((candidate) => sameElementRef(candidate, ref))
     ? removeElementRefValue(refs, ref)

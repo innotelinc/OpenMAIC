@@ -20,7 +20,7 @@ const probe = vi.hoisted(() => ({
  * Each test gets a fresh `preload-editor` (its cache is module state) and fresh
  * chunk mocks, so a load counts once per real import and a failure can be
  * retried. The fonts factory awaits `probe.fonts`, which is how a stylesheet
- * stuck on the network is modelled.
+ * stuck on the network is modeled.
  */
 async function freshModules() {
   vi.resetModules();

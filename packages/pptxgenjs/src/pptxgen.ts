@@ -603,7 +603,7 @@ export default class PptxGenJS implements IPresentationProps {
 		// STEP 1: Figure out where we are running
 		const isNode = typeof process !== 'undefined' && !!process.versions?.node && process.release?.name === 'node'
 
-		// STEP 2: Normalise the user arguments
+		// STEP 2: Normalize the user arguments
 		if (typeof props === 'string') {
 			// DEPRECATED: @deprecated v3.5.0 - fileName - [[remove in v4.0.0]]
 			console.warn('[WARNING] writeFile(string) is deprecated - pass { fileName } instead.')

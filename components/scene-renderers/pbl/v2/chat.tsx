@@ -936,7 +936,7 @@ function StreamingDraft({
  * SCENARIO ONLY. Collapsible block that embeds the whole roleplay-scene
  * conversation inside the Instructor timeline (between prep and wrapup), so the
  * three stages read as one continuous history. Default collapsed; the toggle is
- * prominent and clearly labelled. Reuses MessageBubble so the folded content
+ * prominent and clearly labeled. Reuses MessageBubble so the folded content
  * renders identically to the live scene.
  */
 function RoleplayHistoryBlock({
@@ -1150,7 +1150,7 @@ function InstructorAvatar({
   readonly agentName: string;
   readonly agentIntro?: string;
 }) {
-  // No curated intro (un-set role): keep the original lightweight behaviour —
+  // No curated intro (un-set role): keep the original lightweight behavior —
   // a native title with the name. The avatar stays decorative.
   if (!agentIntro) {
     return (

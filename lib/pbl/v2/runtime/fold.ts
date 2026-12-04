@@ -375,7 +375,7 @@ export function foldPBLRuntime({
     }
   }
 
-  // Normalise through the public apply/extract boundary so the result uses the
+  // Normalize through the public apply/extract boundary so the result uses the
   // same defaulting rules as hydration.
   const normalized = extractLearnerState(applyLearnerState(baselineProject, state));
   return { learnerState: normalized, diagnostics: { gaps } };

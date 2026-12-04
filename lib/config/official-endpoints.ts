@@ -41,7 +41,7 @@ const REGIONAL_ENDPOINTS: Partial<Record<SlotCapability, Record<string, Regional
 /**
  * `https://host` with an optional trailing slash and nothing else: no
  * userinfo, port, path, query, fragment, backslash or whitespace. Checked on
- * the text as typed, before the URL parser normalises any of it away.
+ * the text as typed, before the URL parser normalizes any of it away.
  */
 const BARE_HTTPS_ORIGIN = /^https:\/\/[A-Za-z0-9.-]+\/?$/;
 
@@ -62,7 +62,7 @@ export function regionalEndpointTemplate(
 }
 
 /**
- * The official regional endpoint `url` names for this service, normalised to
+ * The official regional endpoint `url` names for this service, normalized to
  * `https://<host>`, or undefined when it is not one (or the service has no
  * regional endpoints).
  */
@@ -112,7 +112,7 @@ export function presetRegionalEndpointTemplate(preset: PresetLike): string | und
 }
 
 /**
- * The normalised official endpoint `url` names for a preset: one every
+ * The normalized official endpoint `url` names for a preset: one every
  * capability the preset offers accepts as its official regional endpoint,
  * else undefined.
  */

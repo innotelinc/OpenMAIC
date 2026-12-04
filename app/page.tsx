@@ -1715,7 +1715,7 @@ function ClassroomCard({
       }}
       onDragEnd={() => {
         // Notify folder cards to clear any lingering drop highlight (Escape-
-        // cancelled drags may not fire dragleave on every target).
+        // canceled drags may not fire dragleave on every target).
         window.dispatchEvent(new CustomEvent('course-drag-end'));
       }}
     >

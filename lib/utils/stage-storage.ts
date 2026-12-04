@@ -599,7 +599,7 @@ export function writeStageChangesForUnload(
   const now = Date.now();
   // A structural or outline change needs the whole-document save, and the
   // course's other document changes belong to that same save: written alone,
-  // a scene could land with an order that collides with its neighbours, or a
+  // a scene could land with an order that collides with its neighbors, or a
   // stage that no longer lists media of a scene the structure change removes
   // while that scene survives. So one such change holds back all of them.
   const wholeDocumentOnly = changes.some(

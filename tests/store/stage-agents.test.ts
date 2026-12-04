@@ -370,7 +370,7 @@ describe('setStageAgents persistence (document scheduler)', () => {
 
     await vi.advanceTimersByTimeAsync(500);
 
-    // The queued flush was cancelled with the pending state: a deleted stage
+    // The queued flush was canceled with the pending state: a deleted stage
     // cannot be resurrected by a write still sitting in the debounce window.
     expect(saveStageDataIncremental).not.toHaveBeenCalled();
     expect(saveStageData).not.toHaveBeenCalled();

@@ -325,7 +325,7 @@ it.skipIf(!enabled).each([true, false])(
       'UPDATE sandbox_environments SET workspace_ready=$2 WHERE id=$1 AND owner_id=$3',
       [id, ready, principal.ownerId],
     );
-    // Only this author's fixture is removed, modelling the same confirmed absence as TTL expiry.
+    // Only this author's fixture is removed, modeling the same confirmed absence as TTL expiry.
     await Sandbox.kill(allocation.resource_id!, options);
     expect(await provider.inspect(allocation.resource_id!, id)).toBeNull();
     try {

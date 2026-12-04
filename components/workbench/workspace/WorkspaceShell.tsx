@@ -584,7 +584,7 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
    * After arrival, a missing course is an explicit close/home/history snapshot
    * and must never be overwritten by storage.
    * Session changes are irrelevant: every chat sees the same right-hand tab set.
-   * The global minimise flag is intentionally untouched, so a remembered set
+   * The global minimize flag is intentionally untouched, so a remembered set
    * restores behind its reopen tab when that flag is set.
    */
   const courseTabsHydrated = useRef(false);
@@ -991,7 +991,7 @@ function WorkspaceShellController({ initialPanes }: { readonly initialPanes: Wor
    * A course was deleted from My courses. `deleteCourse` already removed the
    * row optimistically and rolls the list back (plus toast) on failure; the
    * shell's part is the classroom pane: on success the course's tab closes,
-   * handing the pane to its neighbour, or shutting the pane entirely when it
+   * handing the pane to its neighbor, or shutting the pane entirely when it
    * was the last tab. A background tab just disappears; a course that was not
    * open at all never touches the pane.
    */

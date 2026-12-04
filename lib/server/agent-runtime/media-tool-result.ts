@@ -28,7 +28,7 @@ export const MEDIA_TOOL_ERROR_REASONS = {
    * `lib/media/media-failure.ts` already decides what a full store means — it
    * is worth saying out loud, and it stays retryable because raising the
    * ceiling is what fixes it. Inventing `storage-full` here would have that one
-   * condition arrive at the same code path under a name it does not recognise.
+   * condition arrive at the same code path under a name it does not recognize.
    */
   storageFull: ASSET_QUOTA_EXCEEDED,
 } as const;

@@ -1,5 +1,5 @@
 /**
- * The skill button's seed (P1 fix, behaviour locked): wherever the caret
+ * The skill button's seed (P1 fix, behavior locked): wherever the caret
  * sits, `slashQuery(draft, caret)` must be non-empty after seeding — the menu
  * is guaranteed to open, and repeat clicks never stack a second `/`.
  */

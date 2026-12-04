@@ -51,7 +51,7 @@ services:
       - --cookie-secure=true
       - --cookie-samesite=lax
       - --whitelist-domain=.innotel.us
-      # Honours X-Forwarded-Proto/Host from the edge, so redirects come back on
+      # Honors X-Forwarded-Proto/Host from the edge, so redirects come back on
       # the public name instead of the LAN address.
       - --reverse-proxy=true
       - --set-xauthrequest=true

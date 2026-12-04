@@ -438,7 +438,7 @@ export async function callLLM<T extends GenerateTextParams>(
     }
   }
 
-  // Phase 1 — primary model, up to maxAttempts times (existing behaviour).
+  // Phase 1 — primary model, up to maxAttempts times (existing behavior).
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let lastResult: GenerateTextResult<any, any> | undefined;
   let lastError: unknown;

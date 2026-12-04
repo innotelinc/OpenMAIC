@@ -36,7 +36,7 @@ concurrency:
   group: ci-${{ github.ref }}
   # Never cancel a main run. Each main run validates only its own push range, so
   # a superseded run takes the range that contained a package change with it and
-  # the replacement, comparing against the cancelled tip, sees nothing.
+  # the replacement, comparing against the canceled tip, sees nothing.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -292,7 +292,7 @@ jobs:
   # The required check. A job skipped because something it needs failed
   # counts as passing for a required check, so this must not be skipped:
   # `always()` makes it run and fail whenever any job above failed or was
-  # cancelled.
+  # canceled.
   check:
     name: Lint, Typecheck & Unit Tests
     needs: [lint, unit, package-tests, storage-tests]

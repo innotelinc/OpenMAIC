@@ -30,7 +30,7 @@ import type { DeleteFolderMode, StageListItem } from '@/lib/utils/stage-storage'
 /** Maximum number of course covers stacked on a folder tile. */
 const MAX_COVERS = 3;
 
-/** A desktop folder tile's 16:9 frame (add the ring colour for its state). */
+/** A desktop folder tile's 16:9 frame (add the ring color for its state). */
 export const FOLDER_TILE_FRAME =
   'relative w-full aspect-[16/9] rounded-2xl bg-gradient-to-br from-violet-50 to-blue-50 dark:from-violet-900/20 dark:to-blue-900/20 overflow-hidden transition-transform duration-200 group-hover:scale-[1.02] ring-1';
 
@@ -97,7 +97,7 @@ export function FolderCard({
   }, [mobile, nearViewport, requestThumbnail, candidateKey]);
 
   // Clear lingering drop highlight when a course drag ends (covers Escape-
-  // cancelled drags that may not fire dragleave on every target).
+  // canceled drags that may not fire dragleave on every target).
   useEffect(() => {
     const handler = () => {
       dragDepth.current = 0;

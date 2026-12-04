@@ -81,7 +81,7 @@ export async function withRuntimeStorageSharedLock<T>(work: () => Promise<T>): P
 }
 
 /**
- * Bound caller wait time without cancelling the protected work. The shared
+ * Bound caller wait time without canceling the protected work. The shared
  * lock remains held until `work` really settles, so late storage writes cannot
  * resume after destructive maintenance has overtaken them.
  */

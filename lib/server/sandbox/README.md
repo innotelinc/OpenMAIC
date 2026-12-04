@@ -100,7 +100,7 @@ starts a fresh inactivity interval, so a learner idle for 30 minutes is released
 pass after the turn becomes `succeeded`, `failed` or `cancelled`. Builds and assessments are
 collected through the same verdict path as browser collection, even with no browser open;
 automatic browser collection is not learner activity either. Release and replacement
-preparation never rewrite Agent session status, so failed or cancelled turns stay retryable.
+preparation never rewrite Agent session status, so failed or canceled turns stay retryable.
 Real input clears a pending failure cycle; durable discard intent remains irreversible.
 Activity reporting does not wait for the Study advisory lock held by a long teaching tool.
 After a safe checkpoint, a short transaction checks that no learner returned and commits
@@ -113,7 +113,7 @@ The rules below apply to an explicit release deadline recorded in `idle_turn_cle
 earlier versions, which inactivity no longer creates.
 
 At cleanup expiry, no maintenance path renews the binding. A still-running unacknowledged
-turn is durably cancelled and its lease revoked before recording discard intent and trying
+turn is durably canceled and its lease revoked before recording discard intent and trying
 destruction. Each runner claim has a distinct lease identity; the scanner excludes locally
 executing sessions, so a reset retry cannot reauthorize a late old worker. Queued-only or
 acknowledged work follows normal writer cleanup and checkpointing; a checkpoint after expiry
@@ -137,7 +137,7 @@ Execution-result collection failures also use the finite idle failure grace; rep
 collection errors cannot renew an idle workspace forever. A missing command reservation or
 a permanent source snapshot limit interrupts the pending build/assessment and invalidates
 its evidence so the learner can repair and retry. Lost start acknowledgements with an
-existing command reservation remain uncertain until observed or cancelled; an interruption
+existing command reservation remain uncertain until observed or canceled; an interruption
 does not count as learner activity or a passing assessment.
 
 Idle reclamation closes leftover workbench terminals through the existing terminal cleanup

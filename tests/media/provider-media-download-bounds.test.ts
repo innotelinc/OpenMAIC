@@ -20,7 +20,7 @@ function streamedResponse(chunkCount: number, chunkSize: number, contentType = '
   return new Response(stream, { status: 200, headers: { 'content-type': contentType } });
 }
 
-/** Tracks whether the body was cancelled, so a refused download must not hold the stream. */
+/** Tracks whether the body was canceled, so a refused download must not hold the stream. */
 function cancellableStreamedResponse(chunkCount: number, chunkSize: number) {
   let cancelled = false;
   let sent = 0;

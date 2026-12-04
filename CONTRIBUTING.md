@@ -167,8 +167,8 @@ What counts as publishable: everything under the package directory except files 
 
 Choosing the number is a [semver](https://semver.org/) judgement, and it is yours to make rather than something CI can infer:
 
-- **patch** — a fix that changes no documented behaviour
-- **minor** — new behaviour that existing consumers can ignore
+- **patch** — a fix that changes no documented behavior
+- **minor** — new behavior that existing consumers can ignore
 - **major** — anything an existing consumer must react to
 
 For packages below `1.0.0`, a **minor** bump signals a breaking change and a **patch** bump signals a compatible change, following common 0.x semver practice; the **major** rule applies from `1.0.0`.

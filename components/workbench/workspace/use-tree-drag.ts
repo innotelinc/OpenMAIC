@@ -7,7 +7,7 @@
  * is the whole difficulty: a drag must not swallow the click that opens a
  * course, and a click must not be mistaken for a one-pixel drag. The rule here
  * is a 4px threshold — nothing is a drag until the pointer has actually
- * travelled — plus a one-shot capture-phase `click` swallower on the way up, so
+ * traveled — plus a one-shot capture-phase `click` swallower on the way up, so
  * releasing after a real drag never also opens what you were moving.
  *
  * Native HTML5 drag-and-drop is deliberately not used: it cannot render an
@@ -144,7 +144,7 @@ export function useTreeDrag({
 }: {
   readonly onReorder?: (kind: DragKind, dragId: string, target: DropTarget) => void;
   readonly onMoveToFolder: (id: string, folderId: string | undefined) => void;
-  /** Expand a folder after a short hover; omitted by trees without this behaviour. */
+  /** Expand a folder after a short hover; omitted by trees without this behavior. */
   readonly onHoverFolder?: (folderId: string) => void;
   /** Constrain drops to this tree and scroll it near the pointer. */
   readonly scrollRef?: RefObject<HTMLElement | null>;

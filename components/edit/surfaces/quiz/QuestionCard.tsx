@@ -39,7 +39,7 @@ import {
 
 const TYPES: QuizQuestionType[] = ['single', 'multiple', 'short_answer'];
 
-/** Per-type accent: a quiz scene's question types read at a glance by colour. */
+/** Per-type accent: a quiz scene's question types read at a glance by color. */
 const TYPE_ACCENT: Record<QuizQuestionType, { badge: string; rail: string }> = {
   single: {
     badge: 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',

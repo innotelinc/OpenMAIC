@@ -170,7 +170,7 @@ describe('resolveMediaRef truth table', () => {
     },
   );
 
-  // The one place browser-only behaviour deliberately changed. A placeholder
+  // The one place browser-only behavior deliberately changed. A placeholder
   // with no task used to be leased like any other reference, so the first
   // render saw a lease still in flight and painted `pending` before settling;
   // the pool cannot hold a placeholder in either mode, so the lookup is now

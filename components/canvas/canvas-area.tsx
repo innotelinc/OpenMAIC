@@ -121,7 +121,7 @@ export function CanvasArea({
             (currentScene?.content.type === 'pbl' && !!currentScene.content.projectV3)
           }
           className={cn(
-            // Only its colours ease, between scene types. Its size must not: a box
+            // Only its colors ease, between scene types. Its size must not: a box
             // measured on mount would otherwise visibly shrink to 16:9 every time.
             'bg-white dark:bg-gray-800 shadow-2xl rounded-lg overflow-hidden relative transition-[background-color,box-shadow] duration-700',
             showControls && !isLiveSession && currentScene?.type === 'slide' && 'cursor-pointer',

@@ -37,7 +37,7 @@ const SELF_HOSTED: Record<string, string> = {
   'ZCOOL KuaiLe': 'ZcoolHappy',
 };
 
-/** Picker entries labelled in Chinese: the CJK faces the renderer self-hosts. */
+/** Picker entries labeled in Chinese: the CJK faces the renderer self-hosts. */
 const chinesePickerFonts = (fonts: readonly { label: string; value: string }[]) =>
   fonts.filter((font) => /\p{Script=Han}/u.test(font.label)).map((font) => font.value);
 

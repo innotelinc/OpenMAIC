@@ -49,7 +49,7 @@ import { warmEditor } from '@/lib/edit/use-editor-warmup';
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 let root: Root | null = null;
-/** Pending idle callbacks by handle; cancelling one drops it. */
+/** Pending idle callbacks by handle; canceling one drops it. */
 let idle: Array<() => void> = [];
 let idleHandles = new Map<number, () => void>();
 let nextHandle = 0;

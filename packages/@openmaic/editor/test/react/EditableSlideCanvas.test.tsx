@@ -1618,7 +1618,7 @@ describe('EditableSlideCanvas', () => {
     fireEvent.pointerMove(hit, { clientX: 30, clientY: 0 });
     expect(findHit(container).style.left).toBe('130px'); // live drag moved it
     fireEvent.pointerCancel(hit, { clientX: 30, clientY: 0 });
-    // Cancelled: working copy reverts, no intent, no selection change.
+    // Canceled: working copy reverts, no intent, no selection change.
     expect(findHit(container).style.left).toBe('100px');
     expect(onCh).not.toHaveBeenCalled();
     expect(onSel).not.toHaveBeenCalled();

@@ -366,7 +366,7 @@ export function runDocumentStoreContract(
       await expect(store.deleteScene('ghost-stage', 'x')).resolves.toBeUndefined();
     });
 
-    // --- diff-on-write (observable behaviour) ---
+    // --- diff-on-write (observable behavior) ---
 
     test('re-saving reconciles added / edited / removed scenes', async () => {
       const store = makeStore();

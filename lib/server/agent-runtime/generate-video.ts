@@ -597,10 +597,10 @@ interface VideoJobInput {
  * The detached submit → poll → download → persist → patch cycle.
  *
  * The job runs on its OWN timeout signal, deliberately NOT tied to the tool
- * call's abortSignal anymore: a cancelled chat must not silently orphan a
+ * call's abortSignal anymore: a canceled chat must not silently orphan a
  * billable provider job (the classic orchestrator accepts the same caveat —
  * a provider-side submit that already happened is never recalled). The cost
- * is that a cancelled session's video still lands and patches the page.
+ * is that a canceled session's video still lands and patches the page.
  */
 async function runVideoGenerationJob(input: VideoJobInput): Promise<void> {
   const { deps, ref, stageId, toolCallId } = input;

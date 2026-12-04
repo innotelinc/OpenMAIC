@@ -4,7 +4,7 @@
  * Collapse logic for the thinking bar, kept out of the component so it can be
  * unit-tested without a DOM. Ported from OpenPBL's `thinking-bar-state.ts`.
  *
- * The rule the UI has to honour is small but easy to get wrong by accident:
+ * The rule the UI has to honor is small but easy to get wrong by accident:
  * the bar is ALWAYS collapsed on first render, and nothing except a click may
  * open or close it — in particular a run finishing must not yank the panel
  * shut under a reader who just opened it.

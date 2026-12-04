@@ -14,7 +14,7 @@
  * `chat-autoscroll.ts`): escaping the lock is sticky, but *sending a message*
  * is an explicit request to watch the answer, so it must re-anchor even if the
  * user had scrolled away. An agent turn must NOT re-anchor — yanking the
- * viewport while someone is reading earlier material is exactly the behaviour
+ * viewport while someone is reading earlier material is exactly the behavior
  * the lock exists to prevent.
  *
  * In the workbench a user message only enters the fold from the event log

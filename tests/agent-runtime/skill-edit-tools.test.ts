@@ -1419,7 +1419,7 @@ describe('concurrent writes (accepted limitation)', () => {
   it('str_replace reports success without having made its own change, when the anchor is gone but the replacement exists elsewhere', async () => {
     // An earlier version of this note claimed str_replace "notices drift on its
     // own". FALSE IN GENERAL, and this is the counterexample. Pinned so the
-    // behaviour reads as a known trade-off rather than an undiscovered bug.
+    // behavior reads as a known trade-off rather than an undiscovered bug.
     const skill = await seed({ content: 'target=old\nexample: target=new' });
     // A concurrent run rewrites line 1.
     await patchUserSkill(OWNER, skill.id, [

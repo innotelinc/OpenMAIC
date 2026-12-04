@@ -13,11 +13,11 @@ import type { PBLSceneVisual } from '@/lib/pbl/v2/types';
 import { trimmedPBLText } from '@/lib/pbl/v2/readers';
 
 export interface SanitizedSceneVisual {
-  /** Background gradient top colour (hex). */
+  /** Background gradient top color (hex). */
   readonly bg1: string;
-  /** Background gradient bottom colour (hex). */
+  /** Background gradient bottom color (hex). */
   readonly bg2: string;
-  /** Accent colour for glows / motifs (hex). */
+  /** Accent color for glows / motifs (hex). */
   readonly accent: string;
   /** 0–4 emoji motifs (already trimmed / capped). */
   readonly motifs: readonly string[];

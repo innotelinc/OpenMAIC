@@ -572,7 +572,7 @@ export async function validateUrlForSSRFWithPolicy(
     // Non-IP hostname: fail open when DNS errors, times out or returns nothing
     // (split-horizon DNS is an explicit flag use case), but never when an
     // answer is a metadata or special-use address. This is a best-effort check
-    // against misconfiguration, not a defence against DNS rebinding: the
+    // against misconfiguration, not a defense against DNS rebinding: the
     // provider fetch resolves the name again.
     let resolvedAddresses: Array<{ address: string; family: number }> | null;
     try {

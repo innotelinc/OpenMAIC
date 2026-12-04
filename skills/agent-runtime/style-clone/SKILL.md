@@ -33,7 +33,7 @@ course that looks like it came from one hand.
 Copy-then-refine failed the first time it was tried, and the reason was the
 editing tools, not the approach. The only content editor then was a whole-block
 text setter, and 35 of one run's 44 edits went through it: each one replaced a
-block wholesale and flattened everything inside it, so a title's size and colour
+block wholesale and flattened everything inside it, so a title's size and color
 left with its words, contrast pairs came apart, and tables that resisted editing
 were shipped still carrying the old subject's text.
 
@@ -48,7 +48,7 @@ element-level, full-fidelity seam of three parts:
 - **`patch_stage`** writes **one scene-root JSON Pointer path** with `op:"set"`
   or `op:"remove"`. `/content/canvas/elements/0/content` replaces one text
   element's rich-text HTML and touches nothing else on the page; a `<span>` keeps
-  its colour and size while its words change. Address the leaf, and everything you
+  its color and size while its words change. Address the leaf, and everything you
   did not name keeps the value you copied.
 - **`add_element`** (a complete, id-less element JSON, id assigned by the server)
   and **`delete_element`** are the only ways the element set changes — a patch may
@@ -69,7 +69,7 @@ you write.
 
 Two guarantees are what make this trustworthy on someone else's design: **a
 rejected patch changes nothing** (a bad path, an unknown field or unsafe HTML fails
-loud with the page exactly as it was), and **nothing is normalised** — no colour,
+loud with the page exactly as it was), and **nothing is normalized** — no color,
 font or theme value is rewritten toward a house palette. The deck's look survives
 because the tool has no opinion about it.
 
@@ -132,7 +132,7 @@ page forms the author reuses. A deck rarely has more than six.
   variety, not by position; the first five pages of a deck are usually the same
   two forms.
 - Read each sample with **`read_stage detail:"source"`**. The default tree view
-  strips exactly the fields a layout is made of — background, colours, fonts,
+  strips exactly the fields a layout is made of — background, colors, fonts,
   inline marks — so a catalogue built from it is a catalogue of text.
 - For every role write down, in your own reasoning, **its template scene id** and
   **its capacity**:
@@ -181,14 +181,14 @@ This is the core loop. For each outline entry, in ascending page order:
    element ids, never the template's.
 5. **Sort every element into content slot or skeleton.** Content slots are the
    ones whose words belong to the old subject. Skeleton is everything else —
-   divider rules, colour bands, page numbers, logos, decorative shapes, section
+   divider rules, color bands, page numbers, logos, decorative shapes, section
    numerals, background art — and **skeleton is not touched**, even when it holds
    text. It is the part that makes the page recognisably the author's.
 6. **Rewrite each content slot with one `patch_stage` `set` op per slot** on the
    exact path that holds its words and nothing else. `slide-dsl` says which path
    that is for each element type — `content`, `text/content`, a cell's `text`, a
    line's `content`, `latex`. Preserve the inline structure while you change the
-   words: a slot whose source had a coloured `<span>` keeps a coloured `<span>`;
+   words: a slot whose source had a colored `<span>` keeps a colored `<span>`;
    one that had three `<p>` paragraphs stays three paragraphs. Source HTML in,
    source HTML out.
 7. **Put a real picture where the layout wants one.** Call
@@ -298,7 +298,7 @@ a silent page until it is re-synthesized.
   you came for, and style directives passed to it do not survive into the page.
 - **Source pages are the library.** Copy out of them; do not edit them in place.
 - **Read with `detail:"source"` before you patch.** The default inventory strips
-  the colours, fonts and inline marks that are the entire point of the clone.
+  the colors, fonts and inline marks that are the entire point of the clone.
 - **Content changes; design does not.** No style path, no geometry path, no
   restacking while refining a copy, unless the layout genuinely has to grow and you
   have read its neighbouring boxes first.

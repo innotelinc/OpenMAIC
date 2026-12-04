@@ -134,9 +134,9 @@ export function attachInteractiveState(
   if (!isCoursewareReferenceEnabled()) return { elementReference: resolved, stateNote: undefined };
   // A Scene that declares the interface always gets an availability boundary, even
   // when the browser produced no packet at all (unsupported crypto, failed digest).
-  // Courseware without the interface keeps its previous unreferenced behaviour.
+  // Courseware without the interface keeps its previous unreferenced behavior.
   const declaresInterface = currentSceneDeclaresInterface(body);
-  // Courseware without the interface keeps its previous unreferenced behaviour,
+  // Courseware without the interface keeps its previous unreferenced behavior,
   // regardless of any packet the client sent. The reader is installed in every
   // pooled document now, so a legacy Scene can answer `no-interface` — or, mid
   // reload, `document-changed` — and neither may become evidence here.

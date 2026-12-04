@@ -194,7 +194,7 @@ export class VideoRegistry {
     }
 
     // Ends the wait timer and listeners as soon as the race settles, however
-    // it settles (the clip ended, the cap passed, or the run was cancelled).
+    // it settles (the clip ended, the cap passed, or the run was canceled).
     const wait = new AbortController();
     const abortWait = () => wait.abort();
     control.signal.addEventListener('abort', abortWait, { once: true });
@@ -243,7 +243,7 @@ export class VideoRegistry {
       unsubscribe();
       stopWaiting();
       if (this.active === video) this.active = null;
-      // Past the cap, or cancelled: the clip must not keep playing under
+      // Past the cap, or canceled: the clip must not keep playing under
       // the next narration.
       if (!video.ended && !video.paused) this.pauseOwn(video);
     }

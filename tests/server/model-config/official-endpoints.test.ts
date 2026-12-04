@@ -189,7 +189,7 @@ describe('workspace Azure Speech providers', () => {
     expect(result.config.providers?.['azure-tts']?.baseUrl).toBe(TTS);
 
     // Imported again, in the form the browser staged it (its endpoint not yet
-    // normalised): the workspace holds the same provider.
+    // normalized): the workspace holds the same provider.
     const again = await importModelSettings(result.config, {
       providers: {
         'azure-tts': { preset: 'azure-tts', apiKey: 'azure-key-0123456789', baseUrl: `${TTS}/` },

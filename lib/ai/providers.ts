@@ -2054,7 +2054,7 @@ function usesCustomOpenAIBaseUrl(baseUrl?: string): boolean {
 /**
  * Whether `baseUrl` addresses a provider's own service rather than a relay.
  *
- * `usesCustomOpenAIBaseUrl` recognises OpenAI's origin alone, so every other
+ * `usesCustomOpenAIBaseUrl` recognizes OpenAI's origin alone, so every other
  * provider's native endpoint reads as "custom" to it. The distinction decides
  * whether the compat streaming path applies, and that path exists for RELAYS: a
  * relay is what carries an idle timeout to defeat, and a provider's own

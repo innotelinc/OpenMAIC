@@ -130,7 +130,7 @@ export interface EditableSlideCanvasProps {
   /** Optional host-owned geometry formulas for editable Shape keypoints. */
   shapePathFormulas?: ShapePathFormulaMap;
 
-  /** Host-injected media render slots (v1 behaviour preserved). */
+  /** Host-injected media render slots (v1 behavior preserved). */
   renderImage?: (
     element: PPTImageElement,
     resolvedSrc: string,

@@ -95,7 +95,7 @@ export function isSameNotice(a: ChatNode, b: ChatNode): boolean {
   );
 }
 
-/** The count badge. `×5` is the recognised idiom; the title spells it out. */
+/** The count badge. `×5` is the recognized idiom; the title spells it out. */
 export function repeatLabel(repeat: number): string {
   return `×${repeat}`;
 }

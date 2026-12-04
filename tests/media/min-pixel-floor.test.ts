@@ -36,7 +36,7 @@ describe('applyMinPixelFloor', () => {
   });
 
   it('is a no-op when no floor is configured', () => {
-    // IMAGE_MIN_PIXELS unset/0 must not change historical behaviour.
+    // IMAGE_MIN_PIXELS unset/0 must not change historical behavior.
     expect(applyMinPixelFloor(1024, 576, 0)).toEqual({ width: 1024, height: 576 });
     expect(applyMinPixelFloor(1024, 576, Number.NaN)).toEqual({ width: 1024, height: 576 });
   });

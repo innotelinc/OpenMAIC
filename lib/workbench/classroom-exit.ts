@@ -25,7 +25,7 @@ export function resolveClassroomExit({
 }: ClassroomExitContext): ClassroomExitDecision {
   // An explicit source wins over history: classroom state changes may push
   // intermediate entries onto the stack, while `from` survives refreshes and
-  // does not depend on browser-specific history behaviour.
+  // does not depend on browser-specific history behavior.
   if (searchParams.get('from') === 'workspace') {
     return { kind: 'push', href: '/workspace' };
   }

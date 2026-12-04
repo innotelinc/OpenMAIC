@@ -55,7 +55,7 @@ const SHARED_OWNER_PATTERN = /^[A-Za-z0-9._-]{1,128}$/;
  * a blank variable is how `KEY=` in an env file reads, and it cannot be told
  * apart from an operator who meant to leave the feature off. Any other
  * malformed value throws instead of being ignored — silently falling back to
- * cookie owners would reproduce exactly the confusing behaviour this setting
+ * cookie owners would reproduce exactly the confusing behavior this setting
  * exists to remove. `instrumentation.ts` calls this at startup so the mistake
  * fails a deployment rather than every request that follows.
  */

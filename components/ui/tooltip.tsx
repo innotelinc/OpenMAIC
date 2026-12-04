@@ -83,7 +83,7 @@ trackFocusCause();
  * Whether a focus on a tooltip trigger should open its tooltip: only keyboard
  * navigation does. Hover is handled separately and is unaffected. Before any
  * input has been seen, `:focus-visible` decides, and an engine without it
- * keeps the old behaviour (open).
+ * keeps the old behavior (open).
  */
 export function focusOpensTooltip(el: Element, cause: FocusCause = lastFocusCause): boolean {
   if (cause === 'navigation-key') return true;

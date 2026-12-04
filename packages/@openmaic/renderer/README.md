@@ -135,7 +135,7 @@ All effects are off by default. Pass any combination via `effects`:
 
 ### Media injection slots
 
-The package's `BaseImageElement` and `BaseVideoElement` render plain `<img>` / `<video>` and know nothing about your media pipeline. Inject business behaviour via the `renderImage` / `renderVideo` slots:
+The package's `BaseImageElement` and `BaseVideoElement` render plain `<img>` / `<video>` and know nothing about your media pipeline. Inject business behavior via the `renderImage` / `renderVideo` slots:
 
 ```tsx
 <SlideCanvas

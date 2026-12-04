@@ -81,7 +81,7 @@ describe('AudioPlayer legacy narration fetch', () => {
 
     player.stop();
 
-    // The superseded play was cancelled at the network layer and settles
+    // The superseded play was canceled at the network layer and settles
     // false instead of waiting for the fetch.
     await expect(playing).resolves.toBe(false);
     expect(record.signals[0]?.aborted).toBe(true);

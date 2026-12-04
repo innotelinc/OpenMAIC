@@ -32,7 +32,7 @@ a browser.
 
 - **Scopes.** `account` values are user data a server-backed deployment syncs
   across devices; `device` values (theme, locale, layout) never leave the
-  device — every backend honours that, so the scope is part of the primitive,
+  device — every backend honors that, so the scope is part of the primitive,
   not the backend choice. The [KV HTTP contract](./docs/kv-http-contract.md) is
   `account`-only and carries no scope on the wire at all, so `HttpKVStore`
   routes `device` to a `LocalKVStore` it requires at construction — a *branded*

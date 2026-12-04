@@ -358,7 +358,7 @@ function needsOwnEndpoint(preset: ProviderPreset): boolean {
   );
 }
 
-/** The official regional endpoint a workspace provider names, normalised, else undefined. */
+/** The official regional endpoint a workspace provider names, normalized, else undefined. */
 function officialEndpointOf(provider: Pick<Provider, 'preset' | 'baseUrl'>): string | undefined {
   const preset = getProviderPreset(provider.preset);
   return preset && provider.baseUrl
@@ -764,7 +764,7 @@ export async function applyModelSettingsChange(
           : change.apiKey;
     const typedBaseUrl =
       change.baseUrl === undefined ? existing?.baseUrl : (change.baseUrl ?? undefined);
-    // An official regional endpoint is stored in its normalised form.
+    // An official regional endpoint is stored in its normalized form.
     const baseUrl =
       (typedBaseUrl && officialEndpointOf({ preset: change.preset, baseUrl: typedBaseUrl })) ||
       typedBaseUrl;
@@ -920,7 +920,7 @@ function sameSecret(a: string | undefined, b: string | undefined): boolean {
 /**
  * Whether a stored workspace provider is the proposed one, as an import would
  * store it: same preset, key, endpoint (an official regional endpoint in its
- * normalised form) and models.
+ * normalized form) and models.
  */
 function storesProposedProvider(
   stored: Provider,

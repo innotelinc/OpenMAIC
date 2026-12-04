@@ -53,7 +53,7 @@
  *
  * Every write here checks `deleted_at`: a deleted source is not claimed, and
  * a claim of one cannot heartbeat, settle or publish. Deleting a material --
- * marking it, cancelling its work and withdrawing its roots together -- is
+ * marking it, canceling its work and withdrawing its roots together -- is
  * the library's deletion operation, not this module's.
  */
 import {

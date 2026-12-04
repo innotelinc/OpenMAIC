@@ -4,7 +4,7 @@
  * Content-Type is recorded as mp3), and players that trust the label decode
  * the bytes with the wrong demuxer, e.g. WebKit reporting a WAV clip whose
  * streaming header carries a placeholder data length as hours long when it is
- * labelled audio/mpeg.
+ * labeled audio/mpeg.
  *
  * Returns an extension `canonicalArchiveMedia('audio', …)` accepts, or `null`
  * when the bytes are not recognized (callers then keep the stored label).

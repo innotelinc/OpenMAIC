@@ -1,7 +1,7 @@
 /**
  * Every script action has a designed card. The union's own `type` literals are
  * read from its source, so a new action cannot quietly fall back to the blank
- * circle: this fails until it has an icon, a colour and a label in every locale.
+ * circle: this fails until it has an icon, a color and a label in every locale.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

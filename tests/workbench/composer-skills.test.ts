@@ -2,7 +2,7 @@
  * The composer's `/`, as text.
  *
  * Loading a skill was briefly a staging store with a chip, a dedupe rule and a
- * ceiling of three. All of it modelled something that is only ever text: the
+ * ceiling of three. All of it modeled something that is only ever text: the
  * `/handle` is read by the MODEL (skills are listed in the system prompt and
  * opened with pi's native `read`), and no parser anywhere in the repo looks at
  * it. So the menu is a completion — what these functions do — and the count is

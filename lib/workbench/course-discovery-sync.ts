@@ -88,7 +88,7 @@ export function useGeneratedCourseDiscoverySync({
   /**
    * `WorkbenchFold.libraryRevision` — how many library writes this run has made.
    * Optional so a caller that does not track it keeps the page-boundary
-   * behaviour exactly as it was.
+   * behavior exactly as it was.
    */
   readonly libraryRevision?: number;
   readonly reload: () => void;

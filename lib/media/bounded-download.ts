@@ -58,7 +58,7 @@ async function cancelBody(body: ReadableStream<Uint8Array> | null): Promise<void
  * Read a response body without ever buffering beyond the configured byte
  * limits. A declared `content-length` over the ceiling rejects before a byte
  * is buffered; otherwise the body is counted as it streams and cut off
- * mid-stream, with the stream cancelled so the connection is not held by a
+ * mid-stream, with the stream canceled so the connection is not held by a
  * body nobody will read. `label`, when given, names the download in the
  * error so an operator can tell which one refused.
  */

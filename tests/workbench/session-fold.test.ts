@@ -1034,7 +1034,7 @@ describe('an answer ends with the classrooms it touched', () => {
   it('flushes an interrupted answer’s classrooms when the repaired run ends cancelled', () => {
     // A server restart parks the run (`session_interrupted`), the next instance
     // resumes it (`session_resumed`), and the stop lands before pi closes the
-    // answer (`session_end` cancelled) — so no `agent_end` ever drains the
+    // answer (`session_end` canceled) — so no `agent_end` ever drains the
     // buffer. The pending sightings are the classrooms this answer produced,
     // and the terminal card must still carry them: the card the timeline ends
     // with is the course the session knows, not the stopped caption alone.
@@ -1657,7 +1657,7 @@ describe('session_end cancelled settles the tools left in flight', () => {
       expect(card?.toolResultText).toContain('已被停止');
       expect(card?.toolEndedAt).toBeDefined();
     }
-    // The cancelled generate_scene no longer owns the "writing page N" marker.
+    // The canceled generate_scene no longer owns the "writing page N" marker.
     expect(state.generatingOrder).toBeNull();
     // The caption still closes the run, and stays last.
     const rows = contentOf(state);

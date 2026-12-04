@@ -87,7 +87,7 @@ test('candidates are earlier attempts of re-run successes and failures fixed by 
     makeRun(7, { head_sha: 'mixed', conclusion: 'failure', created_at: '2026-10-25T01:00:00Z' }),
     makeRun(8, { head_sha: 'mixed', workflow_id: 2, created_at: '2026-10-25T02:00:00Z' }),
     makeRun(9, { head_sha: 'mixed', event: 'push', created_at: '2026-10-25T02:00:00Z' }),
-    // Cancelled and still-running runs are not flaky.
+    // Canceled and still-running runs are not flaky.
     makeRun(10, { head_sha: 'c', conclusion: 'cancelled', created_at: '2026-10-25T01:00:00Z' }),
     makeRun(11, { head_sha: 'c', created_at: '2026-10-25T02:00:00Z' }),
     makeRun(12, { run_attempt: 2, status: 'in_progress', conclusion: null }),

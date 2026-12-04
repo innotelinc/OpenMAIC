@@ -1452,7 +1452,7 @@ export class PgDocumentStore<TScene extends SceneLike = Scene, TStage extends St
    * host that un-retires a document by saving it again gets its assets
    * recommitted, with no special path.
    *
-   * **A withdrawal that races the collector's one-time backfill is honoured.**
+   * **A withdrawal that races the collector's one-time backfill is honored.**
    * That walk reads stored JSON, which a retirement does not change, so it
    * would otherwise re-reference what this released; the record this writes is
    * what holds it off, and is the only reason the walk ever skips a document

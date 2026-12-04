@@ -279,9 +279,9 @@ type IdleScope = typeof globalThis & {
 
 /**
  * Run `run` when the page is idle. The scheduling functions are read once,
- * here, and the handle is always cancelled with the function from the same
+ * here, and the handle is always canceled with the function from the same
  * pair: the global may be replaced or removed between scheduling and
- * cancelling (polyfills, test stubs), and a handle from one implementation
+ * canceling (polyfills, test stubs), and a handle from one implementation
  * means nothing to another.
  */
 function whenIdle(run: () => void): IdleHandle {
@@ -369,7 +369,7 @@ function createLiveMath() {
     const job: { cancel?: () => void } = {};
     idleJob = job;
     job.cancel = whenIdle(() => {
-      // A cancelled callback must not drain work queued by a later mount.
+      // A canceled callback must not drain work queued by a later mount.
       if (idleJob !== job) return;
       idleJob = null;
       resetFrameBudget();

@@ -253,7 +253,7 @@ describe('the rail is a chat list', () => {
     expect(row.querySelectorAll('.ws-row-meta')).toHaveLength(1);
     expect(row.querySelectorAll('.ws-row-status')).toHaveLength(1);
     expect(byTestId(`pro-nav-session-awaiting-${UNNAMED}`)).toBeNull();
-    // The neighbour at rest keeps its time and shows no mark.
+    // The neighbor at rest keeps its time and shows no mark.
     const rest = byTestId(`pro-nav-session-${NAMED}`)!;
     expect(rest.querySelector('.ws-row-status')).toBeNull();
     expect(rest.querySelector('.ws-row-meta')?.textContent).not.toBe('');

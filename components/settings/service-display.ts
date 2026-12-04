@@ -176,7 +176,7 @@ export function providerLogo(
   return entry ? entryIcon(entry, capability) : undefined;
 }
 
-/** Whether a logo is a single-colour mark that needs inverting on a dark background. */
+/** Whether a logo is a single-color mark that needs inverting on a dark background. */
 export function logoInverts(
   view: ModelSettingsView,
   providerId: string,

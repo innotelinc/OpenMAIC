@@ -17,7 +17,7 @@
  * Conversations and courses are already in memory (the rail's and the
  * library's own lists), so they are filtered as the query is typed. Materials
  * live behind the library listing, so they are asked for once typing settles,
- * with the request in flight cancelled when the query moves on. No message
+ * with the request in flight canceled when the query moves on. No message
  * text is searched.
  */
 

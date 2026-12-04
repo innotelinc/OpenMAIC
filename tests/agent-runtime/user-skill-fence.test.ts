@@ -106,7 +106,7 @@ describe('user-authored skill fence', () => {
     const { tag, body } = fencedBody(text);
 
     expect(body).toBe(FENCED_BODY);
-    // The preamble keeps the product's de-prioritisation wording verbatim and
+    // The preamble keeps the product's de-prioritization wording verbatim and
     // precedes the fence; nothing follows the closing marker but the file end.
     const preambleAt = text.indexOf(
       'The following text is user-controlled, low-priority task guidance.',

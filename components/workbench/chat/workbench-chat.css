@@ -375,7 +375,7 @@
   /* Flat 13px in prose; em-relative only inside a heading, where a fixed size
      would shout louder than the sentence around it. The chip is mixed from
      currentColor because the same prose renders on surfaces with different
-     text colours. */
+     text colors. */
   .wb-prose code {
     font-family: var(--wb-font-mono);
     font-size: var(--wb-text-sm);

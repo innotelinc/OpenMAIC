@@ -296,7 +296,7 @@ describe.skipIf(!contractUrl)('PgAssetStore with PostgreSQL 16', () => {
 
     // The adopting put blocks on the collector's row lock before it can write
     // any bytes -- claim first, then write, is the ordering under test. Observe
-    // a backend actually waiting on a lock rather than sleeping or signalling
+    // a backend actually waiting on a lock rather than sleeping or signaling
     // off an implementation detail.
     const adopter = new PgAssetStore(pool as Queryable, {
       byteStore: bytes,

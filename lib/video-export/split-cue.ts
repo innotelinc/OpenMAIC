@@ -27,7 +27,7 @@ import type { SubtitleCue } from './ir';
  */
 const MAX_UNITS = 40;
 
-/** A piece shorter than this (ms) is merged into a neighbour so it doesn't flash. */
+/** A piece shorter than this (ms) is merged into a neighbor so it doesn't flash. */
 const MIN_CUE_MS = 1200;
 
 /**

@@ -630,7 +630,7 @@ describe('render_scene_preview self-contained scenes', () => {
         content: { type: 'interactive', url: '', html },
         actions: [],
       };
-      // The first library read never settles until the call is cancelled.
+      // The first library read never settles until the call is canceled.
       const readLibraryFile = vi.fn(() => {
         controller.abort();
         return new Promise<Uint8Array | null>(() => {});

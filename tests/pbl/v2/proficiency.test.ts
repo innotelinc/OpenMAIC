@@ -925,7 +925,7 @@ describe('reseatAssessmentTier — deliberate tier override stays consistent', (
     // dynamic signals, ≥5 turns) demoted the learner back — regardless of how
     // they performed. After reseating (score re-centred into the advanced band),
     // the gates open at the same point but the tier holds. We feed exactly the
-    // gate-window of neutral signals: under the old behaviour this demotes; here
+    // gate-window of neutral signals: under the old behavior this demotes; here
     // it must not.
     let a = reseatAssessmentTier(
       { ...emptyAssessment(), tier: 'intermediate', score: 0.1, confidence: 0.5 },

@@ -164,7 +164,7 @@ describe('tool output renders fenced, as data', () => {
       toolDetails: { trusted: { status: 'url_not_in_session' } },
       toolResultText: 'fetched body must stay fenced',
     });
-    // The collapsed row shows the labelled form: the source is named as outside
+    // The collapsed row shows the labeled form: the source is named as outside
     // the session, and the fetched body is not echoed in the summary.
     expect(host.textContent).toContain('来源不在本会话内');
     expect(host.textContent).not.toContain('fetched body must stay fenced');

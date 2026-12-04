@@ -45,7 +45,7 @@ describe('classroom generation owner gate', () => {
   it.each([
     ['owner', true],
     ['not-owner', false],
-    // A 404 is not a licence to spend. The client cannot tell "this course has
+    // A 404 is not a license to spend. The client cannot tell "this course has
     // no owner" from "this deployment told me nothing", and a visitor who
     // guesses a shared course URL must never bill the operator.
     ['ownerless', false],
@@ -275,7 +275,7 @@ describe('classroom surfaces feed the sidecar into the gate', () => {
   });
 
   // Listening back to narration and seeing whether a line has any spend nothing,
-  // so the gate belongs on regeneration alone. The refusal half is behavioural
+  // so the gate belongs on regeneration alone. The refusal half is behavioral
   // (tests/audio/regenerate-speech-tts.test.ts); this guards the render half,
   // which has no harness — as a property of what the flag is derived from.
   it('keeps narration status and preview off the ownership gate', () => {

@@ -145,7 +145,7 @@ export interface SSESimPhaseEvent {
 
 /** Tell the client to discard the in-progress assistant draft (live tokens).
  *  Emitted on an advancing turn the moment `advance_micro_task` succeeds: the
- *  streamed free prose is being discarded in favour of the separately-generated
+ *  streamed free prose is being discarded in favor of the separately-generated
  *  isolated wrap-up, so any premature next-task mention that leaked into the
  *  live draft must be dropped immediately rather than lingering until the
  *  wrap-up message patch arrives. Does not touch committed messages. */

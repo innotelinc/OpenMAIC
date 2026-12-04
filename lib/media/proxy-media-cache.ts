@@ -277,10 +277,10 @@ export async function fetchProxiedMediaUrl(url: string, init?: RequestInit): Pro
     // Only the last caller to leave tears the shared request down — and only
     // while it is still the entry (a late replacement is never torn down).
     // Aborting the internal controller cancels the real request only when
-    // every caller is gone (all finished or all cancelled) and it is still
+    // every caller is gone (all finished or all canceled) and it is still
     // pending. When NO caller received a result from a request that never
     // settled, the teardown abort records ONE transient failure so the URL
-    // cannot be re-fired back-to-back; callers that cancelled still saw their
+    // cannot be re-fired back-to-back; callers that canceled still saw their
     // own AbortError.
     if (entry.consumers <= 0 && inFlightRequests.get(url) === entry) {
       inFlightRequests.delete(url);

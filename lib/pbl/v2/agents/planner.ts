@@ -425,7 +425,7 @@ function buildTools(
           };
         }
         const coreConcept = args.coreConcept?.trim();
-        // SCENARIO ONLY. Only honour `scenarioStage` for scenario
+        // SCENARIO ONLY. Only honor `scenarioStage` for scenario
         // projects; the field isn't even exposed to ordinary projects'
         // Planner.
         const scenarioStage = scenarioRoleplay
@@ -486,7 +486,7 @@ function buildTools(
           };
         }
         const order = args.order ?? milestone.microtasks.length;
-        // SCENARIO ONLY. Beat fields are only exposed/honoured for
+        // SCENARIO ONLY. Beat fields are only exposed/honored for
         // scenario projects; ordinary microtasks never carry them.
         const sceneArgs = args as {
           completionCriteria?: string;

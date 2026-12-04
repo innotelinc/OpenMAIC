@@ -82,14 +82,14 @@ export const WorkspaceClassroomPane = memo(function WorkspaceClassroomPane({
     readonly onActivateCourse: (courseId: string) => void;
     /**
      * The real close: closing the last tab drops `?course=`, shuts the pane and
-     * forgets this chat's set. `onCollapse` below is minimise and preserves it.
+     * forgets this chat's set. `onCollapse` below is minimize and preserves it.
      */
     readonly onCloseCourse: (courseId: string) => void;
   };
   readonly readOnly: boolean;
   /**
    * Whether the viewer's access is known yet. A course whose access is still
-   * being asked about is read-only, but is not labelled so until it is.
+   * being asked about is read-only, but is not labeled so until it is.
    */
   readonly readOnlyKnown?: boolean;
   /**
@@ -108,7 +108,7 @@ export const WorkspaceClassroomPane = memo(function WorkspaceClassroomPane({
    */
   readonly hidden: boolean;
   /**
-   * Minimise this pane, leaving its reopen tab and this chat's remembered set
+   * Minimize this pane, leaving its reopen tab and this chat's remembered set
    * intact. Rendered at the end of the pane's own header — see `PaneFoldButton`
    * for why it is not a grip on the seam any more.
    */

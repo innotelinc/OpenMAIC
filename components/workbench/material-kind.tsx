@@ -1,6 +1,6 @@
 /**
  * A file's kind, from its type (or, without one, its extension): one icon per
- * kind, told apart by its tint, the colours people already know these formats
+ * kind, told apart by its tint, the colors people already know these formats
  * by. Shared by the knowledge base list and the composer's material pills, so
  * a file looks the same in both.
  */

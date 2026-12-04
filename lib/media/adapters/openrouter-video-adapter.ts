@@ -260,7 +260,7 @@ export async function generateWithOpenRouterVideo(
     maxAttempts: MAX_POLL_ATTEMPTS,
     label: 'OpenRouter video generation',
     control,
-    // Cancelling a generation should stop the poll immediately, not after the
+    // Canceling a generation should stop the poll immediately, not after the
     // current 10s sleep elapses.
     ...(options.signal ? { signal: options.signal } : {}),
   });

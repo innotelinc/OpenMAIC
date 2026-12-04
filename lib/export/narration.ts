@@ -14,8 +14,8 @@
  * - `trim` — the script exporter trims each kept part before joining; the PPTX
  *   exporter does not. Defaults to `false` so the PPTX path is unchanged.
  *
- * Defaults therefore reproduce the PPTX behaviour, and the script exporter opts
- * into its stricter behaviour at its call site.
+ * Defaults therefore reproduce the PPTX behavior, and the script exporter opts
+ * into its stricter behavior at its call site.
  *
  * Unlike the script exporter's previous inline walk, a `speech` action with a
  * missing `text` field is tolerated instead of throwing (the old code called

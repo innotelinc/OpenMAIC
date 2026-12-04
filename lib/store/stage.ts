@@ -1405,7 +1405,7 @@ const useStageStoreBase = create<StageState>()((set, get) => ({
           // classrooms doesn't carry Pro-mode state across — e.g. user
           // enters edit in A, navigates to B → B was inheriting
           // mode='edit'. Refresh already reset via initial store value;
-          // this normalises the SPA path to match.
+          // this normalizes the SPA path to match.
           mode: 'playback',
         });
         resetPendingChanges(stageId);

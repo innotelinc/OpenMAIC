@@ -659,7 +659,7 @@ describe('owner session client', () => {
     await flushPromises();
 
     expect.soft(fetchSessions).toHaveBeenCalledTimes(2);
-    // Behavioural judge: a SECOND reconciliation must not replay the recycled
+    // Behavioral judge: a SECOND reconciliation must not replay the recycled
     // event. Replaying a session_status for a row the snapshot no longer knows
     // would report an unknown id and force a third fetch.
     client.requestFullFetch();

@@ -60,7 +60,7 @@ describe('isTTSProviderConfigured', () => {
 
   it('treats the Add-dialog default base URL as a credential path', () => {
     // addCustomTTSProvider persists the dialog URL on customDefaultBaseUrl and
-    // leaves baseUrl empty. Test TTS already honours that fallback; generation
+    // leaves baseUrl empty. Test TTS already honors that fallback; generation
     // must too, or isTTSProviderEnabled stays false and narration is skipped.
     expect(
       isTTSProviderConfigured('custom-tts-foo', {

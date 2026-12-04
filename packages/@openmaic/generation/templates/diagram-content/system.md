@@ -51,7 +51,7 @@ Positioning and animation MUST live on separate elements.
 ```
 
 The `<rect>` is centred on the group origin, so each node's `translate()` is its
-centre — which is what the edge maths below expects for `from.x`/`from.y`.
+centre — which is what the edge math below expects for `from.x`/`from.y`.
 
 ## Edge Connection Code
 

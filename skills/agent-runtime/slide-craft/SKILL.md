@@ -1,7 +1,7 @@
 ---
 name: slide-craft
 title: "页面设计"
-description: The design law of a slide page — canvas geometry, the text height table, the type scale, contrast pairs, spacing rhythm, and which element type carries which content. Load it when patching slide elements one at a time, when a fix is about colour or contrast, when text has to grow or shrink inside a box, when a page feels crowded or empty, or when replacement content needs real rich-text structure. It is the standard `page-clone` and `pro-editing` edit against, not a procedure of its own — those two decide which pages to touch and in what order, this one decides what a good page looks like when you put it back.
+description: The design law of a slide page — canvas geometry, the text height table, the type scale, contrast pairs, spacing rhythm, and which element type carries which content. Load it when patching slide elements one at a time, when a fix is about color or contrast, when text has to grow or shrink inside a box, when a page feels crowded or empty, or when replacement content needs real rich-text structure. It is the standard `page-clone` and `pro-editing` edit against, not a procedure of its own — those two decide which pages to touch and in what order, this one decides what a good page looks like when you put it back.
 ---
 
 # The design law of a slide page
@@ -29,13 +29,13 @@ The page's own alignment grid, which existing elements are already on:
 - Right-aligned content is `left = 1000 - width - 60`.
 
 Changing `width` on centred content changes `left` too, and they are two separate
-writes. Read the neighbours' boxes first and land on the column they are already
+writes. Read the neighbors' boxes first and land on the column they are already
 using; a lone element 8px off the shared left edge reads as a mistake even though
 nothing overflows.
 
 **There is no alignment operation.** Every position is an explicit number you
 write to that element's own `left` / `top` / `width` / `height`, one path per call,
-computed from the neighbours you read. Aligning a row means giving each element the
+computed from the neighbors you read. Aligning a row means giving each element the
 number the row already uses — not asking the page to tidy itself.
 
 ## Text is sized by table, not by eye
@@ -86,7 +86,7 @@ words.
 Levels stay 2-4px apart and everything at one level uses one size. When you
 touch an element, take its size from the siblings that share its role on that
 page rather than from this table fresh — the page's own scale wins, and this
-table is how you recognise which level an element belongs to.
+table is how you recognize which level an element belongs to.
 
 **Size lives in the content HTML**, as inline `font-size` on the `<p>` — there is
 no font-size field to write. So changing a size means writing the whole content
@@ -123,14 +123,14 @@ Supported inline styles are `font-size`, `color`, `text-align`, `line-height`,
 `font-weight` and `font-family`; supported tags are `<p>`, `<span>`,
 `<strong>`/`<b>`, `<em>`/`<i>`, `<u>`. Nothing else is a contract.
 
-## Contrast is a pair, never a colour
+## Contrast is a pair, never a color
 
-Before you change any colour, name the two things that will sit on top of each
+Before you change any color, name the two things that will sit on top of each
 other. Text is legible or not against **its immediate backdrop**, which is the
 shape's `fill` if it sits on a shape, the text element's own `fill` if it has
 one, and the page background otherwise.
 
-Which field carries which colour:
+Which field carries which color:
 
 | Ink                   | Field                            |
 | --------------------- | -------------------------------- |
@@ -141,7 +141,7 @@ Which field carries which colour:
 | Formula               | `color` on the latex element     |
 | Rule / arrow          | `color` on the line element      |
 
-A colour change is one write to the field the renderer actually reads —
+A color change is one write to the field the renderer actually reads —
 `defaultColor` or the inline `color` inside the content for text,
 `text.defaultColor` for a shape label, `color` for a latex or line element. Read
 the source JSON first and preserve its inline spans. `opacity` on a text element fades the glyphs
@@ -180,7 +180,7 @@ Parallel things use **identical** values, not close ones: three cards in a row
 share one `width`, one `height`, one `top`, and one gap. The eye resolves 5px,
 so approximation is visible. When you delete one card of a row or duplicate one
 into it, respace **all** of them from the row's own arithmetic rather than
-dropping the newcomer next to its neighbour.
+dropping the newcomer next to its neighbor.
 
 The spacing standards the page was built to:
 
@@ -253,7 +253,7 @@ Check only the elements you touched, and check these:
    512.5.
 2. Height is a table value for the largest font size in the content, and the
    longest line is under 75% of `characters_per_line`.
-3. Every colour you changed still forms a legible pair with what is behind it.
+3. Every color you changed still forms a legible pair with what is behind it.
 4. Text-on-shape pairs still centre within 2px; parallel elements still share
    exact values.
 5. Any decorative shape anchored to something you moved has moved with it.
@@ -284,8 +284,8 @@ a formula, a density judgement, or text you suspect overflows.
 
 - **Nothing inside 50px of an edge, ever** — recompute the number, do not nudge.
 - **Heights come from the table**, recomputed after every text change.
-- **Colour is a pair.** Never change one side of a text/backdrop pair alone;
-  patch the renderer-owned colour field shown above.
+- **Color is a pair.** Never change one side of a text/backdrop pair alone;
+  patch the renderer-owned color field shown above.
 - **Real HTML for real structure** — `<p>` per line, bullet characters instead
   of `<ul>`, inline `font-size` instead of heading tags.
 - **Formulas are latex elements, and their rendered form does not follow a

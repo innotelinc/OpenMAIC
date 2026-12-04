@@ -212,7 +212,7 @@ html[data-pro-swap]::view-transition-group(pro-composer) {
    simultaneously-fading snapshots add up to one opaque image, and these two
    never overlap in time — the arriving face waits out the leaving one. Left on
    plus-lighter, a translucent card over a dissolving surface brightens at the
-   seam instead of staying its own colour. */
+   seam instead of staying its own color. */
 html[data-pro-swap]::view-transition-old(pro-composer),
 html[data-pro-swap]::view-transition-new(pro-composer) {
   mix-blend-mode: normal;

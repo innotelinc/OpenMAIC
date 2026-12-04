@@ -41,7 +41,7 @@ To set a node's title in ComfyUI: right-click the node → **Title** → type th
 | `KSampler` | `KSampler` | Seed is randomised on every generation for varied outputs |
 | `Enable prompt enhancement?` | `PrimitiveBoolean` | Set to `false` to skip LLM prompt enhancement (recommended for speed) |
 
-### Fallback behaviour
+### Fallback behavior
 
 If `Width` and `Height` nodes are **not found**, the adapter automatically falls
 back to patching the `Empty Flux 2 Latent` node's `width` and `height` inputs
@@ -121,7 +121,7 @@ on the same host** (the typical local / self-hosted setup).
 When OpenMAIC runs with `NODE_ENV=production`, a **client-supplied** Base URL
 (`x-base-url`) that points at `localhost`, `127.0.0.1`, or a private/internal IP
 range is rejected with HTTP 403 by the SSRF guard (`validateUrlForSSRF`). This
-is deliberate and matches the behaviour of the other local providers — it stops
+is deliberate and matches the behavior of the other local providers — it stops
 a browser client from steering server-side requests at internal services.
 
 Practical implications:

@@ -199,7 +199,7 @@ describe('SceneSequencer', () => {
     expect(fake.view.caption).toBe('New.');
     expect(fake.log).not.toContain('audio:never');
 
-    // No stale effect timer from the cancelled run fires into the new one.
+    // No stale effect timer from the canceled run fires into the new one.
     await vi.advanceTimersByTimeAsync(2000);
     await expect(second).resolves.toBe('completed');
   });

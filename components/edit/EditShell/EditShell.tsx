@@ -360,7 +360,7 @@ function Frame({
         // one drops into the letterbox gap below the card in a tall pane and
         // never overlaps the slide.
         // The ground is playback's stack, an opaque layer in its own group, not just
-        // the same two colours: the translucent one rounds differently over the page.
+        // the same two colors: the translucent one rounds differently over the page.
         <div className="isolate h-full w-full bg-gray-50 dark:bg-gray-900">
           <div
             data-maic-studio-frame="true"

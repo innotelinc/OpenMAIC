@@ -2,8 +2,8 @@
  * The Pro workspace's visual layer.
  *
  * Scoped under `.ws-root` and imported only by `WorkspaceShell.tsx`, so `/`
- * never receives a byte of it. Nothing here changes behaviour: every rule is
- * colour, type, light, shadow or motion.
+ * never receives a byte of it. Nothing here changes behavior: every rule is
+ * color, type, light, shadow or motion.
  *
  * INHERITANCE IS THE BRIEF. This is the Pro surface of OpenMAIC, not a second
  * brand, so the vocabulary is lifted from what the product already uses:
@@ -43,7 +43,7 @@
   --ws-surface: rgba(255, 255, 255, 0.82);
 
   /* The ink ramp, re-cut. Every step used to sit within one slate shade of its
-     neighbour, so the rail read as one grey band: the counts (slate-300) came
+     neighbor, so the rail read as one grey band: the counts (slate-300) came
      out at 1.5:1 on the rail and the section labels and metadata (slate-400) at
      2.5:1 — below AA, which is why nothing announced itself. Each step is now a
      full role with a ratio to defend, measured against the rail's own blended
@@ -88,7 +88,7 @@
        INDENT       the ONE nesting step, as a margin and nothing else. Folders
                     do not nest inside folders, so it is applied exactly once.
 
-     They are tokens because this list will grow row kinds (favourites,
+     They are tokens because this list will grow row kinds (favorites,
      recents), and a value written twice is the next misalignment. */
   --ws-tree-indent: 12px;
   /* One row height for BOTH tabs. A chat row and a course row are the same kind
@@ -307,7 +307,7 @@
    mark in a column whose job is to be read past, and being the only thing at
    the very left edge it also made the left edge look ragged. Selection is the
    same pill one step stronger, which is a difference you can see without
-   introducing a second colour. */
+   introducing a second color. */
 .ws-row {
   color: var(--ws-ink-soft);
   border-radius: 8px;
@@ -885,7 +885,7 @@
    over the area, in a low-alpha ink for the theme (a dark track never paints
    white). Scoped to the shell, so no container falls back to the native bar;
    `.ws-scroll` carries the same treatment to surfaces portalled out of it
-   (the search palette). Browsers that honour the standard properties ignore
+   (the search palette). Browsers that honor the standard properties ignore
    the ::-webkit-scrollbar rules; the rest use them. */
 .ws-root {
   --ws-scroll-thumb: rgba(15, 23, 42, 0.2);
@@ -1147,7 +1147,7 @@
 
 /* The open course / the attached conversation: the SAME neutral pill hover
    draws, one step stronger and permanent. No accent bar, no border, no second
-   colour — "what am I looking at" is answered by one fill that covers the whole
+   color — "what am I looking at" is answered by one fill that covers the whole
    row, which is also why selection cannot shift a single pixel of the text. */
 .ws-row-active {
   color: var(--ws-ink);
@@ -2524,7 +2524,7 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* A browsed course's way to a conversation about it: a labelled header
+/* A browsed course's way to a conversation about it: a labeled header
    button, so it reads as an action rather than another icon. */
 .ws-head-chat {
   display: inline-flex;

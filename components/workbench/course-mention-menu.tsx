@@ -53,7 +53,7 @@ import { extractionLabelKey } from '@/lib/workbench/material-library-client';
  * into view, which is what makes the keyboard usable once the list is longer than
  * the window.
  *
- * Modelled on `SkillSlashMenu` down to the keyboard contract (↑/↓ move, Enter
+ * Modeled on `SkillSlashMenu` down to the keyboard contract (↑/↓ move, Enter
  * activates, Esc closes, and the menu owns those keys only while it is open),
  * because the two menus sit in the same box and must not behave differently. The
  * ordering rules are pure and live in `lib/workbench/course-mention`.

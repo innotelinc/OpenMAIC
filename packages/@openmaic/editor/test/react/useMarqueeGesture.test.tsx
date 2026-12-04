@@ -203,7 +203,7 @@ describe('useMarqueeGesture', () => {
     fireEvent.pointerDown(surface, { pointerId: 1, clientX: 0, clientY: 0 });
     fireEvent.pointerMove(surface, { pointerId: 1, clientX: 250, clientY: 250 });
     fireEvent.pointerCancel(surface, { pointerId: 1, clientX: 250, clientY: 250 });
-    // Cancelled: live box gone, no selection change.
+    // Canceled: live box gone, no selection change.
     expect(container.querySelector('[data-testid="live-rect"]')).toBeNull();
     expect(onSel).not.toHaveBeenCalled();
     // Ready again: a fresh marquee still fires.

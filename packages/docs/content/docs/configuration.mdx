@@ -309,7 +309,7 @@ A deployment that wants users to reach internal services declares those provider
 
 Generation requests no longer need to carry keys or model choices: browserless API calls such as `/api/generate-classroom` resolve through the same slots as the web app, for the workspace of the caller.
 
-The older request headers `x-model`, `x-api-key`, `x-base-url`, `x-provider-type`, `x-model-routes`, `x-image-provider`, `x-image-model`, `x-video-provider` and `x-video-model`, and the equivalent body fields of the speech, search and document routes, are deprecated. They are honoured only while the slot they would affect has nothing assigned or, on a server still configured through the legacy variables, only a default those translate to (as `DEFAULT_MODEL` always ranked below the model a request named); a default in `openmaic.yml`, the workspace's own choice and a locked slot win, and a slot set to `null` refuses the request whatever it names. With `allowUserKeys: false` they are ignored altogether. The server logs a warning the first time a request uses them. They will be removed two minor versions after the model settings described above ship.
+The older request headers `x-model`, `x-api-key`, `x-base-url`, `x-provider-type`, `x-model-routes`, `x-image-provider`, `x-image-model`, `x-video-provider` and `x-video-model`, and the equivalent body fields of the speech, search and document routes, are deprecated. They are honored only while the slot they would affect has nothing assigned or, on a server still configured through the legacy variables, only a default those translate to (as `DEFAULT_MODEL` always ranked below the model a request named); a default in `openmaic.yml`, the workspace's own choice and a locked slot win, and a slot set to `null` refuses the request whatever it names. With `allowUserKeys: false` they are ignored altogether. The server logs a warning the first time a request uses them. They will be removed two minor versions after the model settings described above ship.
 
 ### Migrating from the legacy configuration
 
@@ -323,7 +323,7 @@ When `openmaic.yml` is absent, the server translates the legacy configuration at
 | `MODEL_FALLBACK` | The fallback of `DEFAULT_MODEL`. Without `DEFAULT_MODEL` it is dropped with a notice |
 | The first configured TTS, ASR, image, video and document provider, and web search in the old priority order | The default assignment of that capability (`DEFAULT_IMAGE_PROVIDER` picks the image provider) |
 | `MODEL_ROUTES` | **Not translated.** The server refuses to start (see below) |
-| `<CAP>_<VENDOR>_ENABLED=false` | Still honoured: the provider stays off whatever assigns it |
+| `<CAP>_<VENDOR>_ENABLED=false` | Still honored: the provider stays off whatever assigns it |
 
 When `openmaic.yml` exists, the provider variables, `server-providers.yml`, `DEFAULT_MODEL`, `MODEL_FALLBACK` and `MODEL_ROUTES` are ignored for model resolution, with a notice. `<CAP>_<VENDOR>_ENABLED=false` still applies; to turn a capability off, set its slot to `null` instead.
 
@@ -782,7 +782,7 @@ Brave and SearXNG do not require an API key. Web search has no per-generation sw
 
 ### server-providers.yml
 
-Deprecated in favour of `openmaic.yml`. When both exist, only `openmaic.yml` configures models.
+Deprecated in favor of `openmaic.yml`. When both exist, only `openmaic.yml` configures models.
 
 In addition to environment variables, place configuration for providers registered in the code in `server-providers.yml` at the project root. The server loads it at startup, and its structure follows the environment variable categories:
 

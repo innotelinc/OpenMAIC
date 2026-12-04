@@ -140,7 +140,7 @@ async function imageBytes(
  * The returned value is an `ast_` id, not a URL: the model puts it on an image
  * element through `patch_stage`, and that document write is what commits the
  * allocation and records the reference (#1473). Until it happens the entry is
- * pending and the collector will reclaim it, which is exactly the behaviour a
+ * pending and the collector will reclaim it, which is exactly the behavior a
  * generation the agent never used should have.
  *
  * `assetStore` is a test seam — the historical shape of this function before

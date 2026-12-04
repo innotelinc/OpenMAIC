@@ -11,7 +11,7 @@ runRuntimeStoreContract(
   () => new BrowserRuntimeStore({ indexedDB: new IDBFactory() }),
 );
 
-// --- backend-specific: version-skew behaviours need to seed a raw session row
+// --- backend-specific: version-skew behaviors need to seed a raw session row
 // at a foreign version, which the public API (the store always stamps the
 // current version) can't express. Mirrors the document backend's reStampStage. ---
 

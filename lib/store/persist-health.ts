@@ -94,7 +94,7 @@ export function reportPersistHealth(name: string, status: PersistHealthStatus): 
     if (!unavailable.delete(name)) return;
     cancelPending(`${name}:fault`);
     // Only retract a notice that actually reached someone. If the warning was
-    // still waiting its turn, cancelling it *is* the point of publishing on a
+    // still waiting its turn, canceling it *is* the point of publishing on a
     // delay — announcing recovery from a problem nobody saw would put the
     // flicker back by another route.
     if (!delivered.has(name)) return;

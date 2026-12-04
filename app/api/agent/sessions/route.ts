@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
      * field in the UI, because an input box is an input box. Nothing needs to
      * parse that text for the agent (skills are listed in the system prompt
      * and opened with pi's native `read`), but the session's `skillId` still
-     * feeds the outline-constraint pointer. So the SERVER recognises the
+     * feeds the outline-constraint pointer. So the SERVER recognizes the
      * structure in the text and records it.
      *
      * Forgiving by design: an unrecognised handle simply means no skill — never

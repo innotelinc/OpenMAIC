@@ -1224,7 +1224,7 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
       }
     }, [pendingSceneId, setCurrentSceneId, doSessionCleanup]);
 
-    /** User cancelled scene switch via AlertDialog */
+    /** User canceled scene switch via AlertDialog */
     const cancelSceneSwitch = useCallback(() => {
       sceneSwitchRequestRef.current += 1;
       setPendingSceneId(null);

@@ -309,7 +309,7 @@ const HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 type LLMScenario = NonNullable<PlannerLLMOutput['scenario']>;
 
 /** Build the frozen `scenario` block from the LLM output: assign character
- *  ids, keep only valid hex colours, clamp motifs to 4. `normalizeScenario`
+ *  ids, keep only valid hex colors, clamp motifs to 4. `normalizeScenario`
  *  later drops invalid characters / degrades to a plain project if needed. */
 function hydrateScenario(raw: LLMScenario): PBLScenarioConfig {
   const characters: PBLScenarioCharacter[] = (Array.isArray(raw.characters) ? raw.characters : [])

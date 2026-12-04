@@ -146,7 +146,7 @@ interface RefusedWrite<S> {
  *                                              recovery
  * settled      clearRequested  -> clearing     discard refused write
  * unavailable  settle          -> settled      replay or report refused write
- * unavailable  failure         -> unavailable  log only (already signalled)
+ * unavailable  failure         -> unavailable  log only (already signaled)
  * unavailable  write           -> unavailable  refuse, remember, log, recovery
  * unavailable  clearRequested  -> clearing     discard refused write
  * clearing     settle          -> clearing     discard refused write (a read
@@ -504,7 +504,7 @@ export function purgeLegacyPersistKey(name: string): void {
  * This routes a store's persistence through the KV contract and nothing more:
  * it reads and writes the KV scope, and **never touches any legacy
  * `localStorage` key**. There is no migration of pre-cutover data — an empty KV
- * scope hydrates the store to its defaults (ordinary zustand behaviour), and a
+ * scope hydrates the store to its defaults (ordinary zustand behavior), and a
  * user upgrading reconfigures once. Automatic migration was removed after
  * repeated review rounds found its legacy-adoption state space too large to
  * keep correct; the reconfiguration cost is one-time and the data is
@@ -687,7 +687,7 @@ export function createKVPersistStorage<S>(
           return;
         }
         // The outcome goes to the machine like any other: a write that fails
-        // after the key settled leaves it unwritable and signalled, rather than
+        // after the key settled leaves it unwritable and signaled, rather than
         // reporting a success nobody checked.
         const written = (await Outcome.run(() => kvStorage.setItem(name, value))).into(
           state,

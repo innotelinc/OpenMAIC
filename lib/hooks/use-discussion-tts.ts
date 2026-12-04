@@ -93,7 +93,7 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
   /**
    * Identifies the line that currently owns the reused element. Element identity
    * can no longer tell lines apart (there is one element), so a stale `ended` /
-   * `error` / rejected-play path from an earlier line must be recognised by its
+   * `error` / rejected-play path from an earlier line must be recognized by its
    * token instead of by which element it came from.
    */
   const playbackTokenRef = useRef(0);
@@ -569,7 +569,7 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
 
   // Muting keeps the current clip's position (the volume effect silences it).
   // PlaybackChromeRoot also sets enabled=false while muted, so distinguish
-  // that from turning TTS off. Only speculative work is cancelled on mute.
+  // that from turning TTS off. Only speculative work is canceled on mute.
   useEffect(() => {
     if (ttsMuted) {
       prefetchedRef.current?.controller.abort();

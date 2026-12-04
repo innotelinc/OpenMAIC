@@ -1451,7 +1451,7 @@ export async function failedImageDownloadScenario(h: ExtractionHarness): Promise
 }
 
 /**
- * A run cancelled while an image download stalls -- its source deleted (the
+ * A run canceled while an image download stalls -- its source deleted (the
  * heartbeat finds the claim lost), or the runner stopping -- stops at once
  * instead of waiting out the download's timeout or deadline. The
  * cancellation is no provider failure: no fallback runs and nothing is

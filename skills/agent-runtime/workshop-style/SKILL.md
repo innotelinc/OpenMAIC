@@ -71,7 +71,7 @@ This is where the style is heard, so it is the part to get right.
   会往哪边偏？」「试完再往下看。」 Statements are reserved for the moment after
   the learner has already seen the effect.
 - **Hand the work over and get out of the way.** Say what to do, then stop. A
-  narration that explains the answer before the exercise runs has cancelled the
+  narration that explains the answer before the exercise runs has canceled the
   exercise.
 - **Two voices, in dialogue.** The teacher sets the task; the assistant
   co-facilitator reacts, tries the wrong thing on the learner's behalf, or asks
@@ -114,7 +114,7 @@ Titles name what the learner does, in the imperative.
 
 ## If the request is not a workshop
 
-If the subject has nothing to practise — a historical narrative, an appreciation
+If the subject has nothing to practice — a historical narrative, an appreciation
 course, a body of knowledge the learner only needs to understand — say so in one
 sentence and use `lecture-style` instead. Bolting exercises onto a topic with no
 task produces busywork, which learners recognize faster than anything else.

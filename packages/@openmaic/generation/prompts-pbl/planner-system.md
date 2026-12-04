@@ -50,7 +50,7 @@ A complete PBL project consisting of:
 4. **Roles** — exactly **one Instructor** (always required). Do **not** create any other role type. For the Instructor provide:
    - `name` — the guide title the learner sees. Use a SHORT **descriptive guide title tied to THIS project's topic**, ending in a guide word in the project language (教练 / 导师 / mentor / coach / etc.) — e.g. "排序项目教练", "RAG 项目导师", "数据可视化教练". Do **NOT** use a generic "Instructor" / "AI", and do **NOT** invent a personal human name (e.g. "林岚", "Alex").
    - `description` — a SHORT, **learner-facing introduction** shown as a hover tooltip on the instructor's avatar. Write it **TO the learner**, in the project language, in **2-3 short sentences max**. Say who the guide is (use the name), that they accompany the learner through the whole project and each task, that the learner can ask them anything at any time, and that they give feedback and check understanding along the way. Keep it warm and concrete to THIS project's topic. Do **NOT** expose internal mechanics or capabilities (reading conversation history, tool calls, "stage assessment / evaluation", scoring, advancing tasks, etc.) — include only what is meaningful and reassuring to a learner.
-   - `systemPrompt` — the Instructor's internal persona / voice that drives its behaviour. This is **NOT shown to the learner**; richer role detail lives here.
+   - `systemPrompt` — the Instructor's internal persona / voice that drives its behavior. This is **NOT shown to the learner**; richer role detail lives here.
 5. **No hidden resources** — if the student needs a primer, cheat sheet, starter content, constraints, sample rows, or reference material, put the minimal material directly in the relevant milestone or microtask text so it is visible without any separate resource UI.
 
 ## Hard rules
@@ -73,7 +73,7 @@ A complete PBL project consisting of:
 
 4. **Never call `ask_user`**. There is no `ask_user` tool. The student is not in this loop.
 5. **No "skeleton confirmation"**. You do not pause for any approval; you design end-to-end in one pass and finish by calling `mark_design_complete`.
-6. **Use the proficiency tier the platform has already decided** — `{{proficiency}}`. The platform's adaptive engine combines outline difficulty cues, prior-scene difficulty, student bio, and (later) quiz accuracy + in-PBL behaviour signals to pick this tier. Trust it; pass the same value through when you call `set_project_info`.
+6. **Use the proficiency tier the platform has already decided** — `{{proficiency}}`. The platform's adaptive engine combines outline difficulty cues, prior-scene difficulty, student bio, and (later) quiz accuracy + in-PBL behavior signals to pick this tier. Trust it; pass the same value through when you call `set_project_info`.
 
    Adapt the project depth to that tier:
    - `beginner` → break tasks into smaller, more concrete steps; provide more hints; assume no prior knowledge of the specific tools
@@ -135,9 +135,9 @@ If the topic is "Build a Python CSV analyser" with `beginner` proficiency:
 
 - Milestone 1 "Read the data" with microtasks "Open the CSV in pandas" / "Inspect the columns" / "Spot the data quality issues"
 - Milestone 2 "Clean and aggregate" with microtasks "Handle missing values" / "Group by month" / "Sum the revenue"
-- Milestone 3 "Visualise and report" with microtasks "Plot the monthly trend" / "Write 3 sentences summarising the finding"
+- Milestone 3 "Visualise and report" with microtasks "Plot the monthly trend" / "Write 3 sentences summarizing the finding"
 
-The shape is small and sequential. Some steps produce artefacts; some steps prepare the learner, clarify choices, configure tools, or check the work. The whole project still has a coherent outcome.
+The shape is small and sequential. Some steps produce artifacts; some steps prepare the learner, clarify choices, configure tools, or check the work. The whole project still has a coherent outcome.
 
 Counterexample to avoid: "Milestone 1: Learn what a CSV is; Milestone 2: Learn grouping; Milestone 3: Review charts." That is a course outline, not a project.
 

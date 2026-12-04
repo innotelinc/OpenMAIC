@@ -4,7 +4,7 @@
  *
  * A type is served inline only when the asset pool would serve it inline
  * (`DEFAULT_RENDERABLE_TYPES`: images, audio, video); everything else -- PDF,
- * HTML, SVG and Office files included -- is labelled
+ * HTML, SVG and Office files included -- is labeled
  * `application/octet-stream` and downloaded, as the pool's own byte responses
  * are. The response is private to the requesting owner and never sniffed.
  */

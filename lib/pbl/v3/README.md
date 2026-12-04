@@ -235,7 +235,7 @@ bundles currently retain the English fallback for these additions.
   duration or tool-call limit; cancellation, lease ownership and response-idle
   detection remain in force.
 - Cancellation uses an owner-checked control path outside the learning lock and
-  accepts stale progress revisions. Failed/cancelled turns have a visible status
+  accepts stale progress revisions. Failed/canceled turns have a visible status
   and an explicit retry through the existing runner. Retry reuses the original
   student message, so it cannot count as new feedback. Raw provider errors are
   replaced with fixed public failure categories.

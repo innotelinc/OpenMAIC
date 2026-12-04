@@ -145,10 +145,10 @@ async function* runShared(args: RunSharedArgs): AsyncGenerator<PBLSSEEvent, void
   // Evaluations are JSON-only and render only after the structured
   // payload is persisted. Do not stream raw JSON into the chat.
   const shouldStreamTokens = false;
-  // Milestone evaluations progressively sanitise the streaming text so
+  // Milestone evaluations progressively sanitize the streaming text so
   // the learner never sees a flash of "Continue to next stage" / next-
   // milestone setup text before it's stripped by the final sanitizer.
-  // We keep `lastSanitizedLength` to yield only the newly-sanitised
+  // We keep `lastSanitizedLength` to yield only the newly-sanitized
   // portion each chunk (avoiding re-sending already-shown text).
   const isMilestone = kind === 'milestone';
   let lastSanitizedLength = 0;

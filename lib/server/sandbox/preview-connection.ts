@@ -81,7 +81,7 @@ export async function openSdkPreviewConnection(
       if (error) controller.error(error);
       else controller.close();
     } catch {
-      /* cancelled */
+      /* canceled */
     }
     if (handle) {
       await handle.kill().catch(() => {});

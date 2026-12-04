@@ -33,7 +33,7 @@ export class MaterialSlotLedger {
   }
 
   clearCompleted(): void {
-    // Queued/in-flight uploads are not cancelled and retain their reservation.
+    // Queued/in-flight uploads are not canceled and retain their reservation.
     this.occupied = this.pending;
   }
 }
@@ -112,7 +112,7 @@ export async function retryMaterialUpload<T>(
  * The owner cookie is HttpOnly, so the browser cannot reliably tell whether a
  * batch starts without an identity. Wait for the first successful response
  * (and therefore its Set-Cookie) before parallelising the rest. If an upload
- * fails, keep serialising until one succeeds so subsequent anonymous requests
+ * fails, keep serializing until one succeeds so subsequent anonymous requests
  * cannot mint competing owners.
  */
 export async function uploadFirstSuccessfulThenParallel<T>(

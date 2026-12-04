@@ -68,7 +68,7 @@ export interface ZipParseLimits {
  * `maxCompressionRatio` applies to text parts only, because a ratio cannot
  * separate legitimate content from a bomb in binary parts. Uncompressed bitmaps
  * and silent PCM are ordinary deck content and sit at the top of DEFLATE's
- * range — a solid-colour 24-bit BMP measures ~1027:1 and a silent stereo PCM
+ * range — a solid-color 24-bit BMP measures ~1027:1 and a silent stereo PCM
  * track ~1016:1, and even a 1920x1080 white screenshot with a grid and captions
  * measures ~297:1 — so any threshold below DEFLATE's ceiling rejects real
  * decks. Those parts are bounded by `maxEntryUncompressedBytes` and

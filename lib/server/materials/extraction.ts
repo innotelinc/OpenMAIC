@@ -867,7 +867,7 @@ export class MaterialExtractionFailedError extends StepRefusal<string> {
  * Wait until every one of `records` (ready uploads of the run's owner) has a
  * ready extraction, and answer them as they are then. Materials never
  * extracted (`idle`) are started first; one that failed fails the wait with
- * its error. Polls the rows (`pollMs`) and honours `signal` (the run's lease
+ * its error. Polls the rows (`pollMs`) and honors `signal` (the run's lease
  * and shutdown). There is no deadline while a material waits in the queue
  * (other owners' extractions may be ahead of it); once a worker claims it, its
  * extraction gets the material-analysis budget (`deadlineMs`, plus a lease's

@@ -420,7 +420,7 @@ type Bounds = { x: number; y: number; w: number; h: number };
 
 /**
  * Make an area clickable with a top-most, text-less, invisible shape that
- * carries the link. Viewers differ in which part of a link they honour: WPS
+ * carries the link. Viewers differ in which part of a link they honor: WPS
  * ignores a link on a shape covered by a text box and advances the slideshow
  * instead, but follows one on an uncovered shape. So every link is also put on
  * a hotspot drawn after (above) the visible element. The fill is transparent
@@ -579,7 +579,7 @@ export function renderScenePlaceholder(
   if (online) {
     const button = { x: inch(left), y: inch(actionsTop), w: inch(260 * u), h: inch(52 * u) };
     const hyperlink = { url: online.url, tooltip: online.url };
-    // The shape and the text run carry the link for viewers that honour
+    // The shape and the text run carry the link for viewers that honor
     // them; the hotspot added last makes the whole button clickable in all.
     pptxSlide.addShape('roundRect' as pptxgen.ShapeType, {
       ...button,

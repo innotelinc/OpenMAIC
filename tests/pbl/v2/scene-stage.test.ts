@@ -3,7 +3,7 @@
  *
  * The backdrop is driven by the LLM-authored, project-wide `scenario.sceneVisual`.
  * The renderer sanitizes it so a missing / malformed spec (e.g. an older
- * package, or a bad colour) can never break the view — always a complete,
+ * package, or a bad color) can never break the view — always a complete,
  * valid, render-safe object.
  */
 import { describe, it, expect } from 'vitest';

@@ -28,7 +28,7 @@ order:
    `pbl`) and `brief` (this page's teaching intent and content outline, the
    same information a planned outline slot used to carry) — in page order.
    Settle one design style for the whole course in the same plan: background
-   treatment, palette with a role for each colour (title, accent, panels,
+   treatment, palette with a role for each color (title, accent, panels,
    text), type scale (title, heading and body sizes), where the title sits,
    and the recurring layout grammar (panel and card treatment, column
    patterns, spacing). Every slide is generated on its own and sees only its

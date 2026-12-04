@@ -15,7 +15,7 @@
  *   `./boot-configuration-error.ts`) is one line carrying the original
  *   validation message, which names the setting and the fix;
  * - anything else (a module that cannot be loaded, a bug in startup code) is
- *   labelled as a startup failure and printed with its stack and cause, so it
+ *   labeled as a startup failure and printed with its stack and cause, so it
  *   is not mistaken for a bad setting.
  *
  * It is deliberately a thin wrapper in a module of its own, so tests that drive

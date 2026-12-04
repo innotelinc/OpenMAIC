@@ -21,7 +21,7 @@ function repetitiveTextPart(count: number): string {
 const solidColourBmpBytes = (width: number, height: number): number => 54 + width * height * 3;
 
 /**
- * A 24-bit BMP of a single colour. This is the shape of ordinary deck content —
+ * A 24-bit BMP of a single color. This is the shape of ordinary deck content —
  * a diagram or a pasted screenshot on a flat background — where the pixel data
  * is constant, so DEFLATE takes it to the top of its range. Legitimate, and
  * indistinguishable by compression ratio from a bomb.
@@ -71,7 +71,7 @@ describe('parseZip limits', () => {
   });
 
   it('accepts an uncompressed bitmap under the default ratio', async () => {
-    // A solid-colour 24-bit BMP measures around 1000:1, so a fixed ratio below
+    // A solid-color 24-bit BMP measures around 1000:1, so a fixed ratio below
     // DEFLATE's ceiling rejects real decks. Binary parts are exempt from it.
     const buffer = await archive({ 'ppt/media/flat.bmp': solidColourBmp(1920, 1080) });
     const files = await parseZip(buffer);

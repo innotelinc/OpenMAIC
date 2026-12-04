@@ -4,7 +4,7 @@
  * PBL v2 — Scenario stage banner + entrance animation (SCENARIO ONLY,
  * increment 5).
  *
- * Mounted at the top of the chat column. Behaviour:
+ * Mounted at the top of the chat column. Behavior:
  *  - Renders ONLY for scenario projects while a roleplay stage is showing
  *    (returns null otherwise → zero footprint on ordinary projects and on
  *    prep/wrapup).

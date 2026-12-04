@@ -583,7 +583,7 @@ describe('failures', () => {
   });
 
   describe('a resume while another tab holds the import lock', () => {
-    /** A Web Locks stand-in shared by both "tabs": exclusive, FIFO, honours ifAvailable. */
+    /** A Web Locks stand-in shared by both "tabs": exclusive, FIFO, honors ifAvailable. */
     function sharedLocks(): LockManager {
       let held = false;
       const waiting: (() => void)[] = [];

@@ -1,5 +1,5 @@
 /**
- * Pinned undici dispatchers — the connect-time half of the SSRF defence.
+ * Pinned undici dispatchers — the connect-time half of the SSRF defense.
  *
  * A URL can pass `validateUrlForSSRF` and then have its hostname resolved
  * again by the HTTP client, so the socket may connect to an address the guard

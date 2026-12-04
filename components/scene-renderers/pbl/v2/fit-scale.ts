@@ -9,7 +9,7 @@
  * than the content's natural height.
  *
  * This returns the uniform scale that shrinks `content` to fit inside
- * `container`, matching that slide behaviour. It only ever scales DOWN — a
+ * `container`, matching that slide behavior. It only ever scales DOWN — a
  * page that already fits is left at its natural size (never blown up).
  *
  * Pure (no DOM) so the fit decision is unit-testable; the component supplies

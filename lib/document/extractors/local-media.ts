@@ -227,7 +227,7 @@ async function resolveExecutable(name: 'ffmpeg' | 'ffprobe'): Promise<string> {
   );
 }
 
-/** How long a cancelled command gets to exit on SIGTERM before it is killed. */
+/** How long a canceled command gets to exit on SIGTERM before it is killed. */
 export const MEDIA_COMMAND_KILL_GRACE_MS = 2_000;
 
 /**

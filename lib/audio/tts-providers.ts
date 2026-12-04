@@ -398,7 +398,7 @@ async function generateOpenAITTS(
       // Ask for a container the browser can decode. OpenAI defaults to mp3, but
       // this same function serves every custom OpenAI-compatible provider and
       // their defaults differ — OpenRouter's /audio/speech defaults to raw
-      // `pcm`, which arrives headerless, gets labelled mp3 below, and fails in
+      // `pcm`, which arrives headerless, gets labeled mp3 below, and fails in
       // the client with "no supported source was found". Naming the format
       // removes the guess. Providers that ignore the field are unaffected.
       response_format: 'mp3',

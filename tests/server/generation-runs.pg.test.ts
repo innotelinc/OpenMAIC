@@ -510,7 +510,7 @@ describe.skipIf(!contractUrl)('generation runs on PostgreSQL', () => {
       });
     }
 
-    // Narration: one clip per speech, labelled as the browser labels it.
+    // Narration: one clip per speech, labeled as the browser labels it.
     expect(calls.narrateClip.map((call) => call.audioId)).toEqual([
       'tts_s1_speech-o1',
       'tts_s2_speech-o2',

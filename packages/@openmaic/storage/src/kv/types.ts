@@ -2,7 +2,7 @@
  * KV scope. `account` values are user/account data that a server-backed
  * deployment syncs across devices (provider/model config, profile). `device`
  * values are machine-local UI state (theme, locale, layout) that must never
- * leave the device — every backend honours that, so a `device` write stays
+ * leave the device — every backend honors that, so a `device` write stays
  * local even when `account` writes go to a server.
  */
 export type KVScope = 'device' | 'account';
@@ -24,7 +24,7 @@ export interface KVStore {
  *
  * This is the capability that actually matters when a caller wants to persist
  * `device`-scoped state: not "is the whole store local", but "does a `device`
- * write stay on this machine". Two kinds of store honour it — one that is
+ * write stay on this machine". Two kinds of store honor it — one that is
  * entirely local, and a composite that routes `device` to a local backend while
  * sending `account` to a server — and both are safe to hand a `device` scope.
  *

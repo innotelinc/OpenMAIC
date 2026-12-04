@@ -60,7 +60,7 @@ export class AudioPlayer {
   /**
    * The in-flight legacy narration fetch of the current play, if any. Aborted
    * when the play is superseded (a replacement play, stop, or destroy), so a
-   * stale fetch is cancelled at the network layer instead of settling before
+   * stale fetch is canceled at the network layer instead of settling before
    * its supersession is noticed.
    */
   private fetchAbort: AbortController | null = null;

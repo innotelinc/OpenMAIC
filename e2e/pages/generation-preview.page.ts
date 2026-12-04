@@ -14,7 +14,7 @@ export class GenerationPreviewPage {
     this.page = page;
     this.stepTitle = page.locator('h2');
     this.backButton = page.getByRole('button', { name: /back|返回/i });
-    // The dedicated "Review outline" button was removed in favour of the streaming
+    // The dedicated "Review outline" button was removed in favor of the streaming
     // preview card itself being the entry into the editor. Match its aria-label
     // (`generation.outlineExpandHint`) across all supported locales.
     this.reviewOutlineButton = page.getByRole('button', {

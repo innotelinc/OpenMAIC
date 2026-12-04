@@ -33,7 +33,7 @@
  * object. Idempotent: `normalize(normalize(x))` deep-equals `normalize(x)`.
  *
  * Scope: normalize owns element **content** — the per-variant required fields
- * (font / colour / fill / style / points) and geometry it can derive (a line's
+ * (font / color / fill / style / points) and geometry it can derive (a line's
  * `start` / `end`, a shape's `viewBox` / `path`). It does NOT fill or check the
  * base identity / geometry every element shares (`id`, `left`, `top`, `width`,
  * `height`, `rotate`): those are producer-supplied (the `id`, notably, is often
@@ -388,7 +388,7 @@ function fail(el: Raw, field: string, expected: string, value: unknown = el[fiel
 
 /**
  * Fill a required string field. Treats `undefined` **and empty string** as
- * absent — an empty font name / colour / fill is effectively unset — and
+ * absent — an empty font name / color / fill is effectively unset — and
  * defaults them. A present non-string is a producer bug: fail loud.
  */
 function str(el: Raw, field: string, def: string): string {

@@ -87,4 +87,4 @@ updateReveal(); // Initial state, before any user action.
 // directly; each path renders and publishes its current state.
 ```
 
-If the activity has an apply/run step, capture the inputs a run actually used when it starts, and write them to `rendered` only after that run has successfully become the displayed result. A cancelled or superseded run must not update `rendered`, and a parameter edit alone must never advance it.
+If the activity has an apply/run step, capture the inputs a run actually used when it starts, and write them to `rendered` only after that run has successfully become the displayed result. A canceled or superseded run must not update `rendered`, and a parameter edit alone must never advance it.

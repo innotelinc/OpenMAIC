@@ -29,7 +29,7 @@ export interface ComposerKeyEvent {
     readonly isComposing?: boolean;
     /**
      * The legacy IME tell: 229 means "the IME is swallowing this key". Kept as
-     * a second line of defence for engines that fire the composition-ending
+     * a second line of defense for engines that fire the composition-ending
      * Enter with `isComposing` already false.
      */
     readonly keyCode?: number;

@@ -16,7 +16,7 @@
  *   what is shown. A folder still reading its first page is read again
  *   too, superseding that read; a folder deleted elsewhere leaves the tree.
  * - **The teacher's view is theirs.** A refresh never changes which folders
- *   are expanded or the query. A read is honoured only by the node it was
+ *   are expanded or the query. A read is honored only by the node it was
  *   for: collapsing, expanding again, a new query or a refresh starting
  *   supersedes the reads before it (a refresh also cancels a "load more" in
  *   flight, and "load more" waits while a refresh runs). Switching between
@@ -35,7 +35,7 @@
  *
  * Leaving the page stops its timers, cancels the reads it can and ignores
  * any answer that still arrives. A refresh that fails cancels its other
- * reads at once, and a cancelled refresh asks for no further page.
+ * reads at once, and a canceled refresh asks for no further page.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useWorkbenchStore } from '@/lib/workbench/session-store';
@@ -181,7 +181,7 @@ export function useMaterialLibraryTree(input: {
   }, []);
 
   /**
-   * Which read each node honours. A read keeps the ticket it was given and
+   * Which read each node honors. A read keeps the ticket it was given and
    * commits only while its node still holds that ticket; collapsing drops
    * the node's ticket, so nothing before it can land on a later expansion.
    */
@@ -276,7 +276,7 @@ export function useMaterialLibraryTree(input: {
         let limits: LibraryLimits | undefined;
         let before: string | undefined;
         for (let index = 0; index < target.pages; index += 1) {
-          // Cancelled or superseded meanwhile (a page may still have
+          // Canceled or superseded meanwhile (a page may still have
           // answered): ask for no further page.
           if (abort.signal.aborted) throw new DOMException('superseded', 'AbortError');
           const page = await fetchMaterialLibraryPage({
@@ -510,7 +510,7 @@ export function useMaterialLibraryTree(input: {
     [refresh],
   );
 
-  // Mounted: reads may commit. Leaving cancels what can be cancelled and
+  // Mounted: reads may commit. Leaving cancels what can be canceled and
   // ignores the rest.
   useEffect(() => {
     alive.current = true;

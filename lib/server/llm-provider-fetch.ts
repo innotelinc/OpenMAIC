@@ -73,7 +73,7 @@ const DROPPED_ERROR_HEADERS = ['content-type', 'content-length', 'content-encodi
 
 // How much of an error body is kept for the server log, and how long reading
 // it may take. The body is only logged, so a large or trickling one is cut
-// short and cancelled instead of being buffered.
+// short and canceled instead of being buffered.
 const ERROR_BODY_LOG_BYTES = 1024;
 const ERROR_BODY_LOG_WAIT_MS = 1000;
 

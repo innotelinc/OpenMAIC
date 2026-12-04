@@ -53,7 +53,7 @@ describe('round-trip: formatted text (PR2 gate)', () => {
     const blob = await exportSlideContent(after, scene);
     const slideXml = await readPptxEntry(blob, 'ppt/slides/slide1.xml');
 
-    // The needle text must survive serialisation.
+    // The needle text must survive serialization.
     expect(slideXml).toContain(NEEDLE);
 
     // The exporter (pptxgenjs) encodes bold as b="1" on the <a:rPr> element.

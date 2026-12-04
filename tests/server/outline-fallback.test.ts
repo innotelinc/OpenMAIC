@@ -92,7 +92,7 @@ describe('outline step fallback wiring', () => {
   it('surfaces a pre-stream 401 error part instead of falling back', async () => {
     // streamText surfaces pre-stream API errors as an error part, not a throw;
     // with textStream alone this used to look like an empty response. Same-model
-    // retries run first (existing behaviour), but a non-retryable 401 never
+    // retries run first (existing behavior), but a non-retryable 401 never
     // reaches the fallback.
     streamLLMMock.mockImplementation(() =>
       fullStreamOf([

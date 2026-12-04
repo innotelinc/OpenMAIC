@@ -309,7 +309,7 @@ export interface AssetBytes {
   /**
    * The recorded media type, used to label the response.
    *
-   * Labelling is subject to the renderable allowlist: a type outside it — and
+   * Labeling is subject to the renderable allowlist: a type outside it — and
    * the empty string, which is what an untyped blob with an absent
    * `contentType` records — is relabelled and served as an attachment. It is
    * still served: relabelling is not refusal.

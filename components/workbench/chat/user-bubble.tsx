@@ -21,7 +21,7 @@ import { wbStyles as styles } from './chat-styles';
  * Element references, echoed inside the sent bubble.
  *
  * Not the composer's `ElementRefPill`: on the primary fill a violet pill would
- * be a second colour fighting the bubble, and hover-to-ring belongs to a
+ * be a second color fighting the bubble, and hover-to-ring belongs to a
  * selection you can still change. This is the receipt — the same ordinal and the
  * same label, rendered in the bubble's own on-primary chip skin, so "what I
  * pointed at" stays readable in the transcript weeks later.

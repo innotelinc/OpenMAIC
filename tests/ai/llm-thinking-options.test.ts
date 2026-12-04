@@ -208,7 +208,7 @@ describe('LLM thinking provider options', () => {
     await vi.waitFor(() => {
       expect(usageMock.recordUsage).toHaveBeenCalledTimes(2);
     });
-    // Nested objectContaining: the recorded usage may carry normalised
+    // Nested objectContaining: the recorded usage may carry normalized
     // zero-valued fields alongside the two this test set.
     expect(usageMock.recordUsage).toHaveBeenCalledWith(
       expect.objectContaining({

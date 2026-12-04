@@ -27,7 +27,7 @@ content and which are the skeleton is yours.
 2. **Read the copy with `read_stage`, `path:/scenes/<order|id>`,
    `detail:"source"`** — this is your address space
    and your fidelity source. It returns the whole page's persisted JSON, including
-   raw content HTML, inline spans, fonts, colours, fills, shadows, geometry and
+   raw content HTML, inline spans, fonts, colors, fills, shadows, geometry and
    z-order, and it is the root your patch paths are written against: a field you
    read at `/content/canvas/elements/2/content` is written back through that same path.
    Copy unchanged markup and style fields from this result; do not reconstruct
@@ -65,7 +65,7 @@ the smallest content leaf. The only question is **which path** carries the chang
 | Need                         | Call                                                        | What really happens                                                                                                        |
 | ---------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | New words in a text block    | `set` `/content/canvas/elements/N/content`                     | Stores your HTML byte for byte — nothing filters it; preserve the source element's `<span>` marks and inline styles while changing the words |
-| New words in a shape's label | `set` `/content/canvas/elements/N/text/content`                 | Only the label's HTML moves; font, colour, vertical alignment, line height, shape fill and path all stay                    |
+| New words in a shape's label | `set` `/content/canvas/elements/N/text/content`                 | Only the label's HTML moves; font, color, vertical alignment, line height, shape fill and path all stay                    |
 | One table cell               | `set` `/content/canvas/elements/N/data/0/0/text`                | One cell's plain text; every other cell, id, `colspan`, `rowspan` and per-cell style is untouched                           |
 | One line of code             | `set` `/content/canvas/elements/N/lines/1/content`              | One line's text, with every line id kept — language, filename, font size and box survive                                    |
 | A formula                    | `set` `/content/canvas/elements/N/latex`                        | Replaces the source and re-renders the cached KaTeX `html` the renderer actually paints                                     |
@@ -83,7 +83,7 @@ you do: **only the path you name changes**, **identity is not patchable** (the i
 set and each id's type must come back identical, which is why adding or removing
 an element has its own op), and **a rejected patch changes nothing** — a bad path,
 an unknown field, unsafe HTML or an invalid result fails loud with the page as it
-was. Nothing normalises your colours or fonts toward a house style either, which is
+was. Nothing normalizes your colors or fonts toward a house style either, which is
 the property that makes a copied design survive editing at all.
 
 The content rule is simple: **source HTML in, source HTML out**. Change the text

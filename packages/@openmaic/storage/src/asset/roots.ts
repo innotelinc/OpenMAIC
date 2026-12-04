@@ -248,7 +248,7 @@ export async function changeAssetRoots(
     // Ordered for the same reason the document reference insert is: each row
     // makes the foreign key take KEY SHARE on the entry it names. Every one of
     // those entries is already locked above, so this cannot wait; the order
-    // is the second line of defence.
+    // is the second line of defense.
     await queryable.query(
       `INSERT INTO asset_root_refs (root_kind, root_id, asset_id)
        SELECT root_kind, root_id, asset_id

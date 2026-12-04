@@ -141,8 +141,8 @@ Once the last progress is at least 15 minutes old, the next successful scan:
    watchdog. The environment mutation lock still covers the in-flight operation,
    including a dispatch transaction that fails after invocation; retirement does
    not authorize a concurrent replacement writer or prove a remote write stopped.
-   A command cancelled before provider dispatch
-   leaves a collectable cancelled reservation, rather than an orphan writer.
+   A command canceled before provider dispatch
+   leaves a collectable canceled reservation, rather than an orphan writer.
 
 This covers unclaimed/admission-blocked or over-attempt queues; hung setup/tools
 or settlement despite live worker heartbeats; dead workers without a replacement;

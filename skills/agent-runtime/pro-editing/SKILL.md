@@ -95,7 +95,7 @@ Rules of the matrix:
 - `add_element` takes one complete element JSON **without `id`** — the server
   validates the same structure contract as a patch, assigns
   the id, and inserts at `afterId` or `index` (one or the other).
-- Nothing normalises your values. No colour, font or theme is rewritten toward a
+- Nothing normalizes your values. No color, font or theme is rewritten toward a
   house style, so an edit that looks wrong is your value, not the tool's.
 - `edit_deck insert` creates an empty stub; fill it with `generate_scene` using
   that new page's explicit `type` and `brief`, or patch an already valid scene.
@@ -120,7 +120,7 @@ Rules of the matrix:
 - Prefer fine per-field `patch_stage` ops over
   `generate_scene` whenever the
   target is narrower than a whole page.
-- For any slide edit that touches geometry, colour, text length or rich-text
+- For any slide edit that touches geometry, color, text length or rich-text
   structure, load `slide-craft`: it carries the design law the page was drawn
   under — the text height table, the type scale, contrast pairs, spacing
   rhythm, and which field on which element type actually reaches the screen.

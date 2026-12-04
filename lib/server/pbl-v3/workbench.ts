@@ -119,7 +119,7 @@ export async function workbenchCommand(
       'The learning environment changed. Refresh before continuing.',
       'ENVIRONMENT_CHANGED',
     );
-  // Closing/cancelling is control traffic; it must not wait behind a stalled writer.
+  // Closing/canceling is control traffic; it must not wait behind a stalled writer.
   if (command.action === 'stop') {
     await service.revokePreviews(command.environmentId);
     for (const cmd of await service.listCommands(command.environmentId))

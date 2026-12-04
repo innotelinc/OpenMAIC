@@ -1136,7 +1136,7 @@ it.each([
       expect(frames).toHaveLength(2);
       expect(frames[0]).toBe(old);
       expect(old.hasAttribute('inert')).toBe(true);
-      // The backend can complete the cancelled request; its late result must not
+      // The backend can complete the canceled request; its late result must not
       // consume the pending replacement or install a second document.
       await act(async () =>
         finish({

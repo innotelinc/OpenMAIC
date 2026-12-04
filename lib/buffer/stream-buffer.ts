@@ -498,7 +498,7 @@ export class StreamBuffer {
   private tick(): void {
     if (this._paused || this._disposed || this._flushing) return;
 
-    // Honour dwell / action-delay countdown before advancing
+    // Honor dwell / action-delay countdown before advancing
     if (this._dwellTicksRemaining > 0) {
       this._dwellTicksRemaining--;
       if (this._dwellTicksRemaining === 0 && this._holdingForTTS) {

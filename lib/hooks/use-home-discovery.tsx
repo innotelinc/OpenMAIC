@@ -7,7 +7,7 @@
  * separate routes, so they cannot share a React element the way the old
  * page-local `proMode` flag did. What they share instead is this hook: one
  * definition of the classroom list, its loading/rename/delete/import
- * behaviour and the folder management built from it. The routes are mutually
+ * behavior and the folder management built from it. The routes are mutually
  * exclusive, so exactly one live instance exists at any time — the rule that
  * matters is "never two mounted copies", not "one module".
  *

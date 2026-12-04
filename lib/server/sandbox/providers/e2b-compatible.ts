@@ -426,7 +426,7 @@ export class E2BCompatibleSandboxProvider implements SandboxProvider {
     // Creating the cancellation marker is idempotent. The supervisor consumes it.
     await sandbox.files.makeDir(`/tmp/openmaic-commands/${id}`);
     await sandbox.files.write(`/tmp/openmaic-commands/${id}/cancel`, 'cancel');
-    // If a timed-out start never claimed its operation, commit a cancelled receipt.
+    // If a timed-out start never claimed its operation, commit a canceled receipt.
     // A late original start then sees the same exclusive claim and cannot execute.
     const spec = Buffer.from(
       JSON.stringify({ id, command: ':', cwd: WORKSPACE_ROOT, timeoutMs: 100 }),
@@ -562,7 +562,7 @@ export class E2BCompatibleSandboxProvider implements SandboxProvider {
       try {
         controller.close();
       } catch {
-        /* downstream already cancelled */
+        /* downstream already canceled */
       }
     };
     const stream = new ReadableStream<Uint8Array>(

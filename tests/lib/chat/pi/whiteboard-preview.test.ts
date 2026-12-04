@@ -267,7 +267,7 @@ describe('request-scoped optional whiteboard preview', () => {
     const recovered = await preview(state(), freshSignal);
     expect(recovered?.image.data).toBe(png.toString('base64'));
     expect(mocks.fetch).toHaveBeenCalledTimes(2);
-    // The cancelled Promise was discarded; the successful replacement is reusable.
+    // The canceled Promise was discarded; the successful replacement is reusable.
     expect(await preview(state(), freshSignal)).toEqual(recovered);
     expect(mocks.fetch).toHaveBeenCalledTimes(2);
     expect(mocks.warn).not.toHaveBeenCalled();

@@ -581,7 +581,7 @@ async function insertScopeRows(
   // on the entry it names, in the order the rows are produced. Under the
   // union lock every caller takes first, this statement can no longer wait for
   // any of those rows -- the transaction already holds them -- so the ordering
-  // is the second line of defence rather than the first: it keeps this
+  // is the second line of defense rather than the first: it keeps this
   // statement harmless for any future caller that reaches it without the union
   // lock, and it costs a sort over at most one scope's ids.
   await queryable.query(

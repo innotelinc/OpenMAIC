@@ -6,7 +6,7 @@
  * is the only way to change it — the SlideNavRail thumbnails and the
  * canvas pager buttons must both go through that same pair, or the two
  * affordances would drift apart. This module derives the pager's read-only
- * view (index / count / boundary flags / neighbour ids) from the store data
+ * view (index / count / boundary flags / neighbor ids) from the store data
  * so the UI layer renders it without duplicating the deck math.
  */
 export interface ScenePagerState {

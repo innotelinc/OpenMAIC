@@ -552,7 +552,7 @@ describe('a freshness sync with other writes outstanding', () => {
     await act(async () => source.emitFreshness());
     expect(titleOf('scene-1')).toBe('typed locally');
 
-    // The page stayed (a cancelled unload, a return from the back/forward cache).
+    // The page stayed (a canceled unload, a return from the back/forward cache).
     // The frame for this rev has been consumed, so nothing else would wake the sync.
     keepalive.release();
     await settle(100);

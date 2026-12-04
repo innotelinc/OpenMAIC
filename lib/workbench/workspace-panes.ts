@@ -180,7 +180,7 @@ export function openCourseTabs(
 }
 
 /**
- * Close one tab. Closing the active tab selects its right-hand neighbour, or
+ * Close one tab. Closing the active tab selects its right-hand neighbor, or
  * the previous tab when it was last. Closing the final tab empties the browser.
  */
 export function closeCourseTab(tabs: WorkspaceCourseTabs, courseId: string): WorkspaceCourseTabs {

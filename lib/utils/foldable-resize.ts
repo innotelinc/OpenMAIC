@@ -8,7 +8,7 @@
  * drag back outward past the threshold plus a small hysteresis unfolds it, and
  * the edge follows the pointer again. A drag may also start folded (from the
  * folded pane's own edge). The remembered size is never touched by a fold. A
- * press released without moving changes nothing, and a cancelled pointer
+ * press released without moving changes nothing, and a canceled pointer
  * leaves things as they are.
  *
  * The drag is tracked on the window from pointerdown on, not on the handle:

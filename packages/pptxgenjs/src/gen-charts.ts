@@ -1132,7 +1132,7 @@ function makeChartType (chartType: CHART_NAME, data: IOptsChartData[], opts: ICh
 								strXml += '              </a:r>'
 								// Apply XY values at end of custom label
 								// Do not apply the values if the label was empty or just spaces
-								// This allows for selective labelling where required
+								// This allows for selective labeling where required
 								if (opts.dataLabelFormatScatter === 'customXY' && !/^ *$/.test(label)) {
 									strXml += '              <a:r>'
 									strXml += '                  <a:rPr lang="' + (opts.lang || 'en-US') + '" baseline="0" dirty="0"/>'

@@ -32,7 +32,7 @@ export async function recordExpiredWorkspace(
   if (await store.recordArchiveDiscard(row, discard, true)) row.archive_discard = discard;
 }
 
-/** A committed release cannot be cancelled by activity or authorize new writes. */
+/** A committed release cannot be canceled by activity or authorize new writes. */
 export function environmentReleaseCommitted(
   row: Pick<Study, 'archive_discard' | 'idle_turn_cleanup'>,
   environmentId: string,

@@ -1,7 +1,7 @@
 ---
 name: slide-dsl
 title: "页面数据结构"
-description: The complete slide DSL manual — the canvas and its background, the ten element types field by field with units, defaults and legal values, where each type keeps its words, which field the renderer actually paints when two disagree, exactly what happens to the HTML you put in `content`, and the structure schema that is now the ONLY thing a write is checked against. Nothing filters your markup and nothing normalises your values, so this manual is the whole of what makes a page render correctly. Load it before patching a field you have not patched before, when a patch comes back rejected, when a patch lands but nothing moves on screen, or when you need to know where a colour, a font, a table cell or a code line really lives. This is a field reference and not a procedure — `page-clone` and `pro-editing` decide which pages to touch, `slide-craft` decides what a good page looks like, and this one says what the JSON means.
+description: The complete slide DSL manual — the canvas and its background, the ten element types field by field with units, defaults and legal values, where each type keeps its words, which field the renderer actually paints when two disagree, exactly what happens to the HTML you put in `content`, and the structure schema that is now the ONLY thing a write is checked against. Nothing filters your markup and nothing normalizes your values, so this manual is the whole of what makes a page render correctly. Load it before patching a field you have not patched before, when a patch comes back rejected, when a patch lands but nothing moves on screen, or when you need to know where a color, a font, a table cell or a code line really lives. This is a field reference and not a procedure — `page-clone` and `pro-editing` decide which pages to touch, `slide-craft` decides what a good page looks like, and this one says what the JSON means.
 ---
 
 # The slide DSL
@@ -12,13 +12,13 @@ and leaving every neighbouring field byte-identical.
 
 **Read this part first, because it changes how you should use everything below.**
 The write path stores what you send. There is no markup allow-list, no
-sanitizer, no colour or font normalisation, no geometry clamping, no house style
+sanitizer, no color or font normalization, no geometry clamping, no house style
 applied on the way in. `patch_stage` checks one thing — that the resulting
 document still matches the DSL **structure** schema (field names, types, required
 fields, closed objects) — and then persists your value byte for byte.
 
 So there is nothing between you and the screen. A structurally legal page can
-still be an unreadable page: markup the renderer never styles, a colour on a
+still be an unreadable page: markup the renderer never styles, a color on a
 field nothing paints, a formula snapshot that disagrees with its source. The
 guard rail catches shape, not meaning. **This manual is the meaning.** Where it
 tells you how the renderer behaves, that is the whole of your knowledge — write
@@ -127,7 +127,7 @@ falls through to plain white `#fff`**, not to another payload you left behind:
 | absent     | —                                  | `#fff`                                                                                                        |
 
 `gradient.colors` is `[{ pos, color }, …]` where `pos` is a **percentage number**
-(`0`–`100`, written without the `%`) and `color` any CSS colour. `rotate` is
+(`0`–`100`, written without the `%`) and `color` any CSS color. `rotate` is
 degrees.
 
 Setting `background.color` while `type` is still `'gradient'` changes nothing you
@@ -218,7 +218,7 @@ Worked examples, one call each:
 | One table cell            | `/content/canvas/elements/5/data/0/0/text`    | `"净利润"`                                         |
 | One line of code          | `/content/canvas/elements/9/lines/1/content`  | `"total = price * count"`                            |
 | A shape's label           | `/content/canvas/elements/3/text/content`     | `<p>第二阶段</p>`                                  |
-| A glyph colour default    | `/content/canvas/elements/2/defaultColor`     | `"#1f4e79"`                                        |
+| A glyph color default    | `/content/canvas/elements/2/defaultColor`     | `"#1f4e79"`                                        |
 | One chart label           | `/content/canvas/elements/6/data/labels/2`    | `"Q3"`                                             |
 | An element's position     | `/content/canvas/elements/2/left`             | `120`                                              |
 | The page background       | `/content/canvas/background/color`            | `"#f7f7f5"`                                        |
@@ -269,7 +269,7 @@ stored, and the error message names the offending path.
 16. A field on the wrong type — `latex` on a text element, `content` on an image.
 
 That list is exhaustive for the write path. Notice what is **not** on it: no tag
-check, no CSS check, no colour-format check, no length limit, no geometry bound,
+check, no CSS check, no color-format check, no length limit, no geometry bound,
 no contrast rule, no check that `html` agrees with `latex`, no check that a chart's
 `series` matches its `labels`. Those are all yours to get right.
 
@@ -296,9 +296,9 @@ always the same: **write for the intersection.** The known divergences are
 
 - **list markers** — restored by the preview renderer's stylesheet, absent in
   playback (see [the HTML section](#the-rendering-truth-of-content-html));
-- **`paragraphSpace` on a text element** — honoured by the preview renderer, inert
+- **`paragraphSpace` on a text element** — honored by the preview renderer, inert
   in playback;
-- **`vAlign` on a text element and per-side `borders` on a table cell** — honoured
+- **`vAlign` on a text element and per-side `borders` on a table cell** — honored
   by the preview renderer, ignored in playback;
 - **a plain-text `content` with newlines** — the preview renderer sets
   `white-space: pre-line` when the string contains no markup at all, so the
@@ -339,7 +339,7 @@ common geometry.
 
 | Optional field   | Type / values                    | Default when absent | What the renderer does with it                                                |
 | ---------------- | -------------------------------- | ------------------- | ----------------------------------------------------------------------------- |
-| `fill`           | colour string                    | none                | Background colour of the box — painted on the **declared** `height` only       |
+| `fill`           | color string                    | none                | Background color of the box — painted on the **declared** `height` only       |
 | `outline`        | `{ style?, width?, color? }`     | none                | A rectangular SVG stroke at the box bounds                                     |
 | `lineHeight`     | number (multiplier)              | `1.5`               | `line-height` on the content box                                               |
 | `wordSpace`      | number (px)                      | `0`                 | `letter-spacing` on the content box                                            |
@@ -357,12 +357,12 @@ Words live in **`content`**.
 1. **`defaultColor` and `defaultFontName` are only defaults.** They are set on the
    container, so any inline `color` / `font-family` inside `content` wins by ordinary
    inheritance. An element whose paragraphs carry `color:#C00000` does not change
-   colour when you patch `defaultColor`. Change the inline span, or change both.
+   color when you patch `defaultColor`. Change the inline span, or change both.
 2. **The box has 10 px of padding on all four sides**, so the usable text area is
    `(width - 20) × (height - 20)`.
 3. **`height` does not clip.** The content box is auto-height inside a fixed-height
    frame with visible overflow, so text longer than the box **spills out** and can
-   land on top of the element below it. The `fill` colour and the `outline` stop at
+   land on top of the element below it. The `fill` color and the `outline` stop at
    the declared `height`, which is what makes the overflow obvious once you look.
    Text that no longer fits needs a smaller `font-size` or a bigger `height`, not a
    hope that it will be cropped.
@@ -411,7 +411,7 @@ winner.
 | `align`         | yes      | —       | `top` / `middle` / `bottom` — the **vertical** anchor, not horizontal   |
 | `lineHeight`    | no       | `1.625` | Multiplier                                                             |
 | `wordSpace`     | no       | `0`     | px                                                                     |
-| `paragraphSpace`| no       | `5`     | px — **honoured in playback here**, unlike on a text element            |
+| `paragraphSpace`| no       | `5`     | px — **honored in playback here**, unlike on a text element            |
 | `type`          | no       | —       | Same authoring metadata as `textType`; unread by renderers              |
 
 A shape with no `text` object has no words at all; giving it one means supplying
@@ -432,7 +432,7 @@ edges in the preview renderer — keep a margin of your own if a tight fit matte
 | `radius`       | number (px)                                     | Corner radius — **only takes effect when `clip.shape` is a rect-type shape**             |
 | `flipH` / `flipV` | boolean                                      | Mirrors the picture                                                                     |
 | `shadow`       | `{ h, v, blur, color }`                         | `drop-shadow` filter                                                                    |
-| `colorMask`    | colour string                                   | A flat colour layer painted over the picture — an opaque value hides the picture entirely |
+| `colorMask`    | color string                                   | A flat color layer painted over the picture — an opaque value hides the picture entirely |
 | `softEdge`     | number (px)                                     | Preview renderer only — feathers the edges. **Inert in playback**                        |
 | `imageType`    | `pageFigure` / `itemFigure` / `background`       | Authoring metadata. **No renderer reads it**                                            |
 | `fixedRatio`   | boolean                                         | Editor resize constraint; no visual effect                                              |
@@ -464,7 +464,7 @@ needs `width` and `height` re-derived together.
 | `end`      | `[x, y]`                                   | End point, same origin — the vector `end - start` is the line             |
 | `width`    | number (px)                                | **Stroke thickness, not length.** Length comes from the endpoints         |
 | `style`    | `solid` / `dashed` / `dotted`              | Dash pattern is derived from `width`, so a thick dashed line has long dashes |
-| `color`    | colour string                              | Stroke and marker colour                                                 |
+| `color`    | color string                              | Stroke and marker color                                                 |
 | `points`   | `[start, end]`, each `''` / `'arrow'` / `'dot'` | End markers. `''` means none. Marker size is `max(width, 2) × 3` px    |
 | `shadow`   | `{ h, v, blur, color }`                    | `drop-shadow` filter                                                     |
 | `broken`   | `[x, y]`                                   | One elbow — path becomes `start → point → end`                            |
@@ -489,10 +489,10 @@ patching `start` / `end`.
 | `data`       | `{ labels: string[], legends: string[], series: number[][] }`       | The whole dataset                                            |
 | `themeColors`| string[]                                                          | Series palette, in order                                     |
 | `options`    | `{ lineSmooth?, stack? }`                                          | `lineSmooth` for `line` / `area`; `stack` for `bar` / `column` / `line` / `area` |
-| `fill`       | colour string                                                     | Background of the chart box                                  |
+| `fill`       | color string                                                     | Background of the chart box                                  |
 | `outline`    | `{ style?, width?, color? }`                                       | A rectangular stroke at the box bounds                       |
-| `textColor`  | colour string                                                     | Axis labels, legend text and data labels                     |
-| `lineColor`  | colour string                                                     | Grid split lines                                             |
+| `textColor`  | color string                                                     | Axis labels, legend text and data labels                     |
+| `lineColor`  | color string                                                     | Grid split lines                                             |
 
 Words live in **`data.labels[]`** and **`data.legends[]`**; numbers live in
 **`data.series[][]`** — one `series` row per legend, one entry per label. Relabelling
@@ -552,7 +552,7 @@ becomes `&nbsp;`**. That has three consequences you must design around:
 1. `\n` in a cell **is** a line break — the one place in the DSL where a raw newline
    renders.
 2. **Inline `style` attributes inside a cell do not work.** `style="color: red"`
-   becomes `style="color:&nbsp;red"`, which is not a valid declaration, so the colour
+   becomes `style="color:&nbsp;red"`, which is not a valid declaration, so the color
    is dropped. Same for any attribute value with a space in it, and for a
    two-class `class`. Cell appearance comes from `cell.style`, not from markup.
 3. Text with spaces will **not wrap** at those spaces. Playback's
@@ -569,8 +569,8 @@ white text; `rowFooter` does the same to the last row; `colHeader` / `colFooter`
 paint the first / last column in `theme.color` at 30 % alpha; every other even row
 gets it at 10 %. A cell's own `style.backcolor` and `style.color` beat all of it.
 
-**Field playback ignores** (preview renderer honours it): `cell.borders` — playback
-always draws the table-level `outline` on all four sides. Both renderers honour
+**Field playback ignores** (preview renderer honors it): `cell.borders` — playback
+always draws the table-level `outline` on all four sides. Both renderers honor
 `cell.padding`. `cell.vAlign` only aligns text inside the declared row-height
 content box; if the browser stretches the row, that box remains centred in the
 full cell.
@@ -594,7 +594,7 @@ merges, change only `text` and never the span numbers.
 | `latex`      | string                         | The source. Required                                                   |
 | `html`       | string                         | The KaTeX snapshot — **this is what the renderer paints**               |
 | `align`      | `left` / `center` / `right`    | Horizontal placement inside the box, default `center`                  |
-| `color`      | colour string                  | Applied to the container; KaTeX glyphs inherit it                      |
+| `color`      | color string                  | Applied to the container; KaTeX glyphs inherit it                      |
 | `path`       | SVG `d` string                 | Legacy fallback, used only with `viewBox` and only when `html` is absent |
 | `viewBox`    | `[w, h]`                       | Legacy fallback, same condition                                        |
 | `strokeWidth`| number                         | Legacy fallback stroke width                                           |
@@ -642,7 +642,7 @@ what the typing animation and the per-line diff key off.
 Highlighting is loaded for a fixed set of languages — `python`, `javascript`,
 `typescript`, `json`, `go`, `rust`, `java`, `c`, `cpp`, `html`, `css`, `bash`, `sql`,
 `yaml`, `markdown`, `jsx`, `tsx`. **Any other value renders as unhighlighted plain
-text** rather than failing, so `language: "py"` silently loses colour where
+text** rather than failing, so `language: "py"` silently loses color where
 `"python"` keeps it.
 
 ### video
@@ -669,7 +669,7 @@ geometry. Optional `ext`. No teaching text.
 
 **Playback does not render audio elements at all** — the element type is simply not
 in playback's dispatch table, so the element occupies its box invisibly. The preview
-renderer draws a click-to-play speaker button, honours `loop`, and does **not** honour
+renderer draws a click-to-play speaker button, honors `loop`, and does **not** honor
 `autoplay` there either.
 
 Do not use an audio element to make a page speak. A page's spoken narration is the
@@ -758,7 +758,7 @@ attribute is applied by the browser.** The useful question is not "is this prope
 supported" but "does anything override it, and does the layout give it room". The
 properties you will actually reach for, and what to expect:
 
-| Property                                  | Behaviour                                                                                     |
+| Property                                  | Behavior                                                                                     |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `color`                                   | Applied. Beats `defaultColor`, which is only the inherited container value                     |
 | `font-family`                             | Applied. Beats `defaultFontName`. Give a fallback stack; an unavailable face silently substitutes |
@@ -777,11 +777,11 @@ properties you will actually reach for, and what to expect:
 | `display`, `position`, `width`, `height`, `overflow` | Applied. They work, and they are also how a page ends up with content clipped or stacked where you did not intend |
 | `background` with a gradient, `-webkit-text-fill-color`, `mask-image` | Applied by the browser. Effective in playback; **not reproduced by the PPTX export** |
 
-**Colour formats.** Any CSS colour works — `#rgb`, `#rrggbb`, `#rrggbbaa`,
-`rgb()`, `rgba()`, `hsl()`, and the named colours. The renderer never parses colour
+**Color formats.** Any CSS color works — `#rgb`, `#rrggbb`, `#rrggbbaa`,
+`rgb()`, `rgba()`, `hsl()`, and the named colors. The renderer never parses color
 strings for `content`; the browser does. For consistency with the rest of the page,
 match whatever notation the element you are editing already uses. (Element-level
-colour *fields* — `defaultColor`, `fill`, a line's `color`, a cell's `color` — are
+color *fields* — `defaultColor`, `fill`, a line's `color`, a cell's `color` — are
 also passed through untouched, with one exception: the PPTX export converts them.)
 
 ### What happens to markup the renderer does not know
@@ -889,7 +889,7 @@ Page-level paths worth remembering: `/content/canvas/background/color`,
 - **The words live in a different field in every type.** `content`, `text.content`,
   `data[row][col].text`, `lines[].content`, `data.labels[]`. Find it in the source
   JSON; do not guess it.
-- **Nothing filters your markup and nothing normalises your values.** The structure
+- **Nothing filters your markup and nothing normalizes your values.** The structure
   schema is the only check. Everything about how a page *looks* is your
   responsibility and this manual's subject.
 - **Patch the winner, not the loser.** Check the precedence table before concluding a

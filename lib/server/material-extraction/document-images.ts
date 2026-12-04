@@ -73,7 +73,7 @@ interface KeptImage {
  * an image missing from the answer could not be downloaded, and is in
  * `retryable` when another attempt may download it (not when a limit, its
  * size or its content left it out). An abort of `signal` (the extraction is
- * cancelled) stops the downloads and fails this.
+ * canceled) stops the downloads and fails this.
  */
 async function downloadedImages(
   candidates: ReadonlyArray<{ data?: string }>,

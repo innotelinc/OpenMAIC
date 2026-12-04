@@ -54,7 +54,7 @@ async function deploymentSlots(config: ModelConfigFile, { legacy = false } = {})
   });
 }
 
-/** Analyse one material with the services the slots resolve to, as a run does. */
+/** Analyze one material with the services the slots resolve to, as a run does. */
 async function analyze(material: ReturnType<typeof source>, services?: ExtractionServices) {
   const { resolveExtractionServices } = await import('@/lib/server/material-extraction/services');
   return analyzeMaterial(

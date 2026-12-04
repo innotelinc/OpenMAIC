@@ -62,6 +62,6 @@ For every `procedural-skill` scene fill `widgetOutline` with the real contract:
 ## If the requirement is not vocational
 
 If the requirement has no operation flow, no tools or equipment state, and no
-safety or pass/fail judgement (e.g. a maths derivation, a poetry reading), say
+safety or pass/fail judgement (e.g. a math derivation, a poetry reading), say
 so in one sentence in your chat message and plan an ordinary course instead. Do
 not force `procedural-skill` onto a topic that has no procedure.

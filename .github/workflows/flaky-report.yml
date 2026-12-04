@@ -3,7 +3,7 @@ name: Flaky CI Report
 # Once a week, list workflow attempts from the last 7 days that failed and then
 # passed on the same commit (a re-run, or a later run of the same workflow),
 # with the failing jobs, steps and Vitest tests. The report goes to the job
-# summary and to a single tracking issue labelled `flaky-report`, which is
+# summary and to a single tracking issue labeled `flaky-report`, which is
 # updated in place. Logic and tests live in .github/scripts/flaky-report.mjs.
 #
 # Manual runs are dry runs (job summary only) unless dry_run is unchecked.

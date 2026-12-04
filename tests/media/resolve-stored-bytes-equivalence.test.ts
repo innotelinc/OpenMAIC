@@ -405,7 +405,7 @@ interface Outcome {
 }
 
 /**
- * The one intended divergence from the frozen behaviour.
+ * The one intended divergence from the frozen behavior.
  *
  * A ref the pool never allocated cannot be in it, so the current resolver does
  * not lease it; the frozen implementations still ask and are told no. Both
@@ -422,7 +422,7 @@ const LEASE_CALL = 'lease:';
  * one asks only about references the pool could be holding. Both are answered
  * the same way (see `arm`), so the outcomes stay comparable — but the frozen
  * call log carries requests the current one never makes, and comparing those
- * would only re-assert the skip this normalisation exists to allow.
+ * would only re-assert the skip this normalization exists to allow.
  *
  * Filtered by the reference actually asked for, which is not always the matrix
  * reference: a compatibility row's id is split on `:` before it is leased.
@@ -443,7 +443,7 @@ function arm(pool: string, fetchMode: string, tasks: Record<string, unknown>) {
     async (ref: string, use: (url: string | null) => Promise<Blob | null>) => {
       mocks.calls.push(`lease:${ref}`);
       // The pool cannot hold a ref it never allocated, so a placeholder is a
-      // miss whatever the case says — modelled here rather than by dropping the
+      // miss whatever the case says — modeled here rather than by dropping the
       // ref from the matrix, which would lose its coverage of the task and
       // compatibility-row levels. The current resolver skips the lease for such
       // a ref; the frozen implementation still asks and is answered the same

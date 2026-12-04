@@ -130,7 +130,7 @@ function audioIdOf(scene: Scene, index = 0): string | undefined {
   return (scene as unknown as { actions: Array<{ audioId?: string }> }).actions[index]?.audioId;
 }
 
-/** The local audio table, modelled so one step can read what the last wrote. */
+/** The local audio table, modeled so one step can read what the last wrote. */
 function modelAudioTable(): Map<string, Record<string, unknown>> {
   const rows = new Map<string, Record<string, unknown>>();
   mocks.audioPut.mockImplementation(async (row: Record<string, unknown>) => {

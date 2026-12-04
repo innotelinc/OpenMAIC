@@ -18,7 +18,7 @@ export default defineConfig({
   // Each shard's run stops inside the job's 20-minute budget (a passing shard
   // takes about 3 minutes after a 4-minute setup): Playwright then reports the
   // tests still running by name, and the report is uploaded, instead of the job
-  // being cancelled with neither.
+  // being canceled with neither.
   globalTimeout: process.env.CI ? 13 * 60_000 : undefined,
   use: {
     baseURL: 'http://localhost:3002',

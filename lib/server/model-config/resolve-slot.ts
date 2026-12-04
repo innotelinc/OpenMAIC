@@ -242,7 +242,7 @@ function resolveTarget(
   }
   // A service whose official endpoint is per region (Azure Speech) names its
   // region with an endpoint of its own: one on the official host is the
-  // vendor's, not a custom one, and is used in its normalised form. Anything
+  // vendor's, not a custom one, and is used in its normalized form. Anything
   // else stays custom (which only the deployment may configure for media).
   const official =
     provider.baseUrl !== undefined

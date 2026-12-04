@@ -143,7 +143,7 @@ export interface ChatNode {
    * disclosure. Concatenating it into `text` is what made a failed run read
    * like a console line (the failure text and its retry hint welded into one
    * run-on sentence), and made two failures with the same cause impossible to
-   * recognise as the same fact.
+   * recognize as the same fact.
    */
   detail?: string;
   /**
@@ -367,8 +367,8 @@ export interface WorkbenchFold {
    * without ever reaching `agent_end` — a plain failure — therefore paints no
    * card: nothing was produced to point at, and the user's own bubble already
    * shows the `@` pill. A run that is interrupted and repaired and then stopped
-   * (`session_end` cancelled) is different: the answer's sightings survive the
-   * repair, so the cancelled terminal flush paints the card set (see `agent_end`
+   * (`session_end` canceled) is different: the answer's sightings survive the
+   * repair, so the canceled terminal flush paints the card set (see `agent_end`
    * and `session_end`).
    *
    * See `lib/workbench/run-courses` for what counts as a sighting.
@@ -552,7 +552,7 @@ export interface WorkbenchEvent {
  * twenty-nine chances to miss one.
  *
  * So the reset is not a list of assignments, it is this object; the return type is
- * the complete state, so a field added to the fold that is not initialised here
+ * the complete state, so a field added to the fold that is not initialized here
  * fails to compile; and `tests/workbench/draft-conversation-reset.test.ts` walks
  * the live store's keys against it, so a field added to the store but not to this
  * factory fails there.
@@ -911,7 +911,7 @@ function hasLiveQuestion(chat: readonly ChatNode[], candidate: ChatNode): boolea
  * being a prefix of the intended sequence — which is the argument for not having
  * the extra events at all.
  *
- * NARROW ON PURPOSE. Only the skill-load shape is recognised here (`skillLoadId`:
+ * NARROW ON PURPOSE. Only the skill-load shape is recognized here (`skillLoadId`:
  * a `read` of `<dir>/SKILL.md`), so every other tool keeps drawing its card from
  * `tool_execution_start` exactly as before — including its timing, which for a
  * batch of parallel calls is one card per call as each STARTS, not all at once
@@ -1605,7 +1605,7 @@ export function foldEvent(state: WorkbenchFold, event: WorkbenchEvent): Workbenc
            exchange's card set — and a log old enough to lack `stageId` may
            predate the pi frames the per-exchange rule flushes on, which would
            leave such a session with no course card at all. So this one row keeps
-           its original behaviour verbatim: appended right here, at most one per
+           its original behavior verbatim: appended right here, at most one per
            session, and the renderer falls back to the session's own stage.
            Everything WITH a stageId goes through `agent_end` instead. */
         const legacyRowExists = next.chat.some(
@@ -1762,7 +1762,7 @@ export function foldEvent(state: WorkbenchFold, event: WorkbenchEvent): Workbenc
         // transcript that already says the run stopped. A stopped run has
         // nothing still running, so the cards say so.
         //
-        // A run that was interrupted and then repaired can end cancelled
+        // A run that was interrupted and then repaired can end canceled
         // without ever reaching `agent_end` — a server restart parked it
         // (`session_interrupted`) and the next instance resumed it
         // (`session_resumed`) only for the stop to land before pi closed the

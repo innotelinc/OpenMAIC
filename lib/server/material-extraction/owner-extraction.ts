@@ -118,7 +118,7 @@ export interface OwnerExtractionDependencies extends ExtractorRegistryDependenci
 export interface OwnerExtractionRunState {
   lost: boolean;
   /**
-   * Aborted once the run is cancelled (its claim found lost, which a deleted
+   * Aborted once the run is canceled (its claim found lost, which a deleted
    * source also makes it, or the runner stopping): what the run waits on that
    * can be stopped (image downloads) stops.
    */
@@ -504,7 +504,7 @@ async function extractOrReuse(
         outcome: await ownerDocumentOutcome(artifact, provider, { signal }),
       };
     } catch (error) {
-      // A cancelled run stops here; it is no provider's failure to fall back from.
+      // A canceled run stops here; it is no provider's failure to fall back from.
       if (error instanceof DocumentImageParseError || signal?.aborted) throw error;
       errors.push(documentFailureLine(provider, error));
       failures.push(error);
@@ -571,7 +571,7 @@ async function publishReused(
 export interface OwnerExtractionWorkerOptions {
   leaseTtlMs?: number;
   heartbeatIntervalMs?: number;
-  /** Aborted when the runner stops: the run is cancelled, not settled (its lease expires). */
+  /** Aborted when the runner stops: the run is canceled, not settled (its lease expires). */
   signal?: AbortSignal;
 }
 
@@ -613,7 +613,7 @@ export async function runNextOwnerExtraction(
   try {
     await runClaimedOwnerExtraction(claim, dependencies, state);
   } catch (error) {
-    // A cancelled run settles nothing: the claim is someone else's, or the
+    // A canceled run settles nothing: the claim is someone else's, or the
     // runner stopped and the lease expires for another instance to take.
     if (
       !(error instanceof OwnerExtractionClaimLostError) &&
@@ -670,7 +670,7 @@ export interface OwnerExtractionRunnerOptions extends OwnerExtractionWorkerOptio
  * expires) and waits for those runs, so shutdown closes the pool only after
  * them.
  *
- * The wait is bounded, because a provider call cannot be cancelled and may
+ * The wait is bounded, because a provider call cannot be canceled and may
  * never return, and a shutdown must end. When it runs out, `stop` says so
  * (`drained: false`) instead of pretending the runs finished. A run still
  * going when the pool closes cannot write anything: every write of a run is

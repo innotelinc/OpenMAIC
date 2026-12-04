@@ -1407,7 +1407,7 @@ export function useChatSessions(options: UseChatSessionsOptions = {}) {
       );
 
       // Retire presentation work before callers start another session. An action
-      // already inside ActionEngine cannot be cancelled, so wait for it to settle.
+      // already inside ActionEngine cannot be canceled, so wait for it to settle.
       if (wasStreaming) {
         retireActiveLiveRequest(sessionId);
       } else {

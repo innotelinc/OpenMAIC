@@ -118,7 +118,7 @@ describe('shouldDropPendingStop', () => {
   });
 
   it('lifts on any terminal status, not just cancelled', () => {
-    // cancelled is the normal answer; succeeded/failed mean the run reached the
+    // canceled is the normal answer; succeeded/failed mean the run reached the
     // finish line first, which is a correction to show, not an error to report.
     for (const status of TERMINAL) {
       expect(shouldDropPendingStop({ pendingStop: true, status })).toBe(true);

@@ -9,7 +9,7 @@
  * have to agree across a crash.
  *
  * These pin the fold half: the card appears, it settles, a REAL execution does not
- * get two cards, and no other tool's behaviour moves.
+ * get two cards, and no other tool's behavior moves.
  */
 import { describe, expect, it } from 'vitest';
 

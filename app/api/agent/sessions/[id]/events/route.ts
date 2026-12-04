@@ -163,7 +163,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
                 ...event,
                 // A degraded catch-up set `backlogDone` without draining, so
                 // events arriving while recovering are still history: keep
-                // labelling them backlog until the real signal goes out.
+                // labeling them backlog until the real signal goes out.
                 phase: backlogDone && !degradedCaughtUp ? 'live' : 'backlog',
               })}\n\n`,
             )

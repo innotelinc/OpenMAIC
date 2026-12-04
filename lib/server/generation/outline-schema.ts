@@ -107,7 +107,7 @@ function mediaGenerations(value: unknown): SceneOutline['mediaGenerations'] {
 /**
  * A quiz configuration the content generator can use as it is, or none at
  * all (the generator then applies its defaults): every member present and
- * recognised, a question count within bounds, at least one question type.
+ * recognized, a question count within bounds, at least one question type.
  */
 function quizConfig(value: unknown): SceneOutline['quizConfig'] {
   const quiz = record(value);

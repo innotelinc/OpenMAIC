@@ -85,7 +85,7 @@ jobs:
       contents: read
     # storage's PostgreSQL contract suites skip themselves without a database.
     # Publishing storage without ever running them would ship the one backend
-    # whose behaviour only a real PostgreSQL can confirm.
+    # whose behavior only a real PostgreSQL can confirm.
     services:
       postgres:
         image: postgres:16
@@ -287,7 +287,7 @@ jobs:
         env:
           RELEASE_ARTIFACTS: ${{ runner.temp }}/openmaic-package-tarballs
 
-      # The environment's branch rule is the real boundary; this is defence in
+      # The environment's branch rule is the real boundary; this is defense in
       # depth, and it catches the case the rule cannot see. First-parent only:
       # plain reachability would also accept every intermediate commit of every
       # branch merged with a merge commit, including states no reviewer ever
@@ -342,7 +342,7 @@ jobs:
             sleep 30
           done
 
-      # No install or build runs in this job. This whole-tree check is defence
+      # No install or build runs in this job. This whole-tree check is defense
       # in depth after repository code has run. It exists precisely because
       # code ran before it, so its reference point must be GITHUB_SHA, which
       # that code cannot move, rather than HEAD, which it can. Disabling

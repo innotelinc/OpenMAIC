@@ -152,6 +152,6 @@ Titles name the finding or the question, not the folder.
 ## If the requirement is not research-driven
 
 If the topic is timeless textbook knowledge with no external fact to verify —
-a maths derivation, a classic text, an established skill — say so in one
+a math derivation, a classic text, an established skill — say so in one
 sentence in your chat message and plan an ordinary course instead. Do not run
 research theatre on a topic that needs no research.

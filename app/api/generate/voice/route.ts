@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
 
     // Whether a configured provider registers voices depends on its options (a
     // VoxCPM backend without runtime registration does not). The deprecated
-    // request path keeps its behaviour.
+    // request path keeps its behavior.
     if (
       !deleting &&
       connection.origin === 'configuration' &&

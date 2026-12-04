@@ -506,7 +506,7 @@ describe('PBL v2 single-call planner — scenario roleplay', () => {
     expect(char.persona).toBeTruthy();
     expect(char.situation).toBeTruthy();
 
-    // Scene visual: caption + motifs + valid hex colours kept.
+    // Scene visual: caption + motifs + valid hex colors kept.
     expect(project.scenario!.sceneVisual!.caption).toBeTruthy();
     expect(project.scenario!.sceneVisual!.motifs!.length).toBeGreaterThan(0);
     expect(project.scenario!.sceneVisual!.accent).toBe('#ffb38a');

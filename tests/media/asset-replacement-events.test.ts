@@ -74,7 +74,7 @@ describe('asset replacement events', () => {
   it('propagates a same-id replacement to a mounted consumer in another realm', async () => {
     // Tab B: a consumer holding a lease, listening on its own channel instance.
     // The module-local observer set is shared in-process, so the peer realm is
-    // modelled by a second channel that mirrors what tab B's module would do.
+    // modeled by a second channel that mirrors what tab B's module would do.
     const refreshedInPeerTab: string[] = [];
     const peerChannel = new BroadcastChannel('maic-asset-replacements');
     peerChannel.onmessage = (event: MessageEvent) => {
@@ -92,7 +92,7 @@ describe('asset replacement events', () => {
 
   it('still notifies local observers when the channel is unavailable', async () => {
     const original = globalThis.BroadcastChannel;
-    // @ts-expect-error - modelling an environment without the API
+    // @ts-expect-error - modeling an environment without the API
     delete globalThis.BroadcastChannel;
     const observed: string[] = [];
     const stop = observeAssetReplacements((ref) => {

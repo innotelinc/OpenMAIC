@@ -9,7 +9,7 @@
  *
  * The PR 6.1 fix: cache the summary onto `microtask.engagement` at
  * the moment the task completes (or is skipped), so the evaluator
- * always has data. These tests pin the cache behaviour.
+ * always has data. These tests pin the cache behavior.
  */
 import { describe, expect, it } from 'vitest';
 import { advanceMicrotask } from '@/lib/pbl/v2/operations/kernel/progress';

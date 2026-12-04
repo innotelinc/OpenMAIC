@@ -17,7 +17,7 @@
  *
  * The flag is dropped the moment the fold's status moves off the value it
  * had when send was pressed — the runner confirmed (live), or a terminal
- * `session_end` settled the send (failed / cancelled / succeeded) — or by
+ * `session_end` settled the send (failed / canceled / succeeded) — or by
  * the POST failure path in the component, which clears it directly. Keeping
  * the flag while the status has NOT moved is deliberate: for a posted
  * follow-up the runner emits its resume before it can settle, so an
@@ -72,7 +72,7 @@ export function shouldDropPendingSend(input: {
  * after an in-flight tool call returns, which can be tens of seconds — and
  * writing `session_end`. So the flag is held on the fold's own liveness rather
  * than on any local timer, and it lifts on whatever terminal status arrives
- * (cancelled normally; succeeded or failed if the run beat the cancel to the
+ * (canceled normally; succeeded or failed if the run beat the cancel to the
  * finish line, which is a correction, not an error to report).
  *
  * Deliberately NOT the `shouldDropPendingSend` shape ("status moved off the

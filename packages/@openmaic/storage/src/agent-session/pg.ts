@@ -851,7 +851,7 @@ export class PgAgentSessionStore
         const now = this.clock();
         // A cancel request is terminal: the session must never be re-leased
         // for another attempt (a restart would otherwise resurrect a session
-        // the user already cancelled). Settle it as cancelled under the same
+        // the user already canceled). Settle it as canceled under the same
         // lock the claim would have used, then keep scanning.
         if (previous.cancel_requested_at !== null && previous.cancel_requested_at !== undefined) {
           await this.settleCancelledAtClaim(tx, candidate.id, now, previous.attempt);
@@ -1380,7 +1380,7 @@ export class PgAgentSessionStore
     // PAGE, not the whole remainder of the log: the live tail polls this
     // every couple of hundred milliseconds, and ranking the entire tail on
     // each poll was the stream's biggest cost. A compaction judgment at a
-    // page edge sees no neighbour across the boundary and keeps the extra
+    // page edge sees no neighbor across the boundary and keeps the extra
     // frame — a harmless middle frame the fold overwrites (reference
     // semantics).
     //

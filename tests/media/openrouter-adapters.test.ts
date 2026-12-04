@@ -163,7 +163,7 @@ describe('OpenRouter video adapter', () => {
 
 describe('openRouterBaseUrl', () => {
   it('trims a pasted endpoint back to the API root', () => {
-    // The settings field is labelled "Base URL" but reads like a request URL,
+    // The settings field is labeled "Base URL" but reads like a request URL,
     // so pasting the full endpoint is the natural mistake; untrimmed it built
     // `/api/v1/images/images` and 404'd.
     expect(openRouterBaseUrl('https://openrouter.ai/api/v1/images')).toBe(

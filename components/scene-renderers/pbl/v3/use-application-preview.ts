@@ -127,7 +127,7 @@ export function useApplicationPreview(
   const [refreshNeeded, setRefreshNeeded] = useState(false);
   const [frameVersion, setFrameVersion] = useState(0);
   const observedRevision = useRef<number | null>(null);
-  // A dispatched launch may finish after its fetch is cancelled or fails.
+  // A dispatched launch may finish after its fetch is canceled or fails.
   // Keep the old page visible, but do not reuse it as the restarted app's page.
   const replacementNeeded = useRef(false);
   // Request cancellation also happens on pause/status checks. Only another

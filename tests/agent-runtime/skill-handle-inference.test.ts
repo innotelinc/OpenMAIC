@@ -6,7 +6,7 @@
  * anywhere. Nothing needs to parse that for the AGENT (skills are listed in the
  * system prompt and opened with pi's native `read`), but the session's
  * `skillId` still feeds the outline-constraint pointer. So the server
- * recognises the leading handle and records it, which keeps that guardrail
+ * recognizes the leading handle and records it, which keeps that guardrail
  * pointed at something without putting a special case back into any composer.
  */
 import { describe, expect, it, vi } from 'vitest';

@@ -12,8 +12,8 @@
  * teacher is first and cannot be removed (the last-teacher guard lives in
  * `agent-ops`); AI classmates below it reorder and can leave the class.
  *
- * Colours: the chrome is theme tokens, so the panel reads correctly in both
- * themes. The one exception is each classmate's OWN colour, which is data on the
+ * Colors: the chrome is theme tokens, so the panel reads correctly in both
+ * themes. The one exception is each classmate's OWN color, which is data on the
  * agent and therefore stays an inline value.
  */
 
@@ -343,7 +343,7 @@ function ClassmateCard({
 }: ClassmateCardProps) {
   const { t } = useI18n();
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
-  // The agent's own colour is data, so it stays an inline value; everything
+  // The agent's own color is data, so it stays an inline value; everything
   // around it is a theme token.
   const ringColor = agent.color || 'var(--muted-foreground)';
   const personaPreview = agent.persona?.slice(0, 35) || t('edit.roster.noPersona');

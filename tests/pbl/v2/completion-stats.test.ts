@@ -665,7 +665,7 @@ describe('computeCompletionStats', () => {
       },
     ];
     const stats = standardStats(p);
-    // Labelled signature → localised label; unlabelled signature → humanised
+    // Labeled signature → localised label; unlabelled signature → humanised
     // fallback (spaced words, never the raw snake_case token).
     expect(stats.stageDetails[0].conceptsInStage).toEqual([
       '为什么 set 能自动去重',

@@ -233,7 +233,7 @@ function stageLegacyModelSettings(legacy: LegacyModelSettingsState): boolean {
 
 /**
  * The version 5 migration of a persisted blob of an earlier `version`: the
- * old shapes normalised, model settings set aside for import, the voice tied
+ * old shapes normalized, model settings set aside for import, the voice tied
  * to the provider it was picked for, and every provider field dropped, unless
  * setting them aside failed: then they are kept (in `legacyModelSettings`)
  * until a later load stages them.

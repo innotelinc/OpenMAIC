@@ -113,7 +113,7 @@ Titles are the lecture's own steps, in the language of the subject.
 
 ## If the request is not a lecture
 
-If the user wants to practise a skill, produce something of their own, or work
+If the user wants to practice a skill, produce something of their own, or work
 through exercises, say so in one sentence and use `workshop-style` instead.
 Wrapping a practice request in a lecture produces a course the learner watches
 and cannot use.

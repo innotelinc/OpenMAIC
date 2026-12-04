@@ -198,7 +198,7 @@ export function WorkspaceRequestActivity({
 
   if (!track || !view || !shown) return null;
   return (
-    // The classic visualizers loop with motion; this honours reduced motion for all of them.
+    // The classic visualizers loop with motion; this honors reduced motion for all of them.
     <MotionConfig reducedMotion="user">
       <RequestPreview
         view={view}

@@ -639,7 +639,7 @@ describe('discussion TTS under a mobile autoplay policy', () => {
    * reached, so it is allowed to play once.
    *
    * What this can and cannot show: it shows that one element serves every line
-   * instead of one per line (the bug), and it shows the hook's behaviour when a
+   * instead of one per line (the bug), and it shows the hook's behavior when a
    * play() is refused. It cannot show that the first play() of the discussion
    * element is allowed on a real device — that element is created after an
    * awaited TTS fetch, so whether the mobile rule covers it is a question only a

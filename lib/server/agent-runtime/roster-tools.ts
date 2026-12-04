@@ -310,7 +310,7 @@ export function buildRosterTools(deps: RosterToolDeps): AgentTool<never, never>[
         };
       }
 
-      // A binding is only worth persisting when synthesis can actually honour
+      // A binding is only worth persisting when synthesis can actually honor
       // it. It must be one of the voices list_voices reports — the deployment's
       // served, keyed providers' presets plus voices registered this session —
       // so the agent binds only what it was shown (or just registered).

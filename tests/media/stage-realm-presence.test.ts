@@ -6,7 +6,7 @@ import {
 } from '@/lib/media/stage-realm-presence';
 
 /**
- * A peer realm is modelled with its own channel: it answers presence probes the
+ * A peer realm is modeled with its own channel: it answers presence probes the
  * way a second tab's bound module would.
  */
 function peerHoldingStage(stageId: string): BroadcastChannel {
@@ -53,7 +53,7 @@ describe('stage realm presence', () => {
 
   it('reports unknown when the environment has no BroadcastChannel', async () => {
     const original = globalThis.BroadcastChannel;
-    // @ts-expect-error - modelling an environment without the API
+    // @ts-expect-error - modeling an environment without the API
     delete globalThis.BroadcastChannel;
     try {
       expect(await probeStageRealmPresence('stage-1')).toBe('unknown');

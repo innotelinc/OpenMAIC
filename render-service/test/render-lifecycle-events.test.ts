@@ -228,7 +228,7 @@ describe('render job lifecycle events', () => {
   });
 
   it('closes the lifecycle for a job cancelled before it ever started', async () => {
-    // Cancelling a queued job takes a different path from cancelling a running
+    // Canceling a queued job takes a different path from canceling a running
     // one. If it skipped the finished event, a submitted job would simply never
     // be heard from again and any success rate built on these events would be
     // silently wrong.
@@ -337,7 +337,7 @@ describe('admission and preview route events', () => {
 
   /**
    * Collect through the injected sink, not the console: that is the seam an
-   * embedder uses, and asserting on it is what proves the route events honour
+   * embedder uses, and asserting on it is what proves the route events honor
    * it rather than writing straight to stdout.
    */
   function captureEmitted(): RenderEvent[] {

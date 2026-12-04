@@ -123,7 +123,7 @@ const parsing = (status: MaterialExtractionStatus) => status === 'pending' || st
 
 /**
  * One icon set for the list (#1835 review §2): chevrons, folders and files
- * share a size, a stroke and a colour, so a row's slots line up.
+ * share a size, a stroke and a color, so a row's slots line up.
  */
 const ROW_ICON = {
   // One 20 px line: the icon sits on the name's first line, however it wraps.
@@ -229,7 +229,7 @@ function StatusLabel({
       data-testid={testId}
       data-status={status}
       className={cn(
-        // A chip: its colour says the state at a glance, its words say which.
+        // A chip: its color says the state at a glance, its words say which.
         'inline-flex max-w-full items-center gap-1.5 rounded-full font-medium leading-none',
         compact ? 'h-5 px-1.5 text-[11px]' : 'h-6 px-2 text-[12px]',
         failure && (compact ? 'pr-0' : 'pr-0.5'),
@@ -330,7 +330,7 @@ const USAGE_TRACK = 'ml-[26px] h-1.5 overflow-hidden rounded-full bg-[color:var(
 
 /**
  * A bar's fill. Anything stored shows at least a sliver, so a small library
- * does not read as an empty one; a nearly full one turns to the failure colour.
+ * does not read as an empty one; a nearly full one turns to the failure color.
  */
 function UsageFill({ share, used }: { readonly share: number; readonly used: number }) {
   return (
@@ -416,7 +416,7 @@ interface UploadEntry {
  * The page's own uploads: each file is a row until it is stored (then the
  * listing shows it) or fails (then the row says why, until dismissed). Either
  * way the list is read again once the file is done.
- * Uploads are not cancelled by leaving the page; their rows go with it.
+ * Uploads are not canceled by leaving the page; their rows go with it.
  */
 function useLibraryUploads(onUploaded: (stored: boolean) => void) {
   const { t, locale } = useI18n();

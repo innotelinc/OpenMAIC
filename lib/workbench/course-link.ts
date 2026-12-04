@@ -34,7 +34,7 @@ export function splitRunCourseCards(
 /**
  * The course id inside a link the agent wrote, or `null`.
  *
- * Recognised: `/classroom/<id>` (the course's own route) and any href carrying
+ * Recognized: `/classroom/<id>` (the course's own route) and any href carrying
  * `?course=<id>` (the workspace's own param). Anything else is `null`, and the
  * caller must then leave the anchor exactly as it was.
  */

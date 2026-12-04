@@ -451,7 +451,7 @@ describe('DSL stage tools', () => {
 
 /**
  * Untrusted content discipline: tool results that carry fetched/material
- * content are DATA, never assistant speech. The row shows the labelled form —
+ * content are DATA, never assistant speech. The row shows the labeled form —
  * the argument the reader chose, plus a chip that names the source as outside
  * the session — and the fetched body stays in the result section behind the
  * disclosure, never promoted to the one-line summary.

@@ -40,7 +40,7 @@ export type SvgPath = ReturnType<typeof parseSvgPath>;
  * @param d SVG path d属性
  *
  * Returns an empty array if the path is malformed (e.g. unrecognised commands).
- * Mirrors the defensive behaviour of {@link getSvgPathRange}: a single bad path
+ * Mirrors the defensive behavior of {@link getSvgPathRange}: a single bad path
  * (often produced by upstream LLM hallucinations) shouldn't take down the whole
  * PPTX export.
  */

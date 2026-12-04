@@ -229,7 +229,7 @@ const WOFF2_EXT = /\.woff2(\?|#|$)/i;
 
 const isWoff2Url = (url: string) => WOFF2_EXT.test(url) || /^data:font\/woff2/i.test(url);
 
-/** `format()` hints of the fallback formats this optimisation may remove. */
+/** `format()` hints of the fallback formats this optimization may remove. */
 const NON_WOFF2_FORMAT =
   /^(?:woff|truetype|opentype|embedded-opentype|collection|svg)(?:-variations)?$/;
 
@@ -263,7 +263,7 @@ function isNonWoff2FontEntry(entry: string): boolean {
 }
 
 /**
- * Woff2-preference optimisation. A browser uses the first `src` entry it
+ * Woff2-preference optimization. A browser uses the first `src` entry it
  * supports and never reaches the ones after it, so once an entry is an
  * unconditional woff2 (see `isUnconditionalWoff2Entry`) the woff/ttf/otf/eot
  * fallbacks that follow it in the same list are removed instead of being
@@ -342,7 +342,7 @@ async function inlineParsedCssUrls(
  * In an @font-face `src` list with an unconditional woff2, the woff/ttf/otf/eot
  * fallbacks after it are removed instead of inlined (see
  * `pruneNonWoff2FontFallbacks`); every other source keeps the normal
- * inline-everything behaviour.
+ * inline-everything behavior.
  */
 export async function inlineCssUrls(
   css: string,

@@ -124,7 +124,7 @@ export function planRegenerateApply(
   // tool name is known and is anything else, treat the result as actions-only
   // (a non-regenerate tool that happens to echo a content-shaped payload must
   // not clobber the slide). Undefined toolName keeps the legacy shape-based
-  // behaviour for back-compat.
+  // behavior for back-compat.
   const contentAllowed = toolName === undefined || toolName === 'regenerate_scene';
 
   if (contentAllowed && details.content && Array.isArray(details.content.elements)) {

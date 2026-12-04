@@ -44,9 +44,9 @@ function getDimensions(aspectRatio?: string): { width: number; height: number } 
 }
 
 /**
- * Normalise a user-entered base URL to the API root.
+ * Normalize a user-entered base URL to the API root.
  *
- * The settings field is labelled "Base URL" but reads like a request URL, so
+ * The settings field is labeled "Base URL" but reads like a request URL, so
  * pasting the full endpoint (`.../api/v1/images`) is the natural mistake — and
  * it silently builds `.../api/v1/images/images`, which 404s. Trim a trailing
  * slash and a trailing `/images` or `/videos` so both forms work.

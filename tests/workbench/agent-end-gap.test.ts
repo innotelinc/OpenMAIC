@@ -11,7 +11,7 @@
  *
  * The close for that case was written, but it lived in a SECOND
  * `case 'agent_end'` further down the same switch, where a switch can never
- * reach it. What is pinned here is the behaviour, not the shape: the exchange's
+ * reach it. What is pinned here is the behavior, not the shape: the exchange's
  * own end closes its gap, and doing so does not disturb the course row that the
  * same event flushes.
  */

@@ -36,7 +36,7 @@ export function VideoInsertPicker({ labels, onInsert }: VideoInsertPickerProps) 
     try {
       onInsert({ src: await fileToDataUrl(file), ext: extensionFrom(file.name) });
     } catch {
-      // A cancelled or unreadable local file should leave the picker open.
+      // A canceled or unreadable local file should leave the picker open.
     }
   };
 

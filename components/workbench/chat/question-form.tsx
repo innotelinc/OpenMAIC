@@ -92,7 +92,7 @@ export function QuestionForm({
 
   /**
    * Focus follows the highlight — that is what makes ↑↓ navigation real rather
-   * than a coloured border, and what puts the first option under the keyboard the
+   * than a colored border, and what puts the first option under the keyboard the
    * moment the form appears. The one exception is the selected "other" row,
    * where the thing to type into is the box, not the row.
    */
