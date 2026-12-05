@@ -26,9 +26,6 @@
     "components/edit/PlaybackChromeRoot.tsx": {
       "cancelled": 4
     },
-    "components/edit/surfaces/quiz/QuestionCard.tsx": {
-      "colours": 1
-    },
     "components/scene-renderers/pbl/v2/chat.tsx": {
       "cancelled": 3
     },
@@ -77,9 +74,6 @@
     },
     "components/workbench/workspace/use-tree-drag.ts": {
       "travelled": 2
-    },
-    "docker-compose.classroom-sso.yml": {
-      "dialling": 1
     },
     "e2e/tests/interactive-observation-lifecycle.spec.ts": {
       "cancelled": 3
@@ -216,26 +210,14 @@
       "practises": 1,
       "practising": 1
     },
-    "lib/pbl/v2/agents/tier-guidance.ts": {
-      "artefact": 1
-    },
-    "lib/pbl/v2/operations/runtime/eval-prompts.ts": {
-      "practised": 1
-    },
     "lib/pbl/v3/conversation.ts": {
       "cancelled": 2
     },
     "lib/pbl/v3/types.ts": {
       "cancelled": 1
     },
-    "lib/playback/engine.ts": {
-      "cancelled": 1
-    },
     "lib/sandbox/types.ts": {
       "cancelled": 1
-    },
-    "lib/server/agent-runtime/course-tools.ts": {
-      "colour": 1
     },
     "lib/server/agent-runtime/event-notify-bus.ts": {
       "cancelled": 5
@@ -245,9 +227,6 @@
     },
     "lib/server/agent-runtime/runner.ts": {
       "cancelled": 5
-    },
-    "lib/server/agent-runtime/web-search.ts": {
-      "behaviour": 1
     },
     "lib/server/pbl-v3/application.ts": {
       "cancelled": 1
@@ -325,9 +304,6 @@
       "practises": 4,
       "practising": 8
     },
-    "packages/@openmaic/generation/test/__snapshots__/scene-prompt-golden.test.ts.snap": {
-      "cancelled": 1
-    },
     "packages/@openmaic/renderer/src/elements/latex/BaseLatexElement.tsx": {
       "cancelled": 3
     },
@@ -344,12 +320,6 @@
     "packages/@openmaic/storage/test/agent-session-contract.ts": {
       "cancelled": 9
     },
-    "packages/@openmaic/storage/test/asset-http-egress.test.ts": {
-      "labelling": 1
-    },
-    "packages/@openmaic/storage/test/pg-agent-session-material.test.ts": {
-      "honours": 1
-    },
     "packages/@openmaic/storage/test/pg-agent-session-store.test.ts": {
       "cancelled": 5
     },
@@ -365,9 +335,6 @@
     },
     "packages/@openmaic/storage/test/schema-release-1-1.ts": {
       "cancelled": 2
-    },
-    "packages/docs/content/docs/vocational-task-engine.mdx": {
-      "practise": 1
     },
     "public/vendor/gsap.min.js": {
       "initialised": 1
@@ -448,9 +415,6 @@
     "tests/agent-runtime/course-generation.test.ts": {
       "labour": 6
     },
-    "tests/agent-runtime/material-tools.test.ts": {
-      "honours": 1
-    },
     "tests/agent-runtime/park-attempt-budget.pg.test.ts": {
       "cancelled": 2
     },
@@ -468,15 +432,6 @@
       "normalised": 1,
       "normalises": 1
     },
-    "tests/agent-runtime/tts-abort-timeout.test.ts": {
-      "cancelled": 1
-    },
-    "tests/agent-runtime/user-skill-fence.test.ts": {
-      "summarise": 1
-    },
-    "tests/ai/llm-fallback.test.ts": {
-      "behaviour": 1
-    },
     "tests/api/export-video-render-mixed-pool.test.ts": {
       "cancelled": 1,
       "cancelling": 1
@@ -485,17 +440,8 @@
       "cancelled": 2,
       "cancelling": 1
     },
-    "tests/audio/openai-tts-gateway-voice.test.ts": {
-      "recognises": 1
-    },
     "tests/audio/voice-registration-cache.test.ts": {
       "cancelled": 6
-    },
-    "tests/classroom/generation-permission.test.ts": {
-      "honours": 1
-    },
-    "tests/edit/course-timeline.test.ts": {
-      "neighbour": 1
     },
     "tests/edit/edit-dock-lifecycle.test.ts": {
       "cancelled": 1
@@ -503,20 +449,8 @@
     "tests/export/archive-media-coherence-matrix.test.ts": {
       "labelled": 2
     },
-    "tests/export/inline-assets.test.ts": {
-      "honours": 1
-    },
     "tests/export/narration.test.ts": {
       "behaviour": 4
-    },
-    "tests/export/svg-path-parser.test.ts": {
-      "behaviour": 1
-    },
-    "tests/generation/browser-entry.test.ts": {
-      "cancelled": 1
-    },
-    "tests/hooks/use-discussion-tts.test.ts": {
-      "cancelled": 1
     },
     "tests/lib/agent/runtime/run-native-child.test.ts": {
       "cancelled": 4
@@ -527,26 +461,14 @@
     "tests/lib/chat/pi/director-compaction.test.ts": {
       "cancelled": 2
     },
-    "tests/lib/chat/pi/director-lifecycle.test.ts": {
-      "cancelled": 1
-    },
     "tests/lib/chat/pi/native-child-consumer.test.ts": {
       "cancelled": 3
-    },
-    "tests/lib/chat/pi/native-web-search.test.ts": {
-      "cancelled": 1
-    },
-    "tests/lib/chat/pi/whiteboard-visibility.test.ts": {
-      "cancelled": 1
     },
     "tests/lib/interactive/chat-observation.test.ts": {
       "cancelled": 1
     },
     "tests/media/provider-media-download-bounds.test.ts": {
       "cancelled": 3
-    },
-    "tests/media/sniff-audio-container.test.ts": {
-      "honours": 1
     },
     "tests/pbl/v2/fixtures/planner-single-call-system-scenario.txt": {
       "artefact": 1,
@@ -570,25 +492,13 @@
       "practising": 1,
       "summarising": 1
     },
-    "tests/pbl/v2/locale.test.ts": {
-      "artefact": 1
-    },
     "tests/pbl/v2/planner-single-call.test.ts": {
       "practise": 1,
       "recognise": 1
     },
-    "tests/pbl/v2/progress.test.ts": {
-      "cosy": 1
-    },
-    "tests/pbl/v2/runtime-llm-entry.test.ts": {
-      "honours": 1
-    },
     "tests/pbl/v2/scene-stage.test.ts": {
       "colour": 1,
       "colours": 1
-    },
-    "tests/pbl/v2/simulator.test.ts": {
-      "behaviour": 1
     },
     "tests/pbl/v2/types.test.ts": {
       "analyse": 1,
@@ -609,23 +519,11 @@
     "tests/pbl/v3/evaluation.test.ts": {
       "cancelled": 1
     },
-    "tests/pbl/v3/response.test.ts": {
-      "cancelled": 1
-    },
     "tests/pbl/v3/runtime.pg.test.ts": {
       "cancelled": 34
     },
     "tests/persistence/_schema-snapshots.ts": {
       "cancelled": 6
-    },
-    "tests/persistence/owner-material-extraction.pg.test.ts": {
-      "cancelled": 1
-    },
-    "tests/persistence/owner-material-extraction.test.ts": {
-      "cancelled": 1
-    },
-    "tests/prompts/requirements-to-outlines-pbl.test.ts": {
-      "practise": 1
     },
     "tests/sandbox/e2b-compatible.test.ts": {
       "cancelled": 11
@@ -633,35 +531,14 @@
     "tests/sandbox/managed-workspace.test.ts": {
       "cancelled": 6
     },
-    "tests/server/generation-run/deadline.test.ts": {
-      "cancelled": 1
-    },
     "tests/server/generation-runs.pg.test.ts": {
       "cancelled": 3
-    },
-    "tests/server/material-extraction.pg.test.ts": {
-      "cancelling": 1
-    },
-    "tests/server/model-config/media.test.ts": {
-      "honours": 1
     },
     "tests/server/model-config/official-endpoints.test.ts": {
       "normalised": 2
     },
-    "tests/server/resolve-model-policy.test.ts": {
-      "honours": 1
-    },
     "tests/settings/config-modes-ui.test.ts": {
       "labelled": 3
-    },
-    "tests/settings/model-settings-ui.test.ts": {
-      "labelled": 1
-    },
-    "tests/settings/server-settings-ui.test.ts": {
-      "labelled": 1
-    },
-    "tests/slide-renderer/touch-event.test.ts": {
-      "recognises": 1
     },
     "tests/standalone-player/media-ports.test.ts": {
       "cancelling": 2
@@ -669,18 +546,12 @@
     "tests/standalone-player/sequencer.test.ts": {
       "cancelled": 2
     },
-    "tests/store/settings-model-settings-migration.test.ts": {
-      "normalises": 1
-    },
     "tests/store/video-render.test.ts": {
       "cancelled": 4
     },
     "tests/utils/fetch-event-source.test.ts": {
       "cancelled": 8,
       "honours": 1
-    },
-    "tests/video-export/split-cue.test.ts": {
-      "neighbour": 1
     },
     "tests/web-fetch/deepseek.test.ts": {
       "cancelled": 4
@@ -694,20 +565,8 @@
     "tests/web-search/brave.test.ts": {
       "cancelled": 3
     },
-    "tests/web-search/cancellation.test.ts": {
-      "cancelled": 1
-    },
-    "tests/web-search/deepseek.test.ts": {
-      "cancelled": 1
-    },
-    "tests/web-search/kimi.test.ts": {
-      "cancelled": 1
-    },
     "tests/workbench/composer-send-state.test.ts": {
       "cancelled": 3
-    },
-    "tests/workbench/conversation-course.test.ts": {
-      "summarise": 1
     },
     "tests/workbench/material-library-page.test.ts": {
       "cancelled": 2
@@ -718,9 +577,6 @@
     },
     "tests/workbench/request-activity.test.ts": {
       "cancelled": 1
-    },
-    "tests/workbench/request-schedule.test.ts": {
-      "colour": 1
     },
     "tests/workbench/session-cancel-client.test.ts": {
       "cancelled": 3
@@ -747,9 +603,6 @@
     "tests/workbench/workspace-order.test.ts": {
       "neighbour": 2
     },
-    "tests/workbench/workspace-paging.test.ts": {
-      "honours": 1
-    },
     "tests/workbench/workspace-pane-folds.test.ts": {
       "cancelled": 2,
       "labelled": 1
@@ -761,9 +614,6 @@
     },
     "tests/workbench/workspace-preview-open-course.test.ts": {
       "cancelled": 2
-    },
-    "tests/workbench/workspace-rail-session-rename.test.ts": {
-      "labelled": 1
     }
   }
 }

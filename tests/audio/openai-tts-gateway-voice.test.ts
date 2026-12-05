@@ -33,7 +33,7 @@ function sentBody(): Record<string, unknown> {
 }
 
 describe('voiceForModel', () => {
-  it('recognises a Gemini TTS model id, including a gateway-prefixed one', () => {
+  it('recognizes a Gemini TTS model id, including a gateway-prefixed one', () => {
     expect(isGeminiTtsModel(GEMINI_MODEL)).toBe(true);
     expect(isGeminiTtsModel('gemini-3.1-flash-tts-preview')).toBe(true);
     expect(isGeminiTtsModel('gpt-4o-mini-tts')).toBe(false);

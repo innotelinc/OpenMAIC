@@ -24,7 +24,7 @@ it('retains structured errors and arrays for their existing caller handling', as
   expect(await readPblJson(Response.json(['sample']))).toEqual(['sample']);
 });
 it('preserves deliberate cancellation', async () => {
-  const aborted = new DOMException('Cancelled', 'AbortError');
+  const aborted = new DOMException('Canceled', 'AbortError');
   const response = new Response();
   vi.spyOn(response, 'json').mockRejectedValueOnce(aborted);
   await expect(readPblJson(response)).rejects.toBe(aborted);

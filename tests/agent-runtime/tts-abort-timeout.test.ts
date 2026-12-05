@@ -160,7 +160,7 @@ describe('TTS abort propagation and per-request timeout', () => {
     mocks.fetch.mockReset();
   });
 
-  it('generate_tts returns the interrupted shape when cancelled mid-synthesis', async () => {
+  it('generate_tts returns the interrupted shape when canceled mid-synthesis', async () => {
     const captured: AbortSignal[] = [];
     hungTransport(captured);
     const store = makeStore(courseDoc());

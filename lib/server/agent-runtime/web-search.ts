@@ -95,7 +95,7 @@ export function searchPromptBlock(): string {
     '## Web search',
     '',
     'You have `web_search`. Use it when the topic needs facts you cannot be sure of — recent',
-    'developments, exact figures, version-specific behaviour — and skip it for timeless material.',
+    'developments, exact figures, version-specific behavior — and skip it for timeless material.',
     'Cite what you use in the page content naturally; do not dump raw URLs at the learner.',
   ].join('\n');
 }

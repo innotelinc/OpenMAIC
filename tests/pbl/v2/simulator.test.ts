@@ -216,7 +216,7 @@ describe('PBL v2 — Scene narrator system prompt (increment 3 — live narratio
     const ms = p.milestones.find((m) => m.scenarioStage === 'roleplay')!;
     const prompt = buildNarratorSystemPrompt(p, ms, ms.microtasks[0]);
     // actions / reactions / body language ARE the narrator's job
-    expect(prompt).toMatch(/NON-VERBAL behaviour/i);
+    expect(prompt).toMatch(/NON-VERBAL behavior/i);
     expect(prompt).toMatch(/我皱了皱眉/); // the example: a character cannot self-narrate this
     // but it must never voice OR paraphrase what a character SAYS
     expect(prompt).toMatch(/never summarize or paraphrase WHAT THEY SAY/i);

@@ -158,7 +158,7 @@ describe('DeepSeek web search', () => {
     await expect(searchWithDeepSeek({ query: 'q', apiKey: 'key' })).rejects.toThrow();
     for (const error of [
       new TypeError('fetch failed'),
-      new DOMException('Cancelled', 'AbortError'),
+      new DOMException('Canceled', 'AbortError'),
     ]) {
       proxyFetch.mockRejectedValueOnce(error);
       await expect(searchWithDeepSeek({ query: 'q', apiKey: 'key' })).rejects.toBe(error);

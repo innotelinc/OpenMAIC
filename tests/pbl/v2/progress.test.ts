@@ -263,7 +263,7 @@ describe('PBL v2 progress — scenario normalization (degradation safety net)', 
   it('keeps a coherent scenario (cast + full prep→roleplay→wrapup skeleton) intact', () => {
     const p = makeProject();
     p.scenario = {
-      setting: 'A cosy campus café',
+      setting: 'A cozy campus café',
       characters: [{ id: 'char-1', name: '小敏', persona: '内向的同学，说话轻声细语' }],
     };
     p.schemaVersion = 1;

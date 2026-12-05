@@ -420,7 +420,7 @@ describe('discussion TTS synthesis lookahead', () => {
     expect(audio.paused).toBe(false);
     expect(audio.volume).toBe(0);
     expect(hook.shouldHold()).toEqual({ holding: true, segmentDone: 0 });
-    await respond(1); // A cancelled prefetch must never be consumed.
+    await respond(1); // A canceled prefetch must never be consumed.
     mocks.settings.ttsMuted = false;
     enabled = true;
     await act(async () => root.render(createElement(Probe)));

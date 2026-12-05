@@ -91,7 +91,7 @@ export function QuestionCard({ question: q, index, expanded, onToggle }: Props) 
           : 'border-zinc-200/80 hover:border-zinc-300 hover:shadow-[0_8px_24px_-16px_rgba(24,24,27,0.25)] dark:border-zinc-800 dark:hover:border-zinc-700',
       )}
     >
-      {/* Left accent rail — colours the active question by its type. */}
+      {/* Left accent rail — colors the active question by its type. */}
       <div
         aria-hidden
         className={cn(

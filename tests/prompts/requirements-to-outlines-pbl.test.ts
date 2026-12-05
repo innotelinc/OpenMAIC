@@ -3,7 +3,7 @@ import { buildPrompt, PROMPT_IDS } from '@openmaic/generation';
 
 function outlinePromptText() {
   const prompt = buildPrompt(PROMPT_IDS.REQUIREMENTS_TO_OUTLINES, {
-    requirement: 'Create a role-play PBL where I practise comforting a stressed friend',
+    requirement: 'Create a role-play PBL where I practice comforting a stressed friend',
     pdfContent: 'None',
     availableImages: 'No images available',
     userProfile: '',

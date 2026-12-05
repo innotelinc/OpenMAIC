@@ -281,7 +281,7 @@ describe('the roster reveal', () => {
   const roster = [
     { id: 't', name: 'Ms Chen', role: 'teacher', avatar: '/avatars/teacher.png', color: '#3b82f6' },
     { id: 's1', name: 'Lin', role: 'student', avatar: '/avatars/a.png', color: '#10b981' },
-    { id: 's2', name: 'Bo', role: 'student', avatar: '/avatars/b.png', color: 'not-a-colour' },
+    { id: 's2', name: 'Bo', role: 'student', avatar: '/avatars/b.png', color: 'not-a-color' },
   ];
   const frames = [
     start(0),

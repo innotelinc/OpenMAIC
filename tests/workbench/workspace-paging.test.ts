@@ -60,7 +60,7 @@ describe('pageList', () => {
     expect(pageList(rows(50), 1.9).visible).toHaveLength(RAIL_INITIAL_ROWS + RAIL_PAGE_SIZE);
   });
 
-  it('honours an overridden window', () => {
+  it('honors an overridden window', () => {
     const page = pageList(rows(30), 1, { initial: 3, pageSize: 5 });
     expect(page.visible).toHaveLength(8);
     expect(page.nextCount).toBe(5);

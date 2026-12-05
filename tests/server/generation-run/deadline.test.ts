@@ -25,7 +25,7 @@ describe('step deadlines', () => {
       run.signal,
       (signal) =>
         new Promise((_resolve, reject) =>
-          signal.addEventListener('abort', () => reject(new Error('cancelled'))),
+          signal.addEventListener('abort', () => reject(new Error('canceled'))),
         ),
     );
     run.abort();

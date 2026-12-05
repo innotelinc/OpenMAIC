@@ -124,7 +124,7 @@ describe('applyTimelineEntry', () => {
     expect(applied.structureChanged).toBe(true);
   });
 
-  it('jumps to the page an edit belongs to, and lands on a neighbour after redoing a deletion', () => {
+  it('jumps to the page an edit belongs to, and lands on a neighbor after redoing a deletion', () => {
     const before = doc([scene('a'), scene('b', { title: 'x' }), scene('c')], 'b');
     const edited = doc([scene('a'), scene('b', { title: 'y' }), scene('c')], 'b');
     const entry = step(before, edited);

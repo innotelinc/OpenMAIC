@@ -537,7 +537,7 @@ describe('inlineCssUrls', () => {
     expect(failed).toEqual([]);
   });
 
-  it('honours format("woff2") hints on extensionless and mis-named font URLs', async () => {
+  it('honors format("woff2") hints on extensionless and mis-named font URLs', async () => {
     const css =
       "@font-face{font-family:K;src:url(https://fonts.example/k?id=1) format('woff2'),url(K-legacy.woff) format(\"woff2\"),url(K.ttf) format('truetype')}";
     const calls: string[] = [];

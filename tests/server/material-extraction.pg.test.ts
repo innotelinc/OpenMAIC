@@ -498,7 +498,7 @@ describe.skipIf(!contractUrl)('material extraction at upload on PostgreSQL', () 
     });
   });
 
-  it('drops an extraction whose material is deleted, cancelling the extractor and holding the slot until it stops', async () => {
+  it('drops an extraction whose material is deleted, canceling the extractor and holding the slot until it stops', async () => {
     const material = await upload('gone.pdf');
     const started = gate();
     const finished = gate();

@@ -69,7 +69,7 @@ describe('registered Web Search provider cancellation', () => {
     });
 
     expect(providerSignal).toBe(controller.signal);
-    controller.abort(new DOMException('request cancelled', 'AbortError'));
+    controller.abort(new DOMException('request canceled', 'AbortError'));
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
     expect(providerSignal?.aborted).toBe(true);

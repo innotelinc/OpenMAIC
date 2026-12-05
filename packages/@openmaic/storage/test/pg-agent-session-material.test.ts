@@ -210,7 +210,7 @@ describe('PgAgentSessionMaterialStore with PGlite', () => {
     });
   });
 
-  test('honours the table-name override for the material table', async () => {
+  test('honors the table-name override for the material table', async () => {
     const overrideDb = new PGlite();
     await overrideDb.waitReady;
     await ensureAgentSessionSchema(overrideDb);

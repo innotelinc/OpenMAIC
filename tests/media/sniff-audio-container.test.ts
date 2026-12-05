@@ -62,7 +62,7 @@ describe('sniffAudioContainer behind an ID3v2 tag', () => {
     expect(await sniffAudioBlob(new Blob([mpeg]))).toBe('mp3');
   });
 
-  it('honours a syncsafe size above 127 bytes', async () => {
+  it('honors a syncsafe size above 127 bytes', async () => {
     const adts = tagged([0xff, 0xf1, 0x50, 0x80], 4000);
     expect(await sniffAudioBlob(new Blob([adts]))).toBe('aac');
   });

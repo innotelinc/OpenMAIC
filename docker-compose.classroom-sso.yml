@@ -3,7 +3,7 @@
 #
 # Runs beside the classroom on its host rather than on the edge host because
 # the app's own port is then closed to the LAN entirely (127.0.0.1 in the
-# classroom's .env) — a LAN host can no longer bypass the sign-in by dialling
+# classroom's .env) — a LAN host can no longer bypass the sign-in by dialing
 # 192.168.1.59:3000.
 name: openmaic-sso
 

@@ -84,7 +84,7 @@ describe('Native whiteboard visibility correlation', () => {
       timeoutMs: 1_000,
       dispatch: async () => {},
     });
-    controller.abort('cancelled');
+    controller.abort('canceled');
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
   });
 });

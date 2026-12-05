@@ -328,7 +328,7 @@ describe('material agent tools', () => {
     expect(JSON.stringify(result)).not.toContain('extractor rejected input');
   });
 
-  it('honours the wait bound and returns current per-material status', async () => {
+  it('honors the wait bound and returns current per-material status', async () => {
     let clock = 0;
     const wait = tool(
       buildMaterialTools({

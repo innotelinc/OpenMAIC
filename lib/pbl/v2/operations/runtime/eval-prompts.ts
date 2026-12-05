@@ -464,7 +464,7 @@ function buildScenarioFinalUser(project: PBLProjectV2, sc: PBLScenarioConfig): s
   const cast = (sc.characters ?? []).map((c) => `${c.name} (${c.persona})`).join('; ') || '(none)';
   const ctx = [
     `Setting: ${sc.setting}`,
-    sc.goal ? `Skill being practised: ${sc.goal}` : '',
+    sc.goal ? `Skill being practiced: ${sc.goal}` : '',
     sc.rules ? `Rules: ${sc.rules}` : '',
     sc.learnerRole ? `The learner's role: ${sc.learnerRole}` : '',
     `Character(s) they interacted with: ${cast}`,

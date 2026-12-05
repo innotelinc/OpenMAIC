@@ -6,7 +6,7 @@ import { changeOutlineType, isAbortError } from '@openmaic/generation/browser';
 
 describe('generation browser entry', () => {
   it('retains the public browser-safe helpers', () => {
-    expect(isAbortError(new DOMException('cancelled', 'AbortError'))).toBe(true);
+    expect(isAbortError(new DOMException('canceled', 'AbortError'))).toBe(true);
     expect(
       changeOutlineType(
         { id: 'one', type: 'slide', title: 'Lesson', description: '', keyPoints: [], order: 1 },

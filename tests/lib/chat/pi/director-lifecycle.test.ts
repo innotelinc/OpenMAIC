@@ -508,7 +508,7 @@ describe('Pi Director completion and request cancellation', () => {
     ]);
     expect(done(events).directorToolTrace?.[0]).toMatchObject({ isError: true });
   });
-  it('does not call a provider when cancelled during route model resolution', async () => {
+  it('does not call a provider when canceled during route model resolution', async () => {
     const controller = new AbortController();
     mocks.resolveModel.mockImplementation(async () => {
       controller.abort();

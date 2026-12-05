@@ -52,7 +52,7 @@ const { listUserSkills } = vi.hoisted(() => ({
             name: 'my-plain',
             title: 'Plain',
             description: 'Plain skill',
-            content: 'Always summarise at the end.',
+            content: 'Always summarize at the end.',
             version: 1 as const,
             createdAt: new Date(),
             updatedAt: new Date(),

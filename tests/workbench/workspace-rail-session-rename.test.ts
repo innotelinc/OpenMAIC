@@ -259,7 +259,7 @@ describe('the rail is a chat list', () => {
     expect(rest.querySelector('.ws-row-meta')?.textContent).not.toBe('');
   });
 
-  it('marks a chat waiting on the teacher’s answer with a labelled question mark', async () => {
+  it('marks a chat waiting on the teacher’s answer with a labeled question mark', async () => {
     await renderRail({}, { [NAMED]: true });
     await vi.waitFor(() => expect(byTestId(`pro-nav-session-${NAMED}`)).not.toBeNull());
     const awaiting = byTestId(`pro-nav-session-awaiting-${NAMED}`)!;

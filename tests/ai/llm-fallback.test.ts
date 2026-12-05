@@ -335,7 +335,7 @@ describe('callLLM retryable-failure fallback', () => {
     expect(fallbackMock.logFallbackFired).not.toHaveBeenCalled();
   });
 
-  it('keeps existing behaviour when no fallback configured', async () => {
+  it('keeps existing behavior when no fallback configured', async () => {
     fallbackMock.shouldFallbackFor.mockReturnValue(true);
     fallbackMock.resolveFallbackModel.mockResolvedValue(null);
     aiMock.generateText

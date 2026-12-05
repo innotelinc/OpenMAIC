@@ -8,7 +8,7 @@ function project(language = 'en-US'): PBLProjectV2 {
   return {
     uiPhase: 'hero',
     title: 'Demo Project',
-    description: 'Build a demo artefact.',
+    description: 'Build a demo artifact.',
     learningObjective: 'Practice a skill.',
     proficiency: 'beginner',
     language,

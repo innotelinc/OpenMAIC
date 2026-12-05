@@ -204,7 +204,7 @@ describe('PBL v2 runtime goes through the shared LLM entry point (#1003)', () =>
     expect(seenThinking).toBeUndefined();
   });
 
-  it('still honours the global kill switch when no config is supplied', async () => {
+  it('still honors the global kill switch when no config is supplied', async () => {
     process.env.LLM_THINKING_DISABLED = 'true';
     try {
       const { seenThinking } = await runEvaluation();

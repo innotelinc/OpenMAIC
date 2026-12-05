@@ -84,7 +84,7 @@ describe('resolveModel under allowUserKeys: false', () => {
     expect(mocks.getModelCalls).toHaveLength(0);
   });
 
-  it.each([true, undefined])('honours the request while allowUserKeys is %s', async (allow) => {
+  it.each([true, undefined])('honors the request while allowUserKeys is %s', async (allow) => {
     deployment(allow === undefined ? {} : { allowUserKeys: allow });
     const resolved = await resolveModel({ ...request, stage: 'quiz-grade', workspaceId: null });
     expect(resolved).toMatchObject({ modelId: 'gpt-4o-mini', apiKey: 'caller-key' });

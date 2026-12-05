@@ -226,7 +226,7 @@ describe('settings store v4 → v5', () => {
     warn.mockRestore();
   });
 
-  it('normalises an older shape before setting it aside', async () => {
+  it('normalizes an older shape before setting it aside', async () => {
     await hydrate(
       {
         webSearchApiKey: 'tvly-old',

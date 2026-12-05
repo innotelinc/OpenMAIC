@@ -101,7 +101,7 @@ async function flush() {
 
 function byLabel(label: string): HTMLElement {
   const found = document.body.querySelector<HTMLElement>(`[aria-label="${label}"]`);
-  if (!found) throw new Error(`No element labelled ${label}`);
+  if (!found) throw new Error(`No element labeled ${label}`);
   return found;
 }
 

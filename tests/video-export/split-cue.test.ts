@@ -174,7 +174,7 @@ describe('splitCue — time distribution', () => {
     }
   });
 
-  it('merges a sub-1.2s sliver into a neighbour (no flashing)', () => {
+  it('merges a sub-1.2s sliver into a neighbor (no flashing)', () => {
     // Two sentences but a tiny window → the shorter piece would be < MIN_CUE_MS.
     const text = '第一句话讲的是概念的基本定义和背景更详细的内容。好。';
     const out = splitCue(cue({ startMs: 0, endMs: 2000, text }));

@@ -223,7 +223,7 @@ describe('rule 5: a conversation that @-names an existing course', () => {
   const named = (key: string, stageId: string): ChatNode => ({
     key,
     kind: 'user',
-    text: 'summarise it',
+    text: 'summarize it',
     courseRefs: [{ kind: 'course', stageId, title: 'A' }],
   });
   it('works on the named course from then on: no preview, every later request included', () => {

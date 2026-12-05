@@ -16,7 +16,7 @@ describe('isTouchEvent', () => {
     expect(isTouchEvent(mouse)).toBe(false);
   });
 
-  it('recognises a touch event by its changedTouches list', () => {
+  it('recognizes a touch event by its changedTouches list', () => {
     const touch = { changedTouches: [{ pageX: 1, pageY: 2 }] } as unknown as TouchEvent;
     expect(isTouchEvent(touch)).toBe(true);
   });

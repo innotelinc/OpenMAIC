@@ -176,7 +176,7 @@ describe('Native Child web_search', () => {
     const pending = tool.execute('search-5', { query: 'current fact' }, controller.signal);
 
     expect(providerSignal).toBe(controller.signal);
-    controller.abort(new DOMException('request cancelled', 'AbortError'));
+    controller.abort(new DOMException('request canceled', 'AbortError'));
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
     expect(providerSignal?.aborted).toBe(true);

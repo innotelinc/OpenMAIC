@@ -245,7 +245,7 @@ describe.skipIf(!contractUrl)('owner-level material extraction on PostgreSQL', (
     await failedImageDownloadScenario(await boot());
   });
 
-  it('stops a run cancelled while an image download stalls, settling nothing', async () => {
+  it('stops a run canceled while an image download stalls, settling nothing', async () => {
     await cancelledImageDownloadScenario(await boot());
   });
 

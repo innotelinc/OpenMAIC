@@ -86,7 +86,7 @@ describe('withdrawing the retry affordance', () => {
   });
 });
 
-describe('retryMediaTask honours the same permission', () => {
+describe('retryMediaTask honors the same permission', () => {
   beforeEach(() => {
     resetGenerationPermissionsForTests();
     mocks.mediaDelete.mockReset().mockResolvedValue(undefined);

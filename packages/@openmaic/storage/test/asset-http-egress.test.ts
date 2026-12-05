@@ -279,7 +279,7 @@ describe('asset byte egress', () => {
     );
   });
 
-  test('mints the URL under the same authorization and labelling as a direct read', async () => {
+  test('mints the URL under the same authorization and labeling as a direct read', async () => {
     let seen:
       | { principal: AssetPrincipal; ref: string; request: AssetIndirectReadRequest }
       | undefined;

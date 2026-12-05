@@ -738,7 +738,7 @@ export class PlaybackEngine {
         this.triggerDelayTimer = setTimeout(() => {
           if (!this.isCurrentGeneration(generation)) return;
           this.triggerDelayTimer = null;
-          if (this.mode !== 'playing') return; // Cancelled if user paused/stopped
+          if (this.mode !== 'playing') return; // Canceled if user paused/stopped
           this.currentTrigger = trigger;
           this.callbacks.onProactiveShow?.(trigger);
           // Engine pauses here — user calls confirmDiscussion() or skipDiscussion()

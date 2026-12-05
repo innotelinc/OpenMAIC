@@ -213,10 +213,7 @@ describe('Kimi web search', () => {
   it('propagates invalid JSON, network errors and cancellation', async () => {
     proxyFetchMock.mockResolvedValueOnce(new Response('invalid JSON'));
     await expect(searchWithKimi({ query: 'q', apiKey: 'key' })).rejects.toThrow();
-    for (const error of [
-      new Error('Network failed'),
-      new DOMException('Cancelled', 'AbortError'),
-    ]) {
+    for (const error of [new Error('Network failed'), new DOMException('Canceled', 'AbortError')]) {
       proxyFetchMock.mockRejectedValueOnce(error);
       await expect(
         searchWithKimi({ query: 'q', apiKey: 'key', signal: AbortSignal.abort() }),

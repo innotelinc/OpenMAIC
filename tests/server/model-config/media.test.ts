@@ -230,7 +230,7 @@ describe('allowUserKeys: false and providers a request names', () => {
   });
 
   it.each([true, undefined])(
-    'still honours the provider a request names when allowUserKeys is %s',
+    'still honors the provider a request names when allowUserKeys is %s',
     async (allow) => {
       keys(allow);
       expect(

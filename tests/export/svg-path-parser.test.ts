@@ -29,7 +29,7 @@ describe('toPoints', () => {
 });
 
 describe('getSvgPathRange', () => {
-  test('returns zero range for malformed path (existing tolerant behaviour)', () => {
+  test('returns zero range for malformed path (existing tolerant behavior)', () => {
     expect(getSvgPathRange('not a path')).toEqual({ minX: 0, minY: 0, maxX: 0, maxY: 0 });
   });
 
