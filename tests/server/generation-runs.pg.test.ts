@@ -2065,7 +2065,7 @@ describe.skipIf(!contractUrl)('generation runs on PostgreSQL', () => {
   it("hands the steps the run's signal, so a lost run cancels the call in flight", async () => {
     const abort = new AbortController();
     const reached = gate();
-    let cancelled = false;
+    let canceled = false;
     const { services } = fakeServices({
       research: async () => null,
       sceneContent: (_owner, input, ctx) =>
@@ -2073,7 +2073,7 @@ describe.skipIf(!contractUrl)('generation runs on PostgreSQL', () => {
           ? new Promise((_resolve, reject) => {
               reached.release();
               ctx.signal!.addEventListener('abort', () => {
-                cancelled = true;
+                canceled = true;
                 reject(Object.assign(new Error('aborted'), { name: 'AbortError' }));
               });
             })
@@ -2085,7 +2085,7 @@ describe.skipIf(!contractUrl)('generation runs on PostgreSQL', () => {
     await reached.promise;
     abort.abort();
     expect(await execution).toBe('interrupted');
-    expect(cancelled).toBe(true);
+    expect(canceled).toBe(true);
   });
 
   describe('media, material images and the read-only course', () => {

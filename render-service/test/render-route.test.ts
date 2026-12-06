@@ -338,12 +338,12 @@ describe('render HTTP contract through a replaceable executor', () => {
       jobRequest(`/owner-bound/render/${jobId}`, 'owner-a', { method: 'DELETE' }),
     );
     expect(cancel.status).toBe(200);
-    await expect(cancel.json()).resolves.toEqual({ cancelled: true });
-    await expect(waitForPoll(app, jobId, 'cancelled')).resolves.toEqual({
+    await expect(cancel.json()).resolves.toEqual({ canceled: true });
+    await expect(waitForPoll(app, jobId, 'canceled')).resolves.toEqual({
       jobId,
-      status: 'cancelled',
+      status: 'canceled',
       progress: 0,
-      currentStage: 'cancelled',
+      currentStage: 'canceled',
       done: true,
     });
   });
@@ -362,8 +362,8 @@ describe('render HTTP contract through a replaceable executor', () => {
           request.signal.addEventListener('abort', () => resolve(), { once: true }),
         );
         return {
-          status: 'cancelled',
-          failure: { code: 'cancelled', message: 'render_cancelled' },
+          status: 'canceled',
+          failure: { code: 'canceled', message: 'render_canceled' },
         };
       },
     };
@@ -376,12 +376,12 @@ describe('render HTTP contract through a replaceable executor', () => {
       jobRequest(`/owner-bound/render/${jobId}`, 'owner-a', { method: 'DELETE' }),
     );
     expect(cancel.status).toBe(200);
-    await expect(waitForPoll(app, jobId, 'cancelled')).resolves.toEqual({
+    await expect(waitForPoll(app, jobId, 'canceled')).resolves.toEqual({
       jobId,
-      status: 'cancelled',
+      status: 'canceled',
       progress: 0,
-      currentStage: 'cancelled',
-      error: 'render_cancelled',
+      currentStage: 'canceled',
+      error: 'render_canceled',
       done: true,
     });
   });

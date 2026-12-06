@@ -53,7 +53,7 @@ import { PblActivityProvider } from '@/components/scene-renderers/pbl/v3/activit
 
 const log = createLogger('Classroom');
 
-type ClassroomLoadOutcome = 'loaded' | 'unavailable' | 'absent' | 'failed' | 'cancelled';
+type ClassroomLoadOutcome = 'loaded' | 'unavailable' | 'absent' | 'failed' | 'canceled';
 const LOAD_UNAVAILABLE_ERROR = 'load-unavailable';
 
 // stage_link can become visible shortly before its document. Probe only that
@@ -132,7 +132,7 @@ function ClassroomSurfaceContent({
           setLoading,
           log,
         });
-        if (!isCurrent()) return 'cancelled';
+        if (!isCurrent()) return 'canceled';
 
         // Positive absence only: the course is gone, invalid, or never
         // existed. Other failures stay on the error/retry path so we never
@@ -146,7 +146,7 @@ function ClassroomSurfaceContent({
           return 'absent';
         }
 
-        if (loadResult.outcome === 'cancelled') return 'cancelled';
+        if (loadResult.outcome === 'canceled') return 'canceled';
         if (loadResult.outcome === 'failed') return 'failed';
 
         // Defensive: a "ready" load that somehow left the wrong course in the
@@ -166,7 +166,7 @@ function ClassroomSurfaceContent({
           setError(error instanceof Error ? error.message : 'Failed to load classroom');
           setLoading(false);
         }
-        return isCurrent() ? 'failed' : 'cancelled';
+        return isCurrent() ? 'failed' : 'canceled';
       }
     },
     [classroomId, loadFromStorage, variant],
@@ -201,12 +201,12 @@ function ClassroomSurfaceContent({
   }, [classroomId, loadClassroom, refreshOwnership, variant]);
 
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     const loadEpoch = loadEpochRef.current + 1;
     loadEpochRef.current = loadEpoch;
     activeClassroomIdRef.current = classroomId;
     const isCurrent = () =>
-      !cancelled &&
+      !canceled &&
       activeClassroomIdRef.current === classroomId &&
       loadEpochRef.current === loadEpoch;
 
@@ -269,7 +269,7 @@ function ClassroomSurfaceContent({
     void loadUntilAvailable();
 
     return () => {
-      cancelled = true;
+      canceled = true;
       if (loadEpochRef.current === loadEpoch) {
         loadEpochRef.current += 1;
       }

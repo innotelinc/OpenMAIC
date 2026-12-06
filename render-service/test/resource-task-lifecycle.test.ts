@@ -109,7 +109,7 @@ it('routes production cancellation to the active copy helper, unregisters it, an
   helper.emit('close', 0, null);
   const result = await pending;
   expect(signalled).toEqual([[helper.pid, 'SIGTERM']]);
-  expect(result).toMatchObject({ status: 'failed', failureCode: 'cancelled' });
+  expect(result).toMatchObject({ status: 'failed', failureCode: 'canceled' });
   expect(JSON.parse(readFileSync(join(root, 'result.json'), 'utf8')).status).toBe('failed');
   kill.mockClear();
   handlers.get('SIGINT')!();

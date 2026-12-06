@@ -50,7 +50,7 @@ export type AgentEventWakeupRoute =
 
 type Subscriber = () => void;
 
-type ProbeResult = 'received' | 'timeout' | 'cancelled';
+type ProbeResult = 'received' | 'timeout' | 'canceled';
 
 interface PendingProbe {
   client: Client;
@@ -212,11 +212,11 @@ async function runProbe(client: Client, generation: number): Promise<void> {
     state.pendingProbe = { client, generation, timer, finish };
     // Send from this same connection. If the query itself fails the
     // connection is already going down — the disconnect handler logs that,
-    // so settle as 'cancelled' and keep the warn for the case that matters:
+    // so settle as 'canceled' and keep the warn for the case that matters:
     // connection alive, notification never delivered.
     void client
       .query(`SELECT pg_notify($1, $2)`, [AGENT_EVENT_PROBE_CHANNEL, AGENT_EVENT_PROBE_PAYLOAD])
-      .catch(() => finish('cancelled'));
+      .catch(() => finish('canceled'));
   });
 }
 
@@ -226,7 +226,7 @@ function cancelPendingProbe(client: Client | null, generation: number) {
   if (!pending || pending.client !== client || pending.generation !== generation) return;
   clearTimeout(pending.timer);
   state.pendingProbe = null;
-  pending.finish('cancelled');
+  pending.finish('canceled');
 }
 
 function scheduleReconnect() {
@@ -362,7 +362,7 @@ export async function stopAgentEventNotifyBus(): Promise<void> {
   if (pending) {
     clearTimeout(pending.timer);
     state.pendingProbe = null;
-    pending.finish('cancelled');
+    pending.finish('canceled');
   }
   if (client) await client.end().catch(() => undefined);
 }

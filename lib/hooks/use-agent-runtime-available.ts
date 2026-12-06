@@ -43,12 +43,12 @@ function probeAgentRuntimeAvailable(): Promise<boolean> {
 export function useAgentRuntimeAvailable(): boolean {
   const [available, setAvailable] = useState(availableCache === true);
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     void probeAgentRuntimeAvailable().then((value) => {
-      if (!cancelled) setAvailable(value);
+      if (!canceled) setAvailable(value);
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, []);
   return available;

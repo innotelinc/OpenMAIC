@@ -64,17 +64,17 @@ export function Stage({
   );
   useEffect(() => {
     if (!proWorkbenchFlag) return;
-    let cancelled = false;
+    let canceled = false;
     fetch('/api/agent/runtime')
       .then((res) => (res.ok ? res.json() : null))
       .then((body) => {
-        if (!cancelled) setProRuntime(body?.enabled === true ? 'on' : 'off');
+        if (!canceled) setProRuntime(body?.enabled === true ? 'on' : 'off');
       })
       .catch(() => {
-        if (!cancelled) setProRuntime('off');
+        if (!canceled) setProRuntime('off');
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [proWorkbenchFlag]);
   const proWorkbenchEntry = proWorkbenchFlag && proRuntime === 'on';
@@ -171,7 +171,7 @@ export function Stage({
       setEditorPreloadState('ready');
       return;
     }
-    let cancelled = false;
+    let canceled = false;
     let tornDown = false;
     let activated = false;
     // The old root's teardown (engine, SSE, audio — including the global speech
@@ -185,7 +185,7 @@ export function Stage({
       void teardownSettled.then(() => {
         const latest = entryRef.current;
         if (latest.classroomId !== classroomId) return;
-        if (!cancelled || !latest.editing) remountPlayback();
+        if (!canceled || !latest.editing) remountPlayback();
       });
     };
     setEditorPreloadState((previous) =>
@@ -201,13 +201,13 @@ export function Stage({
       },
       preload: preloadEditor,
       activate: () => {
-        if (cancelled) return;
+        if (canceled) return;
         activated = true;
         setEditorPreloadState('ready');
       },
       onError: (error) => {
         console.error('[Stage] hosted editor entry failed', error);
-        if (cancelled) return;
+        if (canceled) return;
         // Still on learning, but its root was already torn down: one fresh
         // root, and the cleanup below must not mount another.
         if (tornDown) remountAfterTeardown();
@@ -215,7 +215,7 @@ export function Stage({
       },
     });
     return () => {
-      cancelled = true;
+      canceled = true;
       // Abandoned before the editor took over: the learning root stays.
       if (tornDown && !activated) remountAfterTeardown();
     };

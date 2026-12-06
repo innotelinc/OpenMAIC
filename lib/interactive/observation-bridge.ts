@@ -28,7 +28,7 @@ const reasons = new Set<UnavailableReason>([
   'scope-changed',
   'document-changed',
   'timeout',
-  'cancelled',
+  'canceled',
 ]);
 
 /** Self-contained responder: safe to serialize into a sandbox without importing business code. */
@@ -151,7 +151,7 @@ export function createObservationSession(iframe: HTMLIFrameElement, identity: Ob
         });
       if (disposed || !iframe.isConnected || !iframe.contentWindow)
         return Promise.resolve(unavailable('document-changed'));
-      if (signal?.aborted) return Promise.resolve(unavailable('cancelled'));
+      if (signal?.aborted) return Promise.resolve(unavailable('canceled'));
       if (!supportsInteractiveObservation()) return Promise.resolve(unavailable('not-ready'));
       const source = iframe.contentWindow;
       const requestId = crypto.randomUUID();
@@ -181,7 +181,7 @@ export function createObservationSession(iframe: HTMLIFrameElement, identity: Ob
             );
           }
         };
-        const abort = () => finish({ status: 'unavailable', reason: 'cancelled' });
+        const abort = () => finish({ status: 'unavailable', reason: 'canceled' });
         const invalidate = () => finish({ status: 'unavailable', reason: 'document-changed' });
         const receive = (event: MessageEvent) => {
           const d = event.data;

@@ -521,7 +521,7 @@ describe('POST /preview', () => {
   });
 
   it('cancels a stalled body read when the preview deadline expires', async () => {
-    let cancelled = false;
+    let canceled = false;
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(new TextEncoder().encode('{"version":'));
@@ -530,7 +530,7 @@ describe('POST /preview', () => {
         return new Promise<void>(() => {});
       },
       cancel() {
-        cancelled = true;
+        canceled = true;
       },
     });
     const request = new Request('http://test/preview', {
@@ -547,7 +547,7 @@ describe('POST /preview', () => {
 
     expect(response.status).toBe(504);
     expect(Date.now() - started).toBeLessThan(500);
-    expect(cancelled).toBe(true);
+    expect(canceled).toBe(true);
     expect(render).not.toHaveBeenCalled();
 
     const next = await app.fetch(previewRequest());

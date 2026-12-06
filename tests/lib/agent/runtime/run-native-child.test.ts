@@ -358,7 +358,7 @@ describe('runNativeChild', () => {
     const controller = new AbortController();
     let transportIndex = 0;
     const execute = vi.fn(async () => {
-      if (execute.mock.calls.length === 3) controller.abort('request cancelled');
+      if (execute.mock.calls.length === 3) controller.abort('request canceled');
       return {
         content: [{ type: 'text' as const, text: 'ok' }],
         details: {},
@@ -385,7 +385,7 @@ describe('runNativeChild', () => {
       abortSignal: controller.signal,
     });
 
-    expect(result).toMatchObject({ status: 'cancelled', stopReason: 'aborted' });
+    expect(result).toMatchObject({ status: 'canceled', stopReason: 'aborted' });
     expect(result.providerTransportCount).toBeLessThan(50);
     expect(execute.mock.calls.length).toBeLessThanOrEqual(4);
   });
@@ -608,8 +608,8 @@ describe('runNativeChild', () => {
     const controller = new AbortController();
     const never: StreamFn = (() => new Promise(() => {})) as StreamFn;
     const pending = run({ streamFn: never, abortSignal: controller.signal });
-    controller.abort('request cancelled');
+    controller.abort('request canceled');
 
-    await expect(pending).resolves.toMatchObject({ status: 'cancelled', stopReason: 'aborted' });
+    await expect(pending).resolves.toMatchObject({ status: 'canceled', stopReason: 'aborted' });
   });
 });

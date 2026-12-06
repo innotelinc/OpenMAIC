@@ -22,7 +22,7 @@ function streamedResponse(chunkCount: number, chunkSize: number, contentType = '
 
 /** Tracks whether the body was canceled, so a refused download must not hold the stream. */
 function cancellableStreamedResponse(chunkCount: number, chunkSize: number) {
-  let cancelled = false;
+  let canceled = false;
   let sent = 0;
   const stream = new ReadableStream<Uint8Array>({
     pull(controller) {
@@ -34,14 +34,14 @@ function cancellableStreamedResponse(chunkCount: number, chunkSize: number) {
       controller.enqueue(new Uint8Array(chunkSize));
     },
     cancel() {
-      cancelled = true;
+      canceled = true;
     },
   });
   const response = new Response(stream, {
     status: 200,
     headers: { 'content-type': 'video/mp4' },
   });
-  return { response, wasCancelled: () => cancelled };
+  return { response, wasCanceled: () => canceled };
 }
 
 describe('readResponseBodyWithLimit', () => {
@@ -79,12 +79,12 @@ describe('readResponseBodyWithLimit', () => {
   });
 
   it('cuts off a body that streams past the limit and cancels the stream', async () => {
-    const { response, wasCancelled } = cancellableStreamedResponse(50, 10);
+    const { response, wasCanceled } = cancellableStreamedResponse(50, 10);
 
     await expect(
       readResponseBodyWithLimit(response, { maxBytes: 100, label: 'clip download' }),
     ).rejects.toThrow('clip download: Download exceeded the 100-byte response limit');
-    expect(wasCancelled()).toBe(true);
+    expect(wasCanceled()).toBe(true);
   });
 
   it('rejects a body with no content-length that grows past the limit', async () => {

@@ -83,7 +83,7 @@ export async function DELETE(req: NextRequest, context: { params: Promise<{ jobI
       if (!upstream.ok) {
         return answer(apiError('UPSTREAM_ERROR', 502, 'Failed to cancel render job'));
       }
-      return answer(apiSuccess({ cancelled: true }));
+      return answer(apiSuccess({ canceled: true }));
     } catch (error) {
       log.error(`Failed to cancel render job ${jobId}:`, error);
       return answer(apiError('UPSTREAM_ERROR', 502, 'Failed to reach render service'));

@@ -620,14 +620,14 @@ export function useApplicationPreview(
       return;
     // Let effect cleanup cancel an undispatched automatic launch (including
     // StrictMode's setup/cleanup probe), rather than leaving a consumed attempt.
-    let cancelled = false;
+    let canceled = false;
     queueMicrotask(() => {
-      if (cancelled) return;
+      if (canceled) return;
       autoLaunched.current = binding;
       void load('open');
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [
     autoOpen,

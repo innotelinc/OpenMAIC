@@ -321,12 +321,12 @@ export async function closeoutTask(
       );
     referencesClear = true;
 
-    if (isStopping()) failureCode = 'cancelled';
+    if (isStopping()) failureCode = 'canceled';
     if (!isStopping() && workerExit.code === 0) {
       details.transfer = await transfer(config, candidate, config.stagePath);
       if (isStopping()) {
-        failureCode = 'cancelled';
-        throw new Error('Task cancelled during stage transfer');
+        failureCode = 'canceled';
+        throw new Error('Task canceled during stage transfer');
       }
       status = 'succeeded';
     }
@@ -363,7 +363,7 @@ export async function closeoutTask(
     }
     cleanupVerified = referencesClear && drained.drained && !projectMounted && !privateMounted;
     status = 'failed';
-    if (isStopping()) failureCode = 'cancelled';
+    if (isStopping()) failureCode = 'canceled';
   }
   return {
     status,
@@ -549,7 +549,7 @@ export async function runTask(config) {
     }
     cleanupVerified = false;
     status = 'failed';
-    if (stopping) failureCode = 'cancelled';
+    if (stopping) failureCode = 'canceled';
   }
   const resourceAccounting = readTaskAccounting(group);
   details.resourceAccounting = resourceAccounting;

@@ -227,7 +227,7 @@ describe('local bounded chunk executor', () => {
     setTimeout(() => controller.abort(), 10);
     await expect(operation).rejects.toMatchObject<ChunkExecutorError>({
       code: 'chunk_execution_failed',
-      message: 'Render cancelled',
+      message: 'Render canceled',
     });
     expect(process.connected).not.toBe(false);
   });
@@ -393,14 +393,14 @@ describe('local bounded chunk executor', () => {
           calls += 1;
           started();
           await settled;
-          throw new Error('cancelled render');
+          throw new Error('canceled render');
         },
       }),
     );
     await startedPromise;
     controller.abort();
     release();
-    await expect(execution).rejects.toThrow('Render cancelled');
+    await expect(execution).rejects.toThrow('Render canceled');
     expect(calls).toBe(1);
   });
 

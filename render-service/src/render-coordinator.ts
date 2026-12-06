@@ -17,7 +17,7 @@ import { emitRenderEvent, type RenderEventSink, type RenderOutcome } from './eve
 import { Semaphore } from './semaphore.js';
 import type {
   AdmissionIdentity,
-  RenderCancelledFailure,
+  RenderCanceledFailure,
   RenderExecutionResult,
   RenderFailedFailure,
   RenderJobRecord,
@@ -248,18 +248,18 @@ export class RenderCoordinator {
       const [queued] = this.queue.splice(queuedIdx, 1);
       this.controllers.delete(id);
       this.decrementIdentity(queued.record.admissionIdentity);
-      const failure: RenderCancelledFailure = {
-        code: 'cancelled',
-        message: 'Render cancelled',
+      const failure: RenderCanceledFailure = {
+        code: 'canceled',
+        message: 'Render canceled',
       };
       // Canceling before the job ever started skips `finishNonSuccess`, so
       // close the lifecycle here too. Without this a queued-then-canceled job
       // is submitted and then simply never heard from again, which would leave
       // any success rate computed from these events quietly wrong.
-      this.finishEvent(id, 'cancelled');
+      this.finishEvent(id, 'canceled');
       await this.jobs.update(id, {
-        status: 'cancelled',
-        currentStage: 'cancelled',
+        status: 'canceled',
+        currentStage: 'canceled',
         failure,
       });
       await this.cleanupProject(queued.record.projectDir);
@@ -400,8 +400,8 @@ export class RenderCoordinator {
       // keep the existing cancellation behavior.
       if (abort.signal.aborted && result.resources?.published !== true) {
         await this.finishNonSuccess(id, projectDir, {
-          status: 'cancelled',
-          failure: { code: 'cancelled', message: 'Render cancelled' },
+          status: 'canceled',
+          failure: { code: 'canceled', message: 'Render canceled' },
           ...(result.performance ? { performance: result.performance } : {}),
           ...(result.metrics ? { metrics: result.metrics } : {}),
           ...(result.resources ? { resources: result.resources } : {}),
@@ -453,8 +453,8 @@ export class RenderCoordinator {
       await this.artifacts.remove(id).catch(() => {});
       if (abort.signal.aborted) {
         await this.finishNonSuccess(id, projectDir, {
-          status: 'cancelled',
-          failure: { code: 'cancelled', message: 'Render cancelled' },
+          status: 'canceled',
+          failure: { code: 'canceled', message: 'Render canceled' },
           resources,
         });
         return;

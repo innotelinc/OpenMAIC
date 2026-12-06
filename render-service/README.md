@@ -27,7 +27,7 @@ poll, then download. Job ids are opaque.
 | `DELETE /owner-bound/render/:jobId`       | cancel a queued/running job                                                          |
 | `GET /health`                             | resource profile, observed runtime versions, and whether renders are being admitted  |
 
-`status` is one of `queued | running | succeeded | failed | cancelled`;
+`status` is one of `queued | running | succeeded | failed | canceled`;
 `progress` is `0..1`.
 
 ### Video job ownership

@@ -11,23 +11,7 @@
       "cancelled": 1
     },
     "app/api/export-video/render/[jobId]/route.ts": {
-      "cancelled": 1,
       "cancelling": 1
-    },
-    "app/page.tsx": {
-      "cancelled": 3
-    },
-    "components/access-code-guard.tsx": {
-      "cancelled": 4
-    },
-    "components/classroom/ClassroomSurface.tsx": {
-      "cancelled": 8
-    },
-    "components/edit/PlaybackChromeRoot.tsx": {
-      "cancelled": 4
-    },
-    "components/scene-renderers/pbl/v2/chat.tsx": {
-      "cancelled": 3
     },
     "components/scene-renderers/pbl/v3/conversation.tsx": {
       "cancelled": 4
@@ -38,45 +22,20 @@
     "components/scene-renderers/pbl/v3/tool-activity.tsx": {
       "cancelled": 3
     },
-    "components/scene-renderers/pbl/v3/use-application-preview.ts": {
-      "cancelled": 3
-    },
     "components/scene-renderers/pbl/v3/workspace.tsx": {
-      "cancelled": 2
-    },
-    "components/scene-renderers/quiz-view.tsx": {
-      "cancelled": 9
-    },
-    "components/settings/skill-settings.tsx": {
-      "cancelled": 4
-    },
-    "components/settings/usage-dashboard.tsx": {
-      "cancelled": 3
-    },
-    "components/stage.tsx": {
-      "cancelled": 9
-    },
-    "components/whiteboard/whiteboard-canvas.tsx": {
-      "cancelled": 3
+      "cancelled": 1
     },
     "components/workbench/chat/status-dot.tsx": {
       "cancelled": 1
     },
     "components/workbench/compose-extras.tsx": {
-      "cancelled": 3,
       "recognises": 1
     },
     "components/workbench/workspace/WorkspaceRail.tsx": {
       "neighbour": 4
     },
-    "components/workbench/workspace/inline-name.tsx": {
-      "cancelled": 3
-    },
     "components/workbench/workspace/use-tree-drag.ts": {
       "travelled": 2
-    },
-    "e2e/tests/interactive-observation-lifecycle.spec.ts": {
-      "cancelled": 3
     },
     "e2e/tests/pbl-v3-conversation.spec.ts": {
       "cancelled": 2
@@ -91,91 +50,10 @@
     "instrumentation.ts": {
       "cancelled": 1
     },
-    "lib/agent/runtime/run-native-child.ts": {
-      "cancelled": 2
-    },
-    "lib/chat/pi/interactive-state-evidence.ts": {
-      "cancelled": 1
-    },
-    "lib/chat/pi/tools/call-agent.ts": {
-      "cancelled": 1
-    },
-    "lib/classroom/load-classroom.ts": {
-      "cancelled": 9
-    },
-    "lib/generation-run-client/use-run-course.ts": {
-      "cancelled": 3
-    },
-    "lib/hooks/use-agent-runtime-available.ts": {
-      "cancelled": 3
-    },
-    "lib/i18n/locales/ar-SA.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/de-DE.json": {
-      "analyse": 4,
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
     "lib/i18n/locales/en-US.json": {
       "cancelled": 8,
       "cancelling": 1,
       "practised": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/es-MX.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/fr-FR.json": {
-      "analyse": 36,
-      "cancelled": 7,
-      "cancelling": 1,
-      "humour": 2,
-      "initialisation": 1,
-      "licence": 1,
-      "organise": 1,
-      "organiser": 1,
-      "signalled": 1,
-      "sombre": 3,
-      "utilisation": 1,
-      "utilise": 4
-    },
-    "lib/i18n/locales/ja-JP.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/ko-KR.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "practised": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/pt-BR.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/ru-RU.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/vi-VN.json": {
-      "cancelled": 7,
-      "cancelling": 1,
-      "signalled": 1
-    },
-    "lib/i18n/locales/zh-CN.json": {
-      "cancelled": 4
-    },
-    "lib/i18n/locales/zh-TW.json": {
-      "cancelled": 6,
       "signalled": 1
     },
     "lib/i18n/workbench-locales/de-DE.json": {
@@ -184,12 +62,6 @@
     "lib/i18n/workbench-locales/fr-FR.json": {
       "analyse": 2,
       "organisation": 1
-    },
-    "lib/interactive/observation-bridge.ts": {
-      "cancelled": 3
-    },
-    "lib/interactive/observation.ts": {
-      "cancelled": 1
     },
     "lib/media/adapters/minimax-video-adapter.ts": {
       "cancelled": 2
@@ -216,20 +88,11 @@
     "lib/pbl/v3/types.ts": {
       "cancelled": 1
     },
-    "lib/sandbox/types.ts": {
-      "cancelled": 1
-    },
-    "lib/server/agent-runtime/event-notify-bus.ts": {
-      "cancelled": 5
-    },
     "lib/server/agent-runtime/personal-history-tools.ts": {
       "cancelled": 1
     },
     "lib/server/agent-runtime/runner.ts": {
       "cancelled": 5
-    },
-    "lib/server/pbl-v3/application.ts": {
-      "cancelled": 1
     },
     "lib/server/pbl-v3/conversation.ts": {
       "cancelled": 4
@@ -248,24 +111,6 @@
     },
     "lib/server/pbl-v3/runtime.ts": {
       "cancelled": 3
-    },
-    "lib/server/sandbox/README.md": {
-      "cancelled": 3
-    },
-    "lib/server/sandbox/command-runner.ts": {
-      "cancelled": 5
-    },
-    "lib/server/sandbox/providers/e2b-compatible.ts": {
-      "cancelled": 1
-    },
-    "lib/server/sandbox/service.ts": {
-      "cancelled": 1
-    },
-    "lib/standalone-player/playback/sequencer.ts": {
-      "cancelled": 5
-    },
-    "lib/store/video-render.ts": {
-      "cancelled": 2
     },
     "lib/workbench/course-discovery-sync.ts": {
       "cancelled": 1
@@ -304,11 +149,7 @@
       "practises": 4,
       "practising": 8
     },
-    "packages/@openmaic/renderer/src/elements/latex/BaseLatexElement.tsx": {
-      "cancelled": 3
-    },
     "packages/@openmaic/renderer/test/elements/text/inlineMath.test.tsx": {
-      "cancelled": 3,
       "cancelling": 1
     },
     "packages/@openmaic/storage/src/agent-session/pg.ts": {
@@ -339,84 +180,14 @@
     "public/vendor/gsap.min.js": {
       "initialised": 1
     },
-    "render-service/README.md": {
-      "cancelled": 1
-    },
-    "render-service/src/chunk-executor.ts": {
-      "cancelled": 8
-    },
-    "render-service/src/events.ts": {
-      "cancelled": 1
-    },
-    "render-service/src/main.ts": {
-      "cancelled": 1
-    },
-    "render-service/src/render-coordinator.ts": {
-      "cancelled": 11
-    },
-    "render-service/src/render-executor.ts": {
-      "cancelled": 17
-    },
-    "render-service/src/resource-client.ts": {
-      "cancelled": 8
-    },
-    "render-service/src/resource-owner.mjs": {
-      "cancelled": 10
-    },
-    "render-service/src/resource-systemd-runner.mjs": {
-      "cancelled": 10
-    },
-    "render-service/src/resource-task-runner.mjs": {
-      "cancelled": 5
-    },
-    "render-service/src/types.ts": {
-      "cancelled": 6
-    },
-    "render-service/test/chunk-executor.test.ts": {
-      "cancelled": 3
-    },
-    "render-service/test/events.test.ts": {
-      "cancelled": 3
-    },
-    "render-service/test/preview-route.test.ts": {
-      "cancelled": 3
-    },
-    "render-service/test/render-coordinator.test.ts": {
-      "cancelled": 9
-    },
-    "render-service/test/render-executor.test.ts": {
-      "cancelled": 8
-    },
-    "render-service/test/render-lifecycle-events.test.ts": {
-      "cancelled": 7
-    },
-    "render-service/test/render-route.test.ts": {
-      "cancelled": 9
-    },
-    "render-service/test/resource-client.test.ts": {
-      "cancelled": 4
-    },
-    "render-service/test/resource-owner.test.ts": {
-      "cancelled": 3
-    },
-    "render-service/test/resource-systemd-runner.test.ts": {
-      "cancelled": 9
-    },
     "render-service/test/resource-task-lifecycle.test.ts": {
-      "cancelled": 1,
       "signalled": 2
-    },
-    "render-service/test/resource-task-runner.test.ts": {
-      "cancelled": 4
     },
     "tests/agent-runtime/cancel-route.test.ts": {
       "cancelled": 1
     },
     "tests/agent-runtime/course-generation.test.ts": {
       "labour": 6
-    },
-    "tests/agent-runtime/park-attempt-budget.pg.test.ts": {
-      "cancelled": 2
     },
     "tests/agent-runtime/runner-tool-timeout-cancel.test.ts": {
       "cancelled": 6,
@@ -433,15 +204,10 @@
       "normalises": 1
     },
     "tests/api/export-video-render-mixed-pool.test.ts": {
-      "cancelled": 1,
       "cancelling": 1
     },
     "tests/api/export-video-render.test.ts": {
-      "cancelled": 2,
       "cancelling": 1
-    },
-    "tests/audio/voice-registration-cache.test.ts": {
-      "cancelled": 6
     },
     "tests/edit/edit-dock-lifecycle.test.ts": {
       "cancelled": 1
@@ -451,24 +217,6 @@
     },
     "tests/export/narration.test.ts": {
       "behaviour": 4
-    },
-    "tests/lib/agent/runtime/run-native-child.test.ts": {
-      "cancelled": 4
-    },
-    "tests/lib/agent/runtime/stream-fn-contract.test.ts": {
-      "cancelled": 6
-    },
-    "tests/lib/chat/pi/director-compaction.test.ts": {
-      "cancelled": 2
-    },
-    "tests/lib/chat/pi/native-child-consumer.test.ts": {
-      "cancelled": 3
-    },
-    "tests/lib/interactive/chat-observation.test.ts": {
-      "cancelled": 1
-    },
-    "tests/media/provider-media-download-bounds.test.ts": {
-      "cancelled": 3
     },
     "tests/pbl/v2/fixtures/planner-single-call-system-scenario.txt": {
       "artefact": 1,
@@ -504,35 +252,14 @@
       "analyse": 1,
       "summarised": 2
     },
-    "tests/pbl/v3/application-preview-client.test.ts": {
-      "cancelled": 2
-    },
-    "tests/pbl/v3/application.test.ts": {
-      "cancelled": 1
-    },
-    "tests/pbl/v3/context-projection.test.ts": {
-      "cancelled": 3
-    },
     "tests/pbl/v3/conversation.test.ts": {
       "cancelled": 3
     },
-    "tests/pbl/v3/evaluation.test.ts": {
-      "cancelled": 1
-    },
     "tests/pbl/v3/runtime.pg.test.ts": {
-      "cancelled": 34
+      "cancelled": 22
     },
     "tests/persistence/_schema-snapshots.ts": {
       "cancelled": 6
-    },
-    "tests/sandbox/e2b-compatible.test.ts": {
-      "cancelled": 11
-    },
-    "tests/sandbox/managed-workspace.test.ts": {
-      "cancelled": 6
-    },
-    "tests/server/generation-runs.pg.test.ts": {
-      "cancelled": 3
     },
     "tests/server/model-config/official-endpoints.test.ts": {
       "normalised": 2
@@ -543,14 +270,7 @@
     "tests/standalone-player/media-ports.test.ts": {
       "cancelling": 2
     },
-    "tests/standalone-player/sequencer.test.ts": {
-      "cancelled": 2
-    },
-    "tests/store/video-render.test.ts": {
-      "cancelled": 4
-    },
     "tests/utils/fetch-event-source.test.ts": {
-      "cancelled": 8,
       "honours": 1
     },
     "tests/web-fetch/deepseek.test.ts": {
@@ -562,14 +282,8 @@
     "tests/web-fetch/kimi.test.ts": {
       "cancelled": 4
     },
-    "tests/web-search/brave.test.ts": {
-      "cancelled": 3
-    },
     "tests/workbench/composer-send-state.test.ts": {
       "cancelled": 3
-    },
-    "tests/workbench/material-library-page.test.ts": {
-      "cancelled": 2
     },
     "tests/workbench/pro-home-data.test.ts": {
       "cancelled": 2,
@@ -604,7 +318,6 @@
       "neighbour": 2
     },
     "tests/workbench/workspace-pane-folds.test.ts": {
-      "cancelled": 2,
       "labelled": 1
     },
     "tests/workbench/workspace-panes.test.ts": {

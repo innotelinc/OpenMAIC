@@ -155,12 +155,12 @@ export function useRunCourse(input: { classroomId: string; ready: boolean }): {
   const finished = !!view && isFinishedRunState(view.state);
   useEffect(() => {
     if (!finished || reconciled || !sync) return;
-    let cancelled = false;
+    let canceled = false;
     void sync.reconcile().then(() => {
-      if (!cancelled) setReconciled(true);
+      if (!canceled) setReconciled(true);
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [finished, reconciled, sync]);
 

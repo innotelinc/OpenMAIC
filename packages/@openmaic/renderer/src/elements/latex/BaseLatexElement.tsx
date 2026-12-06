@@ -122,16 +122,16 @@ function KatexContent({
   useEffect(() => {
     const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
     if (!fonts) return;
-    let cancelled = false;
+    let canceled = false;
     // Re-measure once the font set settles (initial + any subsequent face that
     // finishes decoding), so the fit-scale reflects the real KaTeX_Size metrics.
     fonts.ready.then(() => {
-      if (!cancelled) measure();
+      if (!canceled) measure();
     });
     const onLoadingDone = () => measure();
     fonts.addEventListener?.('loadingdone', onLoadingDone);
     return () => {
-      cancelled = true;
+      canceled = true;
       fonts.removeEventListener?.('loadingdone', onLoadingDone);
     };
   }, [measure, html]);

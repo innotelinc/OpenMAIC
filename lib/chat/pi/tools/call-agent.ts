@@ -832,7 +832,7 @@ export function buildCallAgentTool(opts: {
             );
             throw toolTimeout;
           }
-          if (nativeResult.status === 'cancelled' || opts.abortSignal.aborted || signal?.aborted) {
+          if (nativeResult.status === 'canceled' || opts.abortSignal.aborted || signal?.aborted) {
             throw abortChildError(opts.abortSignal, signal);
           }
 

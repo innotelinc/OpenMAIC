@@ -39,7 +39,7 @@ export interface SandboxCommandInput {
 
 export interface SandboxCommandResult {
   id: string;
-  state: 'starting' | 'running' | 'exited' | 'cancelled' | 'timed_out' | 'failed' | 'unknown';
+  state: 'starting' | 'running' | 'exited' | 'canceled' | 'timed_out' | 'failed' | 'unknown';
   stdout: string;
   stderr: string;
   exitCode: number | null;

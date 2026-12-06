@@ -211,7 +211,7 @@ function useUserSkillContent(id: string | null): SkillContentState & { retry: ()
 
   useEffect(() => {
     if (!id) return;
-    let cancelled = false;
+    let canceled = false;
     // The dialog re-opens per skill: reset synchronously so the previous
     // skill's body never flashes under the new one's loading state.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -220,13 +220,13 @@ function useUserSkillContent(id: string | null): SkillContentState & { retry: ()
       .then(async (res) => {
         if (!res.ok) throw new Error(`skill detail request failed: ${res.status}`);
         const body = (await res.json()) as { id: string; content: string };
-        if (!cancelled) setState({ loading: false, failed: false, content: body.content });
+        if (!canceled) setState({ loading: false, failed: false, content: body.content });
       })
       .catch(() => {
-        if (!cancelled) setState({ loading: false, failed: true, content: null });
+        if (!canceled) setState({ loading: false, failed: true, content: null });
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [id, attempt]);
 

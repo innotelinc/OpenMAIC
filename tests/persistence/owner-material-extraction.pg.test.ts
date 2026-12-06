@@ -28,7 +28,7 @@ import {
   bootExtractionHarness,
   failureReasonScenario,
   failedImageDownloadScenario,
-  cancelledImageDownloadScenario,
+  canceledImageDownloadScenario,
   documentFallbackScenario,
   documentServiceUnavailableScenario,
   tooManyPagesScenario,
@@ -246,7 +246,7 @@ describe.skipIf(!contractUrl)('owner-level material extraction on PostgreSQL', (
   });
 
   it('stops a run canceled while an image download stalls, settling nothing', async () => {
-    await cancelledImageDownloadScenario(await boot());
+    await canceledImageDownloadScenario(await boot());
   });
 
   it('does not reuse a done donor that no longer roots its result', async () => {

@@ -34,8 +34,8 @@ function result(value: unknown): value is RenderExecutionResult {
   if (!record(value) || !settlement(value.resources)) return false;
   if (value.status === 'succeeded') return value.resources.published === true;
   if (!record(value.failure) || typeof value.failure.message !== 'string') return false;
-  return value.status === 'cancelled'
-    ? value.failure.code === 'cancelled'
+  return value.status === 'canceled'
+    ? value.failure.code === 'canceled'
     : value.status === 'failed' &&
         ['deadline_exceeded', 'execution_failed'].includes(String(value.failure.code));
 }
@@ -151,7 +151,7 @@ export class ResourceClient implements RenderExecutor {
   async execute(request: RenderExecutionRequest): Promise<RenderExecutionResult> {
     const deadlineNs = process.hrtime.bigint() + BigInt(request.deadlineMs) * 1_000_000n;
     if (request.signal.aborted)
-      return { status: 'cancelled', failure: { code: 'cancelled', message: 'Render cancelled' } };
+      return { status: 'canceled', failure: { code: 'canceled', message: 'Render canceled' } };
     if (!this.accepting() || this.pending)
       return {
         status: 'failed',
@@ -168,7 +168,7 @@ export class ResourceClient implements RenderExecutor {
     await request.onProgress({ progress: 0, stage: 'preparing' });
     if (!this.accepting() || this.pending || request.signal.aborted)
       return request.signal.aborted
-        ? { status: 'cancelled', failure: { code: 'cancelled', message: 'Render cancelled' } }
+        ? { status: 'canceled', failure: { code: 'canceled', message: 'Render canceled' } }
         : {
             status: 'failed',
             failure: { code: 'execution_failed', message: 'Resource owner is unavailable' },

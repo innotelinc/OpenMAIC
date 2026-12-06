@@ -384,12 +384,12 @@ function useMaterialUploadsGate(): MaterialUploadsGate {
     materialsEnabledCache === null ? 'pending' : materialsEnabledCache ? 'on' : 'off',
   );
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     void probeMaterialsEnabled().then((value) => {
-      if (!cancelled) setGate(value ? 'on' : 'off');
+      if (!canceled) setGate(value ? 'on' : 'off');
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, []);
   return gate;

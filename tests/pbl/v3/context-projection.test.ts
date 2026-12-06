@@ -328,7 +328,7 @@ describe('model-aware teaching context projection', () => {
     expect(context).toEqual(before);
     runtime.dispose();
     const controller = new AbortController(),
-      cancelledSave = vi.fn();
+      canceledSave = vi.fn();
     const stream = summarizer();
     stream.mockImplementation(() => {
       controller.abort();
@@ -336,10 +336,10 @@ describe('model-aware teaching context projection', () => {
       result.push({ type: 'done', reason: 'stop', message: assistant('Late summary') });
       return result;
     });
-    const cancelled = createTeachingContextProjection(stream, { saveCheckpoint: cancelledSave });
-    await expect(cancelled.prepare(context, window, model, controller.signal)).rejects.toThrow();
-    expect(cancelledSave).not.toHaveBeenCalled();
-    cancelled.dispose();
+    const canceled = createTeachingContextProjection(stream, { saveCheckpoint: canceledSave });
+    await expect(canceled.prepare(context, window, model, controller.signal)).rejects.toThrow();
+    expect(canceledSave).not.toHaveBeenCalled();
+    canceled.dispose();
   });
   it('leaves ordinary context unchanged without extra model calls', async () => {
     const stream = summarizer(),

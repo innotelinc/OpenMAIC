@@ -468,7 +468,7 @@ describe('inline math typesetting budget', { timeout: 30_000 }, () => {
     view.unmount();
   });
 
-  it('ignores a cancelled callback after another root mounts', () => {
+  it('ignores a canceled callback after another root mounts', () => {
     const idle = stubIdleCallbacks();
     const first = render(
       <BaseTextElement
@@ -478,7 +478,7 @@ describe('inline math typesetting budget', { timeout: 30_000 }, () => {
         )}
       />,
     );
-    const cancelled = idle.callbacks.values().next().value!;
+    const canceled = idle.callbacks.values().next().value!;
     first.unmount();
     const next = render(
       <BaseTextElement
@@ -489,7 +489,7 @@ describe('inline math typesetting budget', { timeout: 30_000 }, () => {
       />,
     );
     const before = next.container.innerHTML;
-    cancelled();
+    canceled();
     expect(next.container.innerHTML).toBe(before);
     idle.flush();
     expect(next.container.querySelectorAll('.katex[data-inline-math]')).toHaveLength(8);

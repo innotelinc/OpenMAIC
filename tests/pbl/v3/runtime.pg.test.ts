@@ -4217,7 +4217,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
                 [row.environment_id],
               )
             ).rows,
-          ).toEqual([{ state: 'cancelled' }]);
+          ).toEqual([{ state: 'canceled' }]);
         }
         fence.mockRestore();
         await study.send('retry');
@@ -8732,7 +8732,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await expect(withLearningWorkspaceAccess(scope, dispatch)).rejects.toMatchObject({
       code: 'SANDBOX_CONFLICT',
     });
-    expect(await service.command(environmentId, commandId)).toMatchObject({ state: 'cancelled' });
+    expect(await service.command(environmentId, commandId)).toMatchObject({ state: 'canceled' });
     expect(start).not.toHaveBeenCalled();
   });
 
@@ -9155,7 +9155,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       const cancel = vi
         .spyOn(E2BCompatibleSandboxProvider.prototype, 'cancelCommand')
         .mockImplementation(async () => {
-          await writeFile(file, JSON.stringify({ ...running, state: 'cancelled', exitCode: -15 }));
+          await writeFile(file, JSON.stringify({ ...running, state: 'canceled', exitCode: -15 }));
         });
       onTestFinished(() => cancel.mockRestore());
       const state = async () => JSON.parse(await readFile(file, 'utf8')).state as string;
@@ -9444,13 +9444,13 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       ).rejects.toMatchObject({ reason: 'WORKSPACE_COMMAND_ACTIVE' });
       await fresh.send('checkpoint');
       expect(stage.cancel).toHaveBeenCalled();
-      expect(await stage.state()).toBe('cancelled');
+      expect(await stage.state()).toBe('canceled');
       stage.cancel.mockRestore();
       const idle = await runApplication(environmentId);
       await ageStudy(fresh.id);
       await maintainStudy(store, fresh.id, principal.ownerId);
       expect(idle.cancel).toHaveBeenCalled();
-      expect(await idle.state()).toBe('cancelled');
+      expect(await idle.state()).toBe('canceled');
       expect(await sandbox.get(environmentId)).toMatchObject({ state: 'destroyed' });
     });
 
@@ -11620,7 +11620,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
         .mockImplementation(async (id, _operation, commandId) => {
           const path = join(mocked.root, id, `.command-${commandId}`);
           const result = JSON.parse(await readFile(path, 'utf8'));
-          await writeFile(path, JSON.stringify({ ...result, state: 'cancelled', exitCode: -15 }));
+          await writeFile(path, JSON.stringify({ ...result, state: 'canceled', exitCode: -15 }));
         });
       vi.stubEnv('OPENMAIC_SECRET_KEY', 'local-secret-'.repeat(4));
       vi.stubEnv('OPENMAIC_PREVIEW_GATEWAY_KEY', 'local-gateway-'.repeat(4));
@@ -11764,7 +11764,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     }
   });
 
-  it('does not dispatch an application reservation cancelled before provider startup', async () => {
+  it('does not dispatch an application reservation canceled before provider startup', async () => {
     const fresh = await freshStudy();
     const row = await store.get(fresh.id, principal.ownerId);
     const environmentId = row.environment_id!;
@@ -11785,9 +11785,9 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
         (await service.listCommands(environmentId)).find((entry) => entry.id === appId),
       ).toMatchObject({ purpose: 'application', state: 'unknown' });
       expect(start).not.toHaveBeenCalled();
-      const cancelled = {
+      const canceled = {
         id: appId,
-        state: 'cancelled',
+        state: 'canceled',
         stdout: '',
         stderr: '',
         exitCode: null,
@@ -11795,9 +11795,9 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       };
       await pool.query(
         'UPDATE sandbox_commands SET result_json=$3 WHERE environment_id=$1 AND id=$2',
-        [environmentId, appId, JSON.stringify(cancelled)],
+        [environmentId, appId, JSON.stringify(canceled)],
       );
-      await expect(withLearningWorkspaceAccess(scope, dispatch)).resolves.toEqual(cancelled);
+      await expect(withLearningWorkspaceAccess(scope, dispatch)).resolves.toEqual(canceled);
       expect(start).not.toHaveBeenCalled();
     } finally {
       start.mockRestore();
@@ -12043,7 +12043,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
         .mockImplementation(async () => {
           await writeFile(
             statusFile,
-            JSON.stringify({ ...result, state: 'cancelled', exitCode: -15 }),
+            JSON.stringify({ ...result, state: 'canceled', exitCode: -15 }),
           );
         });
       try {

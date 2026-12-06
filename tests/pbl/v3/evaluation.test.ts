@@ -462,7 +462,7 @@ it('never exposes raw logs, expected answers or driver commands on an unreliable
   expect(outcome.failureKind).toBe('infrastructure');
   expect(JSON.stringify(outcome)).not.toMatch(/SECRET|private test/);
 });
-it.each(['failed', 'timed_out', 'cancelled'] as const)(
+it.each(['failed', 'timed_out', 'canceled'] as const)(
   'does not turn %s command execution into a code failure',
   (state) => {
     expect(

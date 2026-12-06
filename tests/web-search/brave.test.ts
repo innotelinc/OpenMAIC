@@ -107,14 +107,14 @@ describe('searchWithBrave', () => {
   });
 
   it('cancels the HTML error body instead of reading it into memory', async () => {
-    let cancelled = false;
+    let canceled = false;
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
         controller.enqueue(new TextEncoder().encode('<!doctype html><html>huge</html>'));
         controller.close();
       },
       cancel() {
-        cancelled = true;
+        canceled = true;
       },
     });
     proxyFetchMock.mockResolvedValueOnce(
@@ -127,7 +127,7 @@ describe('searchWithBrave', () => {
 
     await searchWithBrave({ query: 'JavaScript Promise' }).catch(() => undefined);
 
-    expect(cancelled).toBe(true);
+    expect(canceled).toBe(true);
   });
 
   it('drops an HTML error body on non-429 failures', async () => {

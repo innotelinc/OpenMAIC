@@ -742,9 +742,9 @@ export async function runResourceTask(settings, request, signal, dependencies = 
       );
     const cleanupVerified = readback?.cgroupRemoved === true;
     return {
-      status: abortRequested ? 'cancelled' : 'failed',
+      status: abortRequested ? 'canceled' : 'failed',
       failureCode: abortRequested
-        ? 'cancelled'
+        ? 'canceled'
         : deadlineReached
           ? 'deadline_exceeded'
           : 'execution_failed',
@@ -770,9 +770,9 @@ export async function runResourceTask(settings, request, signal, dependencies = 
 
   if (!readback?.cgroupRemoved || !resultExists(config.resultPath)) {
     return {
-      status: abortRequested ? 'cancelled' : 'failed',
+      status: abortRequested ? 'canceled' : 'failed',
       failureCode: abortRequested
-        ? 'cancelled'
+        ? 'canceled'
         : deadlineReached
           ? 'deadline_exceeded'
           : 'execution_failed',
@@ -801,9 +801,9 @@ export async function runResourceTask(settings, request, signal, dependencies = 
   const cleanupVerified = taskResult.cleanupVerified === true && readback.cgroupRemoved === true;
   if (!cleanupVerified) {
     return {
-      status: abortRequested ? 'cancelled' : 'failed',
+      status: abortRequested ? 'canceled' : 'failed',
       failureCode: abortRequested
-        ? 'cancelled'
+        ? 'canceled'
         : deadlineReached
           ? 'deadline_exceeded'
           : 'execution_failed',
@@ -819,9 +819,9 @@ export async function runResourceTask(settings, request, signal, dependencies = 
     return settle(
       stagePath,
       taskDir,
-      abortRequested ? 'cancelled' : 'failed',
+      abortRequested ? 'canceled' : 'failed',
       abortRequested
-        ? 'cancelled'
+        ? 'canceled'
         : deadlineExpired
           ? 'deadline_exceeded'
           : (taskResult.failureCode ?? 'execution_failed'),
@@ -833,10 +833,10 @@ export async function runResourceTask(settings, request, signal, dependencies = 
     return settle(
       stagePath,
       taskDir,
-      'cancelled',
-      'cancelled',
+      'canceled',
+      'canceled',
       taskSettlementDetails(taskResult, readback, {
-        cancelledBeforePublish: true,
+        canceledBeforePublish: true,
         projectIdentity: config.projectIdentity,
       }),
     );

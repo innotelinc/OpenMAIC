@@ -78,7 +78,7 @@ export function InlineName({
   /** Enter or a blur asked; nothing asks again until the page has answered. */
   const asked = useRef(false);
   /** Escape ended the edit: the blur that follows saves nothing. */
-  const cancelled = useRef(false);
+  const canceled = useRef(false);
   const wasBusy = useRef(false);
   const reportCaret = (input: HTMLInputElement) =>
     onCaret?.([
@@ -141,7 +141,7 @@ export function InlineName({
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
             event.preventDefault();
-            cancelled.current = true;
+            canceled.current = true;
             onCancel();
             return;
           }
@@ -158,7 +158,7 @@ export function InlineName({
         onBlur={(event) => {
           // A row taken out of the page blurs nothing the teacher did.
           if (event.currentTarget.isConnected) onFocusChange?.(false);
-          if (cancelled.current || asked.current || busy || !event.currentTarget.isConnected) {
+          if (canceled.current || asked.current || busy || !event.currentTarget.isConnected) {
             return;
           }
           asked.current = true;

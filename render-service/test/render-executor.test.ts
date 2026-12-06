@@ -1,4 +1,4 @@
-import { createRenderJob, RenderCancelledError } from '@hyperframes/producer';
+import { createRenderJob, RenderCanceledError } from '@hyperframes/producer';
 import { describe, expect, it, vi } from 'vitest';
 import { InProcessExecutor } from '../src/render-executor.js';
 import type { RenderExecutionRequest, RuntimeVersions } from '../src/types.js';
@@ -205,7 +205,7 @@ describe('InProcessExecutor', () => {
         },
         async executeJob(_job, _projectDir, _outputPath, _onProgress, signal) {
           await new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve()));
-          throw new RenderCancelledError('cancelled', 'aborted');
+          throw new RenderCanceledError('canceled', 'aborted');
         },
       },
     );
@@ -214,8 +214,8 @@ describe('InProcessExecutor', () => {
     abort.abort();
 
     await expect(execution).resolves.toMatchObject({
-      status: 'cancelled',
-      failure: { code: 'cancelled', message: 'cancelled' },
+      status: 'canceled',
+      failure: { code: 'canceled', message: 'canceled' },
     });
   });
 
@@ -230,7 +230,7 @@ describe('InProcessExecutor', () => {
         async executeJob(_job, _projectDir, _outputPath, _onProgress, signal) {
           await new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve()));
           await new Promise((resolve) => setTimeout(resolve, 20));
-          throw new RenderCancelledError('cancelled after cleanup', 'aborted');
+          throw new RenderCanceledError('canceled after cleanup', 'aborted');
         },
       },
     );
@@ -239,8 +239,8 @@ describe('InProcessExecutor', () => {
     abort.abort();
 
     await expect(execution).resolves.toMatchObject({
-      status: 'cancelled',
-      failure: { code: 'cancelled', message: 'cancelled after cleanup' },
+      status: 'canceled',
+      failure: { code: 'canceled', message: 'canceled after cleanup' },
     });
   });
 
@@ -253,7 +253,7 @@ describe('InProcessExecutor', () => {
         },
         async executeJob(_job, _projectDir, _outputPath, _onProgress, signal) {
           await new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve()));
-          throw new RenderCancelledError('deadline', 'aborted');
+          throw new RenderCanceledError('deadline', 'aborted');
         },
       },
     );

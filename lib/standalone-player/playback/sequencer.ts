@@ -66,7 +66,7 @@ export interface SequencerPorts {
   onView(view: SequencerView): void;
 }
 
-export type SequenceResult = 'completed' | 'cancelled';
+export type SequenceResult = 'completed' | 'canceled';
 
 const EMPTY_VIEW: SequencerView = { caption: null, effects: {}, discussion: null };
 
@@ -89,7 +89,7 @@ export class SceneSequencer {
 
   /**
    * Play a scene's actions from the start, canceling any run in progress.
-   * Resolves `'completed'` after the last action, `'cancelled'` when another
+   * Resolves `'completed'` after the last action, `'canceled'` when another
    * run or {@link cancel} interrupted it.
    */
   async play(actions: readonly ManifestAction[]): Promise<SequenceResult> {
@@ -104,12 +104,12 @@ export class SceneSequencer {
     const steps = actions.length > 0 ? actions : [{ id: '', type: 'speech', text: '' }];
     for (const action of steps as readonly StandaloneAction[]) {
       await this.gate.whenOpen(control.signal);
-      if (control.signal.aborted) return 'cancelled';
+      if (control.signal.aborted) return 'canceled';
       await this.step(action, control);
-      if (control.signal.aborted) return 'cancelled';
+      if (control.signal.aborted) return 'canceled';
     }
     await this.gate.whenOpen(control.signal);
-    if (control.signal.aborted) return 'cancelled';
+    if (control.signal.aborted) return 'canceled';
     this.abort = null;
     return 'completed';
   }

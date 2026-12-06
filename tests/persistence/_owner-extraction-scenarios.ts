@@ -1457,7 +1457,7 @@ export async function failedImageDownloadScenario(h: ExtractionHarness): Promise
  * cancellation is no provider failure: no fallback runs and nothing is
  * settled or published.
  */
-export async function cancelledImageDownloadScenario(h: ExtractionHarness): Promise<void> {
+export async function canceledImageDownloadScenario(h: ExtractionHarness): Promise<void> {
   const extract = vi.fn(async () => ({
     metadata: { pageCount: 1 },
     blocks: [{ id: 'b1', type: 'markdown', text: '![](images/fig-1.jpg)' }],

@@ -27,7 +27,7 @@ export type RenderEventName =
   | 'render_admission_rejected'
   | 'preview_request';
 
-export type RenderOutcome = 'succeeded' | 'failed' | 'cancelled';
+export type RenderOutcome = 'succeeded' | 'failed' | 'canceled';
 
 export interface RenderEvent {
   event: RenderEventName;

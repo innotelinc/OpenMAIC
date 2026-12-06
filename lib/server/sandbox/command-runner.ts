@@ -37,7 +37,7 @@ def collect_output():
         remaining -= len(state[k].encode('utf-8'))
 try:
     if os.path.exists(root + '/cancel'):
-        state['state'] = 'cancelled'
+        state['state'] = 'canceled'
     else:
         proc = subprocess.Popen(['/bin/sh', '-c', spec['command']], cwd=spec.get('cwd'),
             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -50,10 +50,10 @@ try:
         save()
         last_save = time.monotonic()
         while True:
-            cancelled = os.path.exists(root + '/cancel')
+            canceled = os.path.exists(root + '/cancel')
             timed_out = time.monotonic() >= deadline
-            if cancelled or timed_out:
-                state['state'] = 'cancelled' if cancelled else 'timed_out'
+            if canceled or timed_out:
+                state['state'] = 'canceled' if canceled else 'timed_out'
                 break
             for key, mask in sel.select(0.1):
                 data = os.read(key.fileobj.fileno(), 65536)

@@ -75,7 +75,7 @@ const DEFAULT_OPTIONS: ResolvedOptions = {
 
 interface JobStatusResponse {
   jobId: string;
-  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled';
   progress?: number;
   currentStage?: string;
   error?: string;
@@ -329,7 +329,7 @@ export const useVideoRenderStore = create<VideoRenderState>()((set, get) => ({
             if (!dl.ok) return { status: 'failed', message: `download HTTP ${dl.status}` };
             return { status: 'done', result: await dl.blob() };
           }
-          if (data.status === 'failed' || data.status === 'cancelled') {
+          if (data.status === 'failed' || data.status === 'canceled') {
             return { status: 'failed', message: data.error || data.status };
           }
           return { status: 'pending', detail: data.currentStage };

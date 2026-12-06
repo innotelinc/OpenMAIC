@@ -144,7 +144,7 @@ describe('video render failure presentation and lifecycle', () => {
 
   it.each([
     ['job-failed', 'ffmpeg failed: /srv/render/jobs/private/output.mp4'],
-    ['job-cancelled', 'Producer stopped: /srv/render/jobs/private/project.zip'],
+    ['job-canceled', 'Producer stopped: /srv/render/jobs/private/project.zip'],
     ['poll-http-error', 'Internal gateway: https://internal.example/render'],
     ['poll-network-error', 'Failed to fetch'],
     ['download-failed', 'download HTTP 502'],
@@ -152,15 +152,15 @@ describe('video render failure presentation and lifecycle', () => {
   ])('keeps %s generic and still cancels the accepted job', async (kind, message) => {
     fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
       if (init?.method === 'POST') return Response.json({ jobId: 'job-1' }, { status: 202 });
-      if (init?.method === 'DELETE') return Response.json({ cancelled: true });
+      if (init?.method === 'DELETE') return Response.json({ canceled: true });
       if (url.endsWith('/download')) return new Response(null, { status: 502 });
       if (kind === 'poll-network-error') throw new TypeError(message);
       if (kind === 'poll-http-error') return Response.json({ error: message }, { status: 502 });
       return Response.json(
         kind === 'job-failed'
           ? { status: 'failed', error: message }
-          : kind === 'job-cancelled'
-            ? { status: 'cancelled', error: message }
+          : kind === 'job-canceled'
+            ? { status: 'canceled', error: message }
             : { status: kind === 'timeout' ? 'running' : 'succeeded' },
       );
     });

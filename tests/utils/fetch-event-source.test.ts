@@ -11,7 +11,7 @@ interface Connection {
   readonly controller: ReadableStreamDefaultController<Uint8Array>;
   readonly send: (text: string) => void;
   readonly end: () => void;
-  readonly cancelled: () => boolean;
+  readonly canceled: () => boolean;
 }
 
 let connections: Connection[];
@@ -20,7 +20,7 @@ let fetchMock: ReturnType<typeof vi.fn>;
 /** Each call answers with a stream the test writes to. */
 function answerWithStreams(headers: Record<string, string> = SSE_HEADERS) {
   fetchMock.mockImplementation(async (_url: string, init: RequestInit) => {
-    let cancelled = false;
+    let canceled = false;
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
         connections.push({
@@ -28,11 +28,11 @@ function answerWithStreams(headers: Record<string, string> = SSE_HEADERS) {
           controller,
           send: (text) => controller.enqueue(new TextEncoder().encode(text)),
           end: () => controller.close(),
-          cancelled: () => cancelled,
+          canceled: () => canceled,
         });
       },
       cancel() {
-        cancelled = true;
+        canceled = true;
       },
     });
     return new Response(body, { status: 200, headers });
@@ -347,7 +347,7 @@ describe('FetchEventSource', () => {
     const seen = record(source, 'error');
     await settle();
     expect(fetchMock.mock.calls[1]![1]).toMatchObject({ redirect: 'manual', priority: 'low' });
-    expect(connections[0]!.cancelled()).toBe(true);
+    expect(connections[0]!.canceled()).toBe(true);
     expect(seen).toMatchObject([{ type: 'error', state: 0 }]);
     await vi.advanceTimersByTimeAsync(3_000);
     expect(source.readyState).toBe(1);
@@ -412,7 +412,7 @@ describe('FetchEventSource', () => {
     const seen = record(source, 'message');
     source.onopen = () => source.close();
     await settle();
-    expect(connections[0]!.cancelled()).toBe(true);
+    expect(connections[0]!.canceled()).toBe(true);
     expect(seen).toEqual([]);
   });
 
@@ -517,7 +517,7 @@ describe('FetchEventSource', () => {
     connections[0]!.send('data: a\n\ndata: b\n\n');
     await settle();
     expect(data).toEqual(['a']);
-    expect(connections[0]!.cancelled()).toBe(true);
+    expect(connections[0]!.canceled()).toBe(true);
   });
 
   it('an error listener that closes stops the retry', async () => {

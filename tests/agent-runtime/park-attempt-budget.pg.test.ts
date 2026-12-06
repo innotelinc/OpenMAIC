@@ -147,7 +147,7 @@ describe.skipIf(!contractUrl)('session attempt budget takeovers', () => {
 });
 
 describe.skipIf(!contractUrl)('late claims after pool shutdown (PostgreSQL)', () => {
-  it.each(['committed', 'cancelled'] as const)(
+  it.each(['committed', 'canceled'] as const)(
     'cleans up a %s claim on the closing pool without spending another attempt',
     async (outcome) => {
       const schema = `late_claim_${randomUUID().replaceAll('-', '')}`;
@@ -187,7 +187,7 @@ describe.skipIf(!contractUrl)('late claims after pool shutdown (PostgreSQL)', ()
         // Zero exercises the existing deadline-expired branch without a 15s sleep.
         await runner.stop({ timeoutMs: 0 });
         closing = runtime.pool.end();
-        if (outcome === 'cancelled') {
+        if (outcome === 'canceled') {
           await admin.query(
             `SELECT pg_cancel_backend(pid) FROM pg_stat_activity
            WHERE application_name = $1 AND wait_event_type = 'Lock'`,

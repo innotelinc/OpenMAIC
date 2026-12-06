@@ -7,7 +7,7 @@
 import {
   createRenderJob,
   executeRenderJob,
-  RenderCancelledError,
+  RenderCanceledError,
   type RenderConfigInput,
   type RenderJob,
   type RenderPerfSummary,
@@ -190,17 +190,17 @@ export class InProcessExecutor implements RenderExecutor {
   async execute(request: RenderExecutionRequest): Promise<RenderExecutionResult> {
     if (request.signal.aborted) {
       return {
-        status: 'cancelled',
-        failure: { code: 'cancelled', message: 'Render cancelled' },
+        status: 'canceled',
+        failure: { code: 'canceled', message: 'Render canceled' },
       };
     }
 
     if (request.chunkExecution || this.chunkExecution) {
       const abort = new AbortController();
-      let abortCause: 'cancelled' | 'deadline' | null = null;
+      let abortCause: 'canceled' | 'deadline' | null = null;
       const cancel = () => {
         if (abortCause !== null) return;
-        abortCause = 'cancelled';
+        abortCause = 'canceled';
         abort.abort();
       };
       request.signal.addEventListener('abort', cancel, { once: true });
@@ -276,8 +276,8 @@ export class InProcessExecutor implements RenderExecutor {
             failure: { code: 'deadline_exceeded', message: 'Render exceeded the deadline' },
           };
         }
-        if (abortCause === 'cancelled') {
-          return { status: 'cancelled', failure: { code: 'cancelled', message } };
+        if (abortCause === 'canceled') {
+          return { status: 'canceled', failure: { code: 'canceled', message } };
         }
         return { status: 'failed', failure: { code: 'execution_failed', message } };
       } finally {
@@ -287,10 +287,10 @@ export class InProcessExecutor implements RenderExecutor {
     }
 
     const abort = new AbortController();
-    let abortCause: 'cancelled' | 'deadline' | null = null;
+    let abortCause: 'canceled' | 'deadline' | null = null;
     const cancel = () => {
       if (abortCause !== null) return;
-      abortCause = 'cancelled';
+      abortCause = 'canceled';
       abort.abort();
     };
     request.signal.addEventListener('abort', cancel, { once: true });
@@ -341,10 +341,10 @@ export class InProcessExecutor implements RenderExecutor {
           metrics,
         };
       }
-      if (abortCause === 'cancelled') {
+      if (abortCause === 'canceled') {
         return {
-          status: 'cancelled',
-          failure: { code: 'cancelled', message: 'Render cancelled' },
+          status: 'canceled',
+          failure: { code: 'canceled', message: 'Render canceled' },
           ...(performance ? { performance } : {}),
           metrics,
         };
@@ -359,7 +359,7 @@ export class InProcessExecutor implements RenderExecutor {
       const metrics = job ? buildRenderExecutionMetrics(job, this.runtimeVersions) : undefined;
       if (
         abortCause === 'deadline' ||
-        (abortCause === null && error instanceof RenderCancelledError && error.reason === 'timeout')
+        (abortCause === null && error instanceof RenderCanceledError && error.reason === 'timeout')
       ) {
         return {
           status: 'failed',
@@ -368,10 +368,10 @@ export class InProcessExecutor implements RenderExecutor {
           ...(metrics ? { metrics } : {}),
         };
       }
-      if (abortCause === 'cancelled') {
+      if (abortCause === 'canceled') {
         return {
-          status: 'cancelled',
-          failure: { code: 'cancelled', message: message(error) },
+          status: 'canceled',
+          failure: { code: 'canceled', message: message(error) },
           ...(performance ? { performance } : {}),
           ...(metrics ? { metrics } : {}),
         };

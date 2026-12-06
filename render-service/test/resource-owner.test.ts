@@ -146,8 +146,8 @@ it('forwards cancellation to the active outer task and preserves confirmed clean
           'abort',
           () =>
             resolve({
-              status: 'cancelled',
-              failureCode: 'cancelled',
+              status: 'canceled',
+              failureCode: 'canceled',
               published: false,
               cleanupVerified: true,
               reservationReturned: true,
@@ -164,7 +164,7 @@ it('forwards cancellation to the active outer task and preserves confirmed clean
   expect(send).toHaveBeenCalledWith(
     expect.objectContaining({
       result: expect.objectContaining({
-        status: 'cancelled',
+        status: 'canceled',
         resources: expect.objectContaining({ reservationReturned: true }),
       }),
     }),

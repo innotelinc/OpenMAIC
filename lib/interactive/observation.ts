@@ -53,7 +53,7 @@ export type UnavailableReason =
   | 'scope-changed'
   | 'document-changed'
   | 'timeout'
-  | 'cancelled';
+  | 'canceled';
 export type ParsedObservation =
   | { status: 'available'; observation: Observation }
   | { status: 'unavailable'; reason: UnavailableReason };

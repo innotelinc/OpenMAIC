@@ -743,7 +743,7 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
 
     // Initialize playback engine when scene changes
     useEffect(() => {
-      let cancelled = false;
+      let canceled = false;
       const initializeScene = async () => {
         const previousEngine = engineRef.current;
         engineRef.current = null;
@@ -760,7 +760,7 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
         // Wait for an in-flight presentation action before initializing the next
         // scene against shared whiteboard state.
         await chatAreaRef.current?.endActiveSession({ source: 'scene_switch' });
-        if (cancelled) return;
+        if (canceled) return;
 
         // Also abort the engine-level discussion controller
         if (discussionAbortRef.current) {
@@ -796,7 +796,7 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
           }
         }
 
-        if (cancelled) return;
+        if (canceled) return;
 
         const savedResumeAction = currentScene?.actions?.[savedResumeActionIndex];
 
@@ -1062,7 +1062,7 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
 
       void initializeScene();
       return () => {
-        cancelled = true;
+        canceled = true;
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- Only re-run when scene changes, functions are stable refs
     }, [currentScene]);

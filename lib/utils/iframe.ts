@@ -316,9 +316,9 @@ const ELEMENT_PICKER_SHIM = `<script data-iframe-element-picker-shim>
     if (!armed || event.key !== 'Escape') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    var cancelledMode = mode;
+    var canceledMode = mode;
     disarm();
-    emit({ __maicInteractive: true, kind: 'element-picker-disarmed', mode: cancelledMode });
+    emit({ __maicInteractive: true, kind: 'element-picker-disarmed', mode: canceledMode });
   }
   function arm(nextMode) {
     if (nextMode !== 'editor' && nextMode !== 'playback-stable-id') return;

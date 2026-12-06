@@ -485,7 +485,7 @@ describe('declared project applications', () => {
         vi.setSystemTime(time);
         await applicationRequest(owner, request());
         mock.command.mockImplementation(async (_env, id) => ({
-          state: id === request().id ? 'cancelled' : 'running',
+          state: id === request().id ? 'canceled' : 'running',
           stdout: '',
           stderr: '',
           exitCode: id === request().id ? -15 : null,

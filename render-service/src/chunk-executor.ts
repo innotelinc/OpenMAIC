@@ -201,7 +201,7 @@ async function settleProducer<T>(operation: Promise<T>, signal?: AbortSignal): P
   // The producer distributed API has no cancellation parameter. Await it to settle before
   // releasing the coordinator slot or cleaning the plan directory.
   const result = await operation;
-  if (signal?.aborted) throw new ChunkExecutorError('chunk_execution_failed', 'Render cancelled');
+  if (signal?.aborted) throw new ChunkExecutorError('chunk_execution_failed', 'Render canceled');
   return result;
 }
 
@@ -249,14 +249,14 @@ export function renderChunkInTerminatedProcess(
     child.once('error', (error) =>
       finish(() =>
         rejectResult(
-          aborting ? new ChunkExecutorError('chunk_execution_failed', 'Render cancelled') : error,
+          aborting ? new ChunkExecutorError('chunk_execution_failed', 'Render canceled') : error,
         ),
       ),
     );
     child.once('exit', (code) => {
       if (aborting) {
         finish(() =>
-          rejectResult(new ChunkExecutorError('chunk_execution_failed', 'Render cancelled')),
+          rejectResult(new ChunkExecutorError('chunk_execution_failed', 'Render canceled')),
         );
         return;
       }
@@ -499,7 +499,7 @@ async function mapBounded<T>(
   const run = async (): Promise<void> => {
     while (true) {
       if (signal?.aborted) {
-        firstError ??= new ChunkExecutorError('chunk_execution_failed', 'Render cancelled');
+        firstError ??= new ChunkExecutorError('chunk_execution_failed', 'Render canceled');
         return;
       }
       if (firstError !== undefined) return;
@@ -745,7 +745,7 @@ async function renderOne(
   dependencies: ChunkExecutorDependencies,
   signal?: AbortSignal,
 ): Promise<ChunkResult> {
-  if (signal?.aborted) throw new ChunkExecutorError('chunk_execution_failed', 'Render cancelled');
+  if (signal?.aborted) throw new ChunkExecutorError('chunk_execution_failed', 'Render canceled');
   await mkdir(dirname(chunk.outputPath), { recursive: true });
   const readResult = dependencies.readChunkResult ?? defaultReadChunkResult;
   const existing = (await exists(chunk.outputPath)) ? await readResult(chunk.outputPath) : null;
@@ -769,12 +769,12 @@ async function renderOne(
         signal,
       );
       if (signal?.aborted)
-        throw new ChunkExecutorError('chunk_execution_failed', 'Render cancelled');
+        throw new ChunkExecutorError('chunk_execution_failed', 'Render canceled');
       await verifyChunkOutput(chunk, plan.planHash, result);
       return result;
     } catch (error) {
       if (signal?.aborted) {
-        throw new ChunkExecutorError('chunk_execution_failed', 'Render cancelled');
+        throw new ChunkExecutorError('chunk_execution_failed', 'Render canceled');
       }
       if (error instanceof ChunkExecutorError && error.code !== 'chunk_execution_failed')
         throw error;
@@ -855,7 +855,7 @@ export async function executeRenderChunks(
     const chunksMs = Date.now() - chunksStartedAt;
     validateChunkResults(plan, results);
     if (request.signal?.aborted)
-      throw new ChunkExecutorError('chunk_execution_failed', 'Render cancelled');
+      throw new ChunkExecutorError('chunk_execution_failed', 'Render canceled');
     let assembly: AssembleResult;
     const assembleStartedAt = Date.now();
     try {

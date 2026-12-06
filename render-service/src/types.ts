@@ -12,7 +12,7 @@ import type {
 } from './resource-profile.js';
 
 /** Lifecycle of a render job as the app observes it. */
-export type RenderJobStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
+export type RenderJobStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled';
 
 declare const renderOwnerIdBrand: unique symbol;
 declare const admissionIdentityBrand: unique symbol;
@@ -101,22 +101,22 @@ export interface RenderPerformanceSummary {
 
 /** Stable failure classification produced at the RenderExecutor seam. */
 export type RenderFailureCode =
-  | 'cancelled'
+  | 'canceled'
   | 'deadline_exceeded'
   | 'unsupported_capture_mode'
   | 'execution_failed';
 
-export interface RenderCancelledFailure {
-  code: 'cancelled';
+export interface RenderCanceledFailure {
+  code: 'canceled';
   message: string;
 }
 
 export interface RenderFailedFailure {
-  code: Exclude<RenderFailureCode, 'cancelled'>;
+  code: Exclude<RenderFailureCode, 'canceled'>;
   message: string;
 }
 
-export type RenderFailure = RenderCancelledFailure | RenderFailedFailure;
+export type RenderFailure = RenderCanceledFailure | RenderFailedFailure;
 
 /** Everything an executor needs to run one render without knowing about HTTP jobs. */
 export interface RenderExecutionRequest {
@@ -166,8 +166,8 @@ export type RenderExecutionResult =
       resources?: RenderResourceSettlement;
     }
   | {
-      status: 'cancelled';
-      failure: RenderCancelledFailure;
+      status: 'canceled';
+      failure: RenderCanceledFailure;
       performance?: RenderPerformanceSummary;
       metrics?: RenderExecutionMetrics;
       resources?: RenderResourceSettlement;
@@ -219,5 +219,5 @@ export type RenderJobPatch = Partial<
 >;
 
 export function isTerminal(status: RenderJobStatus): boolean {
-  return status === 'succeeded' || status === 'failed' || status === 'cancelled';
+  return status === 'succeeded' || status === 'failed' || status === 'canceled';
 }

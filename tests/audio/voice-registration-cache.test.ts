@@ -23,7 +23,7 @@ describe('voice registration caller waits', () => {
           process.on('unhandledRejection', error => unhandled.push(error.message));
           let fail;
           const operation = new Promise((_, reject) => { fail = reject; });
-          const signal = AbortSignal.abort(new Error('caller cancelled'));
+          const signal = AbortSignal.abort(new Error('caller canceled'));
           const caller = await waitForVoiceRegistration(operation, signal).catch(error => error.message);
           fail(new Error('transport failed later'));
           await new Promise(resolve => setImmediate(resolve));
@@ -34,7 +34,7 @@ describe('voice registration caller waits', () => {
       { encoding: 'utf8', timeout: 10_000 },
     );
     expect(result.status, result.stderr).toBe(0);
-    expect(JSON.parse(result.stdout)).toEqual({ caller: 'caller cancelled', unhandled: [] });
+    expect(JSON.parse(result.stdout)).toEqual({ caller: 'caller canceled', unhandled: [] });
   });
 
   it('preserves the operation error for an active caller alongside an aborted caller', async () => {
@@ -42,11 +42,11 @@ describe('voice registration caller waits', () => {
     const operation = new Promise<string>((_, reject) => {
       fail = reject;
     });
-    const cancelled = new Error('cancelled');
+    const canceled = new Error('canceled');
     const transport = new Error('transport');
-    const first = waitForVoiceRegistration(operation, AbortSignal.abort(cancelled));
+    const first = waitForVoiceRegistration(operation, AbortSignal.abort(canceled));
     const second = waitForVoiceRegistration(operation, new AbortController().signal);
-    const firstResult = expect(first).rejects.toBe(cancelled);
+    const firstResult = expect(first).rejects.toBe(canceled);
     const secondResult = expect(second).rejects.toBe(transport);
     fail(transport);
     await Promise.all([firstResult, secondResult]);

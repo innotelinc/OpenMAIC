@@ -93,7 +93,7 @@ describe('learning workspace service boundary', () => {
       expect.anything(),
       expect.objectContaining({
         id,
-        state: 'cancelled',
+        state: 'canceled',
       }),
     );
     expect(provider.startCommand).not.toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe('learning workspace service boundary', () => {
       })
       .mockResolvedValue({
         id,
-        state: 'cancelled',
+        state: 'canceled',
         stdout: '',
         stderr: '',
         exitCode: -15,
@@ -133,7 +133,7 @@ describe('learning workspace service boundary', () => {
     let stopped = false;
     vi.spyOn(s, 'command').mockImplementation(async () => ({
       id,
-      state: stopped ? 'cancelled' : 'running',
+      state: stopped ? 'canceled' : 'running',
       stdout: '',
       stderr: '',
       exitCode: stopped ? -15 : null,
@@ -352,7 +352,7 @@ describe('learning workspace service boundary', () => {
       if (operation === 'command')
         expect(saveCommand).toHaveBeenCalledWith(
           row,
-          expect.objectContaining({ id: retired, state: 'cancelled' }),
+          expect.objectContaining({ id: retired, state: 'canceled' }),
         );
     },
   );
@@ -364,7 +364,7 @@ it('keeps read-only observation separate from strict assessment/checkpoint quies
   let stopped = false;
   const command = vi.spyOn(s, 'command').mockImplementation(async () => ({
     id,
-    state: stopped ? 'cancelled' : 'running',
+    state: stopped ? 'canceled' : 'running',
     stdout: '',
     stderr: '',
     exitCode: stopped ? -15 : null,
@@ -392,7 +392,7 @@ it('preserves applications only for an explicitly scoped planning write', async 
   let stopped = false;
   vi.spyOn(s, 'command').mockImplementation(async () => ({
     id,
-    state: stopped ? 'cancelled' : 'running',
+    state: stopped ? 'canceled' : 'running',
     stdout: '',
     stderr: '',
     exitCode: stopped ? -15 : null,

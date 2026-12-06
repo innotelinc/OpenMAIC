@@ -117,8 +117,8 @@ describe('RenderCoordinator through the RenderExecutor seam', () => {
         new Promise((resolve) => {
           request.signal.addEventListener('abort', () => {
             resolve({
-              status: 'cancelled',
-              failure: { code: 'cancelled', message: 'Render cancelled' },
+              status: 'canceled',
+              failure: { code: 'canceled', message: 'Render canceled' },
             });
           });
         }),
@@ -129,8 +129,8 @@ describe('RenderCoordinator through the RenderExecutor seam', () => {
     await waitForJob(jobs, id, () => executor.requests.length === 1);
 
     expect(await coordinator.cancelForOwner(id, owner('bob'))).toBe(true);
-    const job = await waitForJob(jobs, id, (current) => current.status === 'cancelled');
-    expect(job.failure).toEqual({ code: 'cancelled', message: 'Render cancelled' });
+    const job = await waitForJob(jobs, id, (current) => current.status === 'canceled');
+    expect(job.failure).toEqual({ code: 'canceled', message: 'Render canceled' });
     await waitForCleanup(dir);
   });
 
@@ -152,8 +152,8 @@ describe('RenderCoordinator through the RenderExecutor seam', () => {
     expect(await coordinator.cancelForOwner(id, owner('late-default'))).toBe(true);
     settle({ status: 'succeeded' });
 
-    const job = await waitForJob(jobs, id, (current) => current.status === 'cancelled');
-    expect(job.failure).toEqual({ code: 'cancelled', message: 'Render cancelled' });
+    const job = await waitForJob(jobs, id, (current) => current.status === 'canceled');
+    expect(job.failure).toEqual({ code: 'canceled', message: 'Render canceled' });
     expect(artifacts.paths.has(id)).toBe(false);
     await waitForCleanup(dir);
   });

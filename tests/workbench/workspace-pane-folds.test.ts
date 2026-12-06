@@ -287,7 +287,7 @@ describe('drag-to-collapse on a seam (live, one gesture)', () => {
     expect(calls.events).toEqual([]);
   });
 
-  it('leaves things as they are when the pointer is cancelled', async () => {
+  it('leaves things as they are when the pointer is canceled', async () => {
     const { seam, calls } = await renderFoldableSeam();
     await act(async () => {
       seam.dispatchEvent(pointerEvent('pointerdown', { clientX: 280, clientY: 50 }));
@@ -299,7 +299,7 @@ describe('drag-to-collapse on a seam (live, one gesture)', () => {
     expect(calls.commit).toEqual([]);
   });
 
-  it('an open drag that is cancelled keeps the width it reached', async () => {
+  it('an open drag that is canceled keeps the width it reached', async () => {
     const { seam, calls } = await renderFoldableSeam();
     await act(async () => {
       seam.dispatchEvent(pointerEvent('pointerdown', { clientX: 280, clientY: 50 }));

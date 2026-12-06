@@ -39,7 +39,7 @@ Java/Maven projects, Python exercises and other course content remain consumers.
 PBL uses one inactivity interval: `OPENMAIC_PBL_IDLE_TIMEOUT_MS` (default **1800000**, 30
 minutes; allowed 60000–86400000). It counts from the learner's last real input in any tab.
 Queued/running Agent work keeps the environment leased beyond it; once that work reaches a
-terminal status (`succeeded`, `failed` or `cancelled`), the next pass releases without
+terminal status (`succeeded`, `failed` or `canceled`), the next pass releases without
 another interval. This is independent of the provider's renewable `sandbox.lifetimeMs` lease;
 keep the cloud lease at least five minutes for normal hosted use. The application runs a
 30-second reconciliation schedule from `instrumentation.ts`. Replicas share the existing
@@ -97,7 +97,7 @@ leased past learner inactivity; inactivity never cancels or fails them. The inde
 execution watchdog (`lib/server/pbl-v3/execution-lifecycle.md`) fails a turn after 15 minutes
 without execution progress. Agent, build and command completion ends protection but never
 starts a fresh inactivity interval, so a learner idle for 30 minutes is released at the first
-pass after the turn becomes `succeeded`, `failed` or `cancelled`. Builds and assessments are
+pass after the turn becomes `succeeded`, `failed` or `canceled`. Builds and assessments are
 collected through the same verdict path as browser collection, even with no browser open;
 automatic browser collection is not learner activity either. Release and replacement
 preparation never rewrite Agent session status, so failed or canceled turns stay retryable.
@@ -401,7 +401,7 @@ another command. The remote supervisor uses an exclusive receipt file and writes
 status snapshots. Python 3 and POSIX process groups are required in the runtime template.
 
 Combined stdout/stderr is limited to 256 KiB with a truncation flag. Nonzero exit is reported
-as `exited` plus its exit code; `timed_out` and `cancelled` remain distinct. At most 16
+as `exited` plus its exit code; `timed_out` and `canceled` remain distinct. At most 16
 unresolved commands per environment. Polling collects final results into PG; **results not
 collected before expiry may be lost**. The list endpoint helps reconnect callers find IDs.
 

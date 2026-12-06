@@ -85,12 +85,12 @@ describe('emitRenderEvent', () => {
     });
   });
 
-  it('keeps a cancelled render at INFO — it is an outcome, not a fault', () => {
+  it('keeps a canceled render at INFO — it is an outcome, not a fault', () => {
     const { lines } = captureStdout();
 
-    emitRenderEvent({ event: 'render_job_finished', jobId: 'job-4', outcome: 'cancelled' });
+    emitRenderEvent({ event: 'render_job_finished', jobId: 'job-4', outcome: 'canceled' });
 
-    expect(JSON.parse(lines[0]!)).toMatchObject({ level: 'INFO', outcome: 'cancelled' });
+    expect(JSON.parse(lines[0]!)).toMatchObject({ level: 'INFO', outcome: 'canceled' });
   });
 
   it('labels the preview route with its own component', () => {

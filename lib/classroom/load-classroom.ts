@@ -39,7 +39,7 @@ export type ClassroomLoadResult =
   | { outcome: 'ready' }
   | { outcome: 'absent' }
   | { outcome: 'failed' }
-  | { outcome: 'cancelled' };
+  | { outcome: 'canceled' };
 
 interface Logger {
   info: (...args: unknown[]) => void;
@@ -136,7 +136,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
 }: RunClassroomLoadArgs<TMediaTasks>): Promise<ClassroomLoadResult> {
   try {
     await loadFromStorage(classroomId, loadToken);
-    if (!isCurrent()) return { outcome: 'cancelled' };
+    if (!isCurrent()) return { outcome: 'canceled' };
 
     // The server document store is the only place a course lives: nothing
     // loaded means the server has no readable course under this id.
@@ -148,7 +148,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
     const mediaTasks = await loadRestoredMediaTasks(classroomId);
     if (!isCurrent()) {
       discardRestoredMediaTasks(mediaTasks);
-      return { outcome: 'cancelled' };
+      return { outcome: 'canceled' };
     }
     applyRestoredMediaTasks(mediaTasks);
     offerOutstandingMediaRetries(classroomId);
@@ -164,7 +164,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
     // mirror is not re-queried on every load of a classroom that has nothing
     // to migrate. A FAILED mirror read is neither merged nor remembered — the
     // next load retries the probe.
-    if (!isCurrent()) return { outcome: 'cancelled' };
+    if (!isCurrent()) return { outcome: 'canceled' };
     const stageForRoster = getCurrentStage();
     // The absent-vs-empty distinction is load-bearing and deliberately NOT
     // collapsed here: `undefined` means the document predates roster
@@ -182,7 +182,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
       const fallbacks = await loadLegacyAgentFallbacks(classroomId);
       // The registry is a global singleton: after any await, re-check that this
       // load is still current before letting the merged roster land anywhere.
-      if (!isCurrent()) return { outcome: 'cancelled' };
+      if (!isCurrent()) return { outcome: 'canceled' };
       // `null` = the mirror read FAILED (not "mirror is empty"). Skip both
       // the merge and the memo so the next load retries the probe once
       // storage recovers — a transient IndexedDB error must not become a
@@ -202,11 +202,11 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
       }
     }
 
-    if (!isCurrent()) return { outcome: 'cancelled' };
+    if (!isCurrent()) return { outcome: 'canceled' };
     applyGeneratedAgents(classroomId, effectiveConfigs);
 
     const agentsKnown = agentsReady ? await agentsReady() : true;
-    if (!isCurrent()) return { outcome: 'cancelled' };
+    if (!isCurrent()) return { outcome: 'canceled' };
     // A freshness sync can replace the roster during that wait: the selection
     // follows the roster the stage has now, not the one applied above.
     const stageNow = getCurrentStage();
@@ -232,7 +232,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
       },
     });
 
-    if (!isCurrent()) return { outcome: 'cancelled' };
+    if (!isCurrent()) return { outcome: 'canceled' };
     if (next.mode !== settings.agentMode) settings.setAgentMode(next.mode);
     if (next.selectedAgentIds !== settings.selectedAgentIds) {
       settings.setSelectedAgentIds(next.selectedAgentIds);
@@ -249,7 +249,7 @@ export async function runClassroomLoad<TMediaTasks = unknown>({
     if (isCurrent()) {
       setError(error instanceof Error ? error.message : 'Failed to load classroom');
     }
-    return isCurrent() ? { outcome: 'failed' } : { outcome: 'cancelled' };
+    return isCurrent() ? { outcome: 'failed' } : { outcome: 'canceled' };
   } finally {
     if (isCurrent()) {
       setLoading(false);

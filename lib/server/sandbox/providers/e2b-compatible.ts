@@ -401,7 +401,7 @@ export class E2BCompatibleSandboxProvider implements SandboxProvider {
     if (
       !r ||
       r.id !== id ||
-      !['starting', 'running', 'exited', 'cancelled', 'timed_out', 'failed'].includes(
+      !['starting', 'running', 'exited', 'canceled', 'timed_out', 'failed'].includes(
         r.state ?? '',
       ) ||
       typeof r.stdout !== 'string' ||

@@ -24,7 +24,7 @@ const EMPTY_USAGE = {
 type InternalTerminalCause = 'native_duplicate_tool_call' | 'native_provider_transport_budget';
 
 export interface NativeChildRunResult {
-  status: 'completed' | 'failed' | 'exhausted' | 'cancelled';
+  status: 'completed' | 'failed' | 'exhausted' | 'canceled';
   stopReason: string;
   visibleOutput: string;
   attemptCount: number;
@@ -203,7 +203,7 @@ export async function runNativeChild(opts: RunNativeChildOptions): Promise<Nativ
   let dispatchedActionCount = 0;
   let providerTransportCount = 0;
   let visibleOutput = '';
-  let externallyCancelled = false;
+  let externallyCanceled = false;
   let timedOut = false;
   let runFinished = false;
   let internalTerminalCause: InternalTerminalCause | undefined;
@@ -298,7 +298,7 @@ export async function runNativeChild(opts: RunNativeChildOptions): Promise<Nativ
   const abortForCaller = () => {
     if (settlementOwner || runFinished) return;
     settlementOwner = 'caller';
-    externallyCancelled = true;
+    externallyCanceled = true;
     child?.abort();
   };
   if (opts.abortSignal?.aborted) abortForCaller();
@@ -315,7 +315,7 @@ export async function runNativeChild(opts: RunNativeChildOptions): Promise<Nativ
   }
 
   try {
-    if (!externallyCancelled) {
+    if (!externallyCanceled) {
       await child.prompt(opts.prompt);
       await child.waitForIdle();
     }
@@ -339,8 +339,8 @@ export async function runNativeChild(opts: RunNativeChildOptions): Promise<Nativ
     dispatchedActionCount,
     providerTransportCount,
   };
-  if (externallyCancelled) {
-    return { ...base, status: 'cancelled', stopReason: 'aborted' };
+  if (externallyCanceled) {
+    return { ...base, status: 'canceled', stopReason: 'aborted' };
   }
   if (timedOut) {
     return { ...base, status: 'exhausted', stopReason: 'native_timeout' };

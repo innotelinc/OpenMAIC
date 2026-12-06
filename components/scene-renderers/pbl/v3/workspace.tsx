@@ -303,7 +303,7 @@ function PBLV3WorkspaceContent({
       view.busy ||
       dirtyFiles ||
       !view.environment?.ready ||
-      !['exited', 'cancelled', 'timed_out', 'failed'].includes(view.evaluation.state) ||
+      !['exited', 'canceled', 'timed_out', 'failed'].includes(view.evaluation.state) ||
       collectionAttempt.current === evaluationKey
     )
       return;

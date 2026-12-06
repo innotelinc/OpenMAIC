@@ -140,7 +140,7 @@ export async function inspectApplication(
     return {
       observedAt,
       state:
-        command.exitCode === 0 || ['cancelled', 'timed_out'].includes(command.state)
+        command.exitCode === 0 || ['canceled', 'timed_out'].includes(command.state)
           ? 'stopped'
           : 'failed',
       commandState: command.state,

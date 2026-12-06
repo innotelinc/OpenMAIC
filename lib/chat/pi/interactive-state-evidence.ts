@@ -97,7 +97,7 @@ const packetSchema = z
             'scope-changed',
             'document-changed',
             'timeout',
-            'cancelled',
+            'canceled',
           ]),
         })
         .strict(),

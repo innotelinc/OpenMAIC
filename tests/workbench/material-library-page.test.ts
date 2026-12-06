@@ -1169,7 +1169,7 @@ describe('a new folder, in a row of the list', () => {
     await page.dispose();
   });
 
-  it('is cancelled by Escape, giving the focus back to "New folder"; the blur after it saves nothing', async () => {
+  it('is canceled by Escape, giving the focus back to "New folder"; the blur after it saves nothing', async () => {
     const page = await openPage();
     await page.click('kb-folder-new');
     await typeInto(input(), 'Not this');
@@ -1326,7 +1326,7 @@ describe('renaming in place', () => {
     await page.dispose();
   });
 
-  it('is cancelled by Escape, the focus back on the row; the blur after it saves nothing', async () => {
+  it('is canceled by Escape, the focus back on the row; the blur after it saves nothing', async () => {
     const page = await openPage();
     await renameFrom('kb-material-menu-a');
     await typeInto(renameInput()!, 'Not this');

@@ -189,7 +189,7 @@ describe.skipIf(!hasParent)('render jobs in a real mixed-version pool', () => {
       const body = await response.text();
       expect(body).not.toContain(jobId);
       expect(body).not.toContain('succeeded');
-      expect(body).not.toContain('cancelled');
+      expect(body).not.toContain('canceled');
     }
     expect(wire.calls).toHaveLength(4);
     for (const url of wire.calls) expect(new URL(url).pathname).toMatch(/^\/owner-bound\/render/);

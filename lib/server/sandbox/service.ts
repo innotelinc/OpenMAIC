@@ -723,7 +723,7 @@ export class SandboxService {
             // No provider dispatch happened; leave a collectable terminal command, not an orphan writer.
             await this.store.saveCommand(row, {
               id: input.id,
-              state: 'cancelled',
+              state: 'canceled',
               stdout: '',
               stderr: '',
               exitCode: null,

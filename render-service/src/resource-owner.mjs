@@ -122,9 +122,9 @@ export function createResourceHandler({
         : false;
       outcome = invoked
         ? {
-            status: abort.signal.aborted ? 'cancelled' : 'failed',
+            status: abort.signal.aborted ? 'canceled' : 'failed',
             failureCode: abort.signal.aborted
-              ? 'cancelled'
+              ? 'canceled'
               : expired
                 ? 'deadline_exceeded'
                 : 'execution_failed',
@@ -141,9 +141,8 @@ export function createResourceHandler({
           };
       if (invoked) admissionClosed = true;
     }
-    const cancelled = outcome.status === 'cancelled' || abort.signal.aborted;
-    const status =
-      outcome.status === 'succeeded' ? 'succeeded' : cancelled ? 'cancelled' : 'failed';
+    const canceled = outcome.status === 'canceled' || abort.signal.aborted;
+    const status = outcome.status === 'succeeded' ? 'succeeded' : canceled ? 'canceled' : 'failed';
     const result = {
       status,
       ...(status === 'succeeded'
@@ -151,14 +150,14 @@ export function createResourceHandler({
         : {
             failure: {
               code:
-                status === 'cancelled'
-                  ? 'cancelled'
+                status === 'canceled'
+                  ? 'canceled'
                   : outcome.failureCode === 'deadline_exceeded'
                     ? 'deadline_exceeded'
                     : 'execution_failed',
               message:
-                status === 'cancelled'
-                  ? 'Render cancelled'
+                status === 'canceled'
+                  ? 'Render canceled'
                   : outcome.failureCode === 'deadline_exceeded'
                     ? 'Render exceeded the deadline'
                     : 'Resource render failed; see service logs',

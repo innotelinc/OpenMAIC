@@ -120,7 +120,7 @@ describe('render job lifecycle events', () => {
     expect(JSON.stringify(events)).not.toContain('chromium crashed');
   });
 
-  it('reports a cancelled render as cancelled rather than failed', async () => {
+  it('reports a canceled render as canceled rather than failed', async () => {
     const events: RenderEvent[] = [];
     let release!: () => void;
     const parked = new Promise<void>((resolve) => {
@@ -139,10 +139,10 @@ describe('render job lifecycle events', () => {
     await waitForJob(jobs, id, (job) => job.status === 'running');
     await coordinator.cancelForOwner(id, owner('tester'));
     release();
-    await waitForJob(jobs, id, (job) => job.status === 'cancelled');
+    await waitForJob(jobs, id, (job) => job.status === 'canceled');
 
     expect(events.find((event) => event.event === 'render_job_finished')).toMatchObject({
-      outcome: 'cancelled',
+      outcome: 'canceled',
     });
   });
 
@@ -227,7 +227,7 @@ describe('render job lifecycle events', () => {
     });
   });
 
-  it('closes the lifecycle for a job cancelled before it ever started', async () => {
+  it('closes the lifecycle for a job canceled before it ever started', async () => {
     // Canceling a queued job takes a different path from canceling a running
     // one. If it skipped the finished event, a submitted job would simply never
     // be heard from again and any success rate built on these events would be
@@ -255,11 +255,11 @@ describe('render job lifecycle events', () => {
     const queuedId = await submitRender(coordinator, 'tester', await projectDir(), options);
 
     await coordinator.cancelForOwner(queuedId, owner('tester'));
-    await waitForJob(jobs, queuedId, (job) => job.status === 'cancelled');
+    await waitForJob(jobs, queuedId, (job) => job.status === 'canceled');
 
     const finished = events.filter((event) => event.event === 'render_job_finished');
     expect(finished).toContainEqual(
-      expect.objectContaining({ jobId: queuedId, outcome: 'cancelled' }),
+      expect.objectContaining({ jobId: queuedId, outcome: 'canceled' }),
     );
     // Every submitted job reported a terminal event — that is what makes the
     // stream summable into a success rate.

@@ -103,7 +103,7 @@ describe('assessment file transport', () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it.each(['success', 'large-source', 'tampered', 'cancelled'] as const)(
+  it.each(['success', 'large-source', 'tampered', 'canceled'] as const)(
     'uses the existing supervisor and removes the staged file (%s)',
     async (scenario) => {
       const { provider, sandbox, run } = archiveFixture();
@@ -126,7 +126,7 @@ describe('assessment file transport', () => {
         commands: {
           run: async (command: string, options: { background?: boolean }) => {
             await run(command);
-            if (scenario === 'cancelled' && options.background)
+            if (scenario === 'canceled' && options.background)
               throw new Error('lost acknowledgement');
             runCommand(command);
             return { disconnect };
@@ -172,7 +172,7 @@ describe('assessment file transport', () => {
         const path = staged[0]!;
         expect(run).not.toHaveBeenCalled();
         if (scenario === 'tampered') writeFileSync(path, 'echo compromised');
-        if (scenario === 'cancelled') {
+        if (scenario === 'canceled') {
           await expect(start()).rejects.toThrow('lost acknowledgement');
           expect(existsSync(path)).toBe(true);
           await provider.cancelCommand('resource', 'op', id);
@@ -184,9 +184,9 @@ describe('assessment file transport', () => {
         }
         expect(existsSync(path)).toBe(false);
         const result = JSON.parse(readFileSync(receipt, 'utf8'));
-        expect(result.state).toBe(scenario === 'cancelled' ? 'cancelled' : 'exited');
+        expect(result.state).toBe(scenario === 'canceled' ? 'canceled' : 'exited');
         const successful = scenario === 'success' || scenario === 'large-source';
-        expect(result.exitCode).toBe(successful ? 0 : scenario === 'cancelled' ? null : 1);
+        expect(result.exitCode).toBe(successful ? 0 : scenario === 'canceled' ? null : 1);
         expect(evaluationPassed(assessment, id, result.stdout)).toBe(successful);
       } finally {
         rmSync(cwd, { recursive: true, force: true });
@@ -250,17 +250,17 @@ describe('assessment file transport', () => {
       try {
         await paused;
         await provider.cancelCommand('resource', 'op', id);
-        const cancelled = JSON.parse(readFileSync(receipt, 'utf8'));
-        expect(cancelled.state).toBe('cancelled');
+        const canceled = JSON.parse(readFileSync(receipt, 'utf8'));
+        expect(canceled.state).toBe('canceled');
         resume();
         const start = await preparation;
         expect(staged).toHaveLength(1);
         expect(existsSync(staged[0]!)).toBe(true);
         await start();
         expect(existsSync(staged[0]!)).toBe(false);
-        expect(JSON.parse(readFileSync(receipt, 'utf8'))).toEqual(cancelled);
+        expect(JSON.parse(readFileSync(receipt, 'utf8'))).toEqual(canceled);
         await start();
-        expect(JSON.parse(readFileSync(receipt, 'utf8'))).toEqual(cancelled);
+        expect(JSON.parse(readFileSync(receipt, 'utf8'))).toEqual(canceled);
       } finally {
         resume();
         await preparation.catch(() => {});

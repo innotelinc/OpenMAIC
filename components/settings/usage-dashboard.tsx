@@ -114,9 +114,9 @@ export function UsageDashboard() {
   useEffect(() => {
     const container = chartRef.current;
     if (!container) return;
-    let cancelled = false;
+    let canceled = false;
     const draw = (echarts: Awaited<ReturnType<typeof loadUsageChartRuntime>>) => {
-      if (cancelled) return;
+      if (canceled) return;
       if (!chartInstance.current) {
         chartInstance.current = echarts.init(container, undefined, { renderer: 'svg' });
       }
@@ -174,7 +174,7 @@ export function UsageDashboard() {
       // best-effort: the figures below the chart do not depend on it
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [byDay, t, isDark]);
 

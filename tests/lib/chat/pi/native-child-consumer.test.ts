@@ -1052,7 +1052,7 @@ describe('Native Child production consumer', () => {
       expect(harness.events.some((event) => event.type === 'text_delta')).toBe(true),
     );
 
-    abortController.abort(new DOMException('request cancelled', 'AbortError'));
+    abortController.abort(new DOMException('request canceled', 'AbortError'));
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
     await new Promise<void>((resolve) => setImmediate(resolve));
@@ -1064,7 +1064,7 @@ describe('Native Child production consumer', () => {
 
   it('performs zero Child transport and zero search request when already aborted', async () => {
     const abortController = new AbortController();
-    abortController.abort(new DOMException('request already cancelled', 'AbortError'));
+    abortController.abort(new DOMException('request already canceled', 'AbortError'));
     const harness = makeHarness({ nativeWebSearchConfig: registeredSearchConfig, abortController });
 
     await expect(execute(harness)).rejects.toMatchObject({ name: 'AbortError' });
@@ -1082,7 +1082,7 @@ describe('Native Child production consumer', () => {
 
     const pending = execute(harness);
     await vi.waitFor(() => expect(mocks.searchWeb).toHaveBeenCalledTimes(1));
-    abortController.abort(new DOMException('request cancelled', 'AbortError'));
+    abortController.abort(new DOMException('request canceled', 'AbortError'));
 
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
     expect(mocks.streamLLM).toHaveBeenCalledTimes(1);

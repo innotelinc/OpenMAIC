@@ -160,7 +160,7 @@ function HomePage() {
   );
   useEffect(() => {
     if (!workbenchBuildEnabled || workbenchRuntimeCache !== null) return;
-    let cancelled = false;
+    let canceled = false;
     fetch('/api/agent/runtime')
       .then((response) => {
         // Not cached: a 401 before the access code is accepted is not an answer.
@@ -169,13 +169,13 @@ function HomePage() {
       })
       .then((body) => {
         workbenchRuntimeCache = body?.enabled === true;
-        if (!cancelled) setWorkbenchRuntimeEnabled(workbenchRuntimeCache);
+        if (!canceled) setWorkbenchRuntimeEnabled(workbenchRuntimeCache);
       })
       .catch(() => {
         // A failed probe keeps the entry hidden and allows a later visit to retry.
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [workbenchBuildEnabled]);
   const workbenchEntryEnabled = workbenchBuildEnabled && workbenchRuntimeEnabled;

@@ -716,12 +716,12 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
   }, [runtimeWriter]);
 
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     setRuntimeGate({ status: 'loading' });
     setRetrying(false);
     void loadQuizAttemptState({ stageId, sceneId })
       .then(({ attemptId: nextAttemptId, state }) => {
-        if (cancelled) return;
+        if (canceled) return;
         const next = quizViewStateFromAttempt(state);
         setPhase(next.phase);
         setAnswers(next.answers);
@@ -730,10 +730,10 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
       })
       .catch((error) => {
         log.warn('Failed to hydrate quiz runtime:', error);
-        if (!cancelled) setRuntimeGate({ status: 'error' });
+        if (!canceled) setRuntimeGate({ status: 'error' });
       });
     return () => {
-      cancelled = true;
+      canceled = true;
       viewLifetime.invalidate();
       void runtimeWriter.flushDraft();
     };
@@ -791,7 +791,7 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
   // When entering grading phase, grade choice questions locally + call API for short-answer
   useEffect(() => {
     if (phase !== 'grading') return;
-    let cancelled = false;
+    let canceled = false;
 
     (async () => {
       // 1. Grade choice questions locally (instant)
@@ -805,7 +805,7 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
         ),
       );
 
-      if (cancelled) return;
+      if (canceled) return;
 
       // 3. Merge results in original question order
       const allResultsMap = new Map<string, QuestionResult>();
@@ -825,17 +825,17 @@ export function QuizView({ questions, sceneId, stageId }: QuizViewProps) {
         );
       } catch (error) {
         log.warn('Failed to persist quiz review:', error);
-        if (!cancelled) setRuntimeGate({ status: 'error' });
+        if (!canceled) setRuntimeGate({ status: 'error' });
         return;
       }
-      if (cancelled) return;
+      if (canceled) return;
       setResults(ordered);
       setPhase('reviewing');
       emitQuizReviewed(sceneId);
     })();
 
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [phase, questions, answers, locale, sceneId, stageId, attemptId, runtimeWriter]);
 

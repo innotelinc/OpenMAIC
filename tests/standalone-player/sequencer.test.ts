@@ -193,7 +193,7 @@ describe('SceneSequencer', () => {
 
     const second = sequencer.play(actions([{ id: '1', type: 'speech', text: 'New.' }]));
     expect(oldControl.signal.aborted).toBe(true);
-    await expect(first).resolves.toBe('cancelled');
+    await expect(first).resolves.toBe('canceled');
     await flush();
     expect(fake.view.effects).toEqual({});
     expect(fake.view.caption).toBe('New.');
@@ -217,7 +217,7 @@ describe('SceneSequencer', () => {
     await vi.advanceTimersByTimeAsync(2000);
     expect(fake.view.discussion).toBe('Why?');
     sequencer.cancel();
-    await expect(run).resolves.toBe('cancelled');
+    await expect(run).resolves.toBe('canceled');
     expect(fake.view).toEqual({ caption: null, effects: {}, discussion: null });
   });
 

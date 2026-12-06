@@ -1254,11 +1254,11 @@ function usePacedText(raw: string, opts: { readonly active: boolean }): string {
 
   useEffect(() => {
     if (!opts.active) return;
-    let cancelled = false;
+    let canceled = false;
     let timer: number | undefined;
 
     const tick = () => {
-      if (cancelled) return;
+      if (canceled) return;
       const target = rawRef.current;
       const current = visibleRef.current;
       if (current.length >= target.length) {
@@ -1275,7 +1275,7 @@ function usePacedText(raw: string, opts: { readonly active: boolean }): string {
 
     timer = window.setTimeout(tick, 18);
     return () => {
-      cancelled = true;
+      canceled = true;
       if (timer !== undefined) window.clearTimeout(timer);
     };
   }, [opts.active]);

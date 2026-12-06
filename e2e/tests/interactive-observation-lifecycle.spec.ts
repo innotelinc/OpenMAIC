@@ -86,9 +86,9 @@ test('timeout/cancel remove listeners; late old reply cannot overwrite or satisf
     observation: { state: { value: 19 } },
   });
   await page.evaluate(
-    `addEventListener('message',block,true);window.abort=new AbortController();window.cancelled=session.capture({signal:abort.signal});abort.abort();`,
+    `addEventListener('message',block,true);window.abort=new AbortController();window.canceled=session.capture({signal:abort.signal});abort.abort();`,
   );
-  expect(await page.evaluate('cancelled')).toMatchObject({ reason: 'cancelled' });
+  expect(await page.evaluate('canceled')).toMatchObject({ reason: 'canceled' });
 });
 test('reload/dispose invalidate pending requests and old sessions; changed source cannot answer', async ({
   page,

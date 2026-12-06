@@ -25,7 +25,7 @@ function snapshot(value: number, sceneId = 's'): ObservationSnapshot {
 const unavailable = (
   reason: ObservationSnapshot & { status: 'unavailable' } extends never
     ? never
-    : 'not-ready' | 'scope-changed' | 'timeout' | 'cancelled',
+    : 'not-ready' | 'scope-changed' | 'timeout' | 'canceled',
 ): ObservationSnapshot => ({
   source: 'browser-reported',
   identity: { sceneId: 's', scopeId: 'experiment', documentId: 'd' },

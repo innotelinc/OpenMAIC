@@ -306,15 +306,15 @@ const InteractiveWhiteboardCanvas = forwardRef<
       return;
     }
 
-    let cancelled = false;
+    let canceled = false;
     queueMicrotask(() => {
-      if (!cancelled) {
+      if (!canceled) {
         resetView(false);
       }
     });
 
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [elements.length, resetView]);
 

@@ -31,11 +31,11 @@ export function AccessCodeGuard({ children }: { children: ReactNode }) {
   const [grantedCount, setGrantedCount] = useState(0);
 
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     fetch('/api/access-code/status')
       .then((res) => res.json())
       .then((data) => {
-        if (!cancelled) {
+        if (!canceled) {
           setStatus({
             enabled: data.enabled,
             authenticated: data.authenticated,
@@ -44,13 +44,13 @@ export function AccessCodeGuard({ children }: { children: ReactNode }) {
         }
       })
       .catch(() => {
-        if (!cancelled) {
+        if (!canceled) {
           // Default to requiring auth on error — safer than silently disabling
           setStatus({ enabled: true, authenticated: false, loading: false });
         }
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, []);
 

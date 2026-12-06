@@ -284,14 +284,14 @@ it('does not transfer when descendant drain or reference evidence fails', async 
 
 it('does not transfer after cancellation and rejects cancellation during transfer', async () => {
   const transfer = vi.fn(async () => ({ bytes: 10 }));
-  const cancelled = await closeoutTask(closeoutFixture({ isStopping: () => true }), {
+  const canceled = await closeoutTask(closeoutFixture({ isStopping: () => true }), {
     drain: vi.fn(async () => ({ drained: true, remaining: [] })),
     scanReferences: vi.fn(() => ({ status: 'CLEAR', references: [], errors: [] })),
     transfer,
     command: vi.fn(),
     remove: vi.fn(),
   });
-  expect(cancelled).toMatchObject({ status: 'failed', failureCode: 'cancelled' });
+  expect(canceled).toMatchObject({ status: 'failed', failureCode: 'canceled' });
   expect(transfer).not.toHaveBeenCalled();
 
   let stopping = false;
@@ -307,7 +307,7 @@ it('does not transfer after cancellation and rejects cancellation during transfe
   });
   expect(duringTransfer).toMatchObject({
     status: 'failed',
-    failureCode: 'cancelled',
+    failureCode: 'canceled',
     cleanupVerified: true,
   });
 });

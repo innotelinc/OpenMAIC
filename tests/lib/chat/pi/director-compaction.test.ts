@@ -109,7 +109,7 @@ describe('Pi Director compaction runtime', () => {
             model: model.id,
             usage: EMPTY_USAGE,
             stopReason: 'aborted',
-            errorMessage: 'Compaction cancelled',
+            errorMessage: 'Compaction canceled',
             timestamp: Date.now(),
           },
         });
@@ -130,7 +130,7 @@ describe('Pi Director compaction runtime', () => {
 
       expect(await pending).toEqual(history);
       expect(runtime.getTrace()).toMatchObject({ triggerCount: 0, events: [] });
-      expect(runtime.getTrace().failures).toEqual([expect.stringContaining('cancelled')]);
+      expect(runtime.getTrace().failures).toEqual([expect.stringContaining('canceled')]);
     } finally {
       controller.abort();
       runtime.dispose();

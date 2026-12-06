@@ -487,21 +487,21 @@ it('does not publish without cgroup-removal or task-cleanup readback', async () 
 it('settles without publication when cancellation or the deadline wins before commit', async () => {
   const abort = new AbortController();
   abort.abort();
-  const cancelled = resourceTaskHarness();
+  const canceled = resourceTaskHarness();
   await runResourceTask(
     resourceTaskSettings,
     resourceTaskRequest,
     abort.signal,
-    cancelled.dependencies,
+    canceled.dependencies,
   );
-  expect(cancelled.settleUnpublished).toHaveBeenCalledWith(
+  expect(canceled.settleUnpublished).toHaveBeenCalledWith(
     expect.any(String),
     expect.any(String),
-    'cancelled',
-    'cancelled',
+    'canceled',
+    'canceled',
     expect.objectContaining({ projectIdentity: resourceTaskRequest.projectIdentity }),
   );
-  expect(cancelled.finalizePublication).not.toHaveBeenCalled();
+  expect(canceled.finalizePublication).not.toHaveBeenCalled();
 
   const deadline = resourceTaskHarness({
     nowNs: vi.fn().mockReturnValueOnce(0n).mockReturnValue(2_000_000_000n),
@@ -832,7 +832,7 @@ it.each(['directory', 'symlink', 'missing', 'missing-identity'])(
     const deps = { unlink, remove, lstat };
     const results = [
       finalizePublication(join(project, 'stage'), join(project, 'output'), task, details, deps),
-      ...['cancelled', 'deadline_exceeded', 'execution_failed'].map((reason) =>
+      ...['canceled', 'deadline_exceeded', 'execution_failed'].map((reason) =>
         settleUnpublished(join(project, 'stage'), task, 'failed', reason, details, deps),
       ),
     ];
@@ -889,10 +889,10 @@ it('retains trusted identity on pre-launch expiry and late cancellation settleme
   expect(late.settleUnpublished).toHaveBeenCalledWith(
     expect.any(String),
     expect.any(String),
-    'cancelled',
-    'cancelled',
+    'canceled',
+    'canceled',
     expect.objectContaining({
-      cancelledBeforePublish: true,
+      canceledBeforePublish: true,
       projectIdentity: resourceTaskRequest.projectIdentity,
     }),
   );

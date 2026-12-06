@@ -1141,7 +1141,7 @@ it.each([
       await act(async () =>
         finish({
           ...running,
-          preview: { ...running.preview, url: 'https://isolated.example/cancelled' },
+          preview: { ...running.preview, url: 'https://isolated.example/canceled' },
         }),
       );
       expect(f.host.querySelectorAll('iframe')).toHaveLength(2);
@@ -1581,7 +1581,7 @@ it('a late ACK for an old request cannot acknowledge a newer unresolved launch',
   }
 });
 
-it('does not repeat a restart already acknowledged before a cancelled readiness retry', async () => {
+it('does not repeat a restart already acknowledged before a canceled readiness retry', async () => {
   vi.useFakeTimers();
   mocks.request
     .mockResolvedValueOnce(running)

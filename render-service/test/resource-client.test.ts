@@ -67,12 +67,12 @@ describe('dedicated Producer owner transport', () => {
       event: 'result',
       id,
       result: {
-        status: 'cancelled',
-        failure: { code: 'cancelled', message: 'Render cancelled' },
+        status: 'canceled',
+        failure: { code: 'canceled', message: 'Render canceled' },
         resources,
       },
     });
-    expect(await promise).toMatchObject({ status: 'cancelled', resources });
+    expect(await promise).toMatchObject({ status: 'canceled', resources });
     expect(owner.accepting()).toBe(true);
   });
 

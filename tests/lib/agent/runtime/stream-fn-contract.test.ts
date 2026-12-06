@@ -199,12 +199,12 @@ describe('createCallLlmStreamFn terminal contract', () => {
   });
 
   it('maps top-level abort and error parts to the Pi error channel', async () => {
-    const aborted = await collect([{ type: 'abort', reason: 'provider cancelled' }]);
+    const aborted = await collect([{ type: 'abort', reason: 'provider canceled' }]);
     const failed = await collect([{ type: 'error', error: new Error('provider failed') }]);
 
     expect(aborted.message).toMatchObject({
       stopReason: 'aborted',
-      errorMessage: 'provider cancelled',
+      errorMessage: 'provider canceled',
     });
     expect(aborted.events.at(-1)).toMatchObject({ type: 'error', reason: 'aborted' });
     expect(failed.message).toMatchObject({ stopReason: 'error', errorMessage: 'provider failed' });
@@ -242,7 +242,7 @@ describe('createCallLlmStreamFn terminal contract', () => {
   it.each(['outer', 'run'] as const)('pre-aborted %s signal prevents transport', async (owner) => {
     const outer = new AbortController();
     const run = new AbortController();
-    (owner === 'outer' ? outer : run).abort(`${owner} cancelled`);
+    (owner === 'outer' ? outer : run).abort(`${owner} canceled`);
 
     const { events, message } = await collect([], {
       outerSignal: outer.signal,
@@ -251,7 +251,7 @@ describe('createCallLlmStreamFn terminal contract', () => {
 
     expect(mocks.streamLLM).not.toHaveBeenCalled();
     expect(events.map((event) => event.type)).toEqual(['start', 'error']);
-    expect(message).toMatchObject({ stopReason: 'aborted', errorMessage: `${owner} cancelled` });
+    expect(message).toMatchObject({ stopReason: 'aborted', errorMessage: `${owner} canceled` });
   });
 
   it.each(['outer', 'run'] as const)(
@@ -290,7 +290,7 @@ describe('createCallLlmStreamFn terminal contract', () => {
         return events;
       })();
 
-      (owner === 'outer' ? outer : run).abort(`${owner} cancelled`);
+      (owner === 'outer' ? outer : run).abort(`${owner} canceled`);
       const message = await stream.result();
       release();
       const events = await eventsPromise;
@@ -298,7 +298,7 @@ describe('createCallLlmStreamFn terminal contract', () => {
       expect(transportSignal).not.toBe(outer.signal);
       expect(transportSignal).not.toBe(run.signal);
       expect(transportSignal?.aborted).toBe(true);
-      expect(message).toMatchObject({ stopReason: 'aborted', errorMessage: `${owner} cancelled` });
+      expect(message).toMatchObject({ stopReason: 'aborted', errorMessage: `${owner} canceled` });
       expect(events.filter((event) => event.type === 'error')).toHaveLength(1);
     },
   );

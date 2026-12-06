@@ -216,7 +216,7 @@ describe('owner-scoped render job proxies', () => {
 
   it('forwards the durable owner on poll, cancel, and download', async () => {
     mockOwnerBoundResponse(Response.json({ jobId: 'job-1', status: 'running' }));
-    mockOwnerBoundResponse(Response.json({ cancelled: true }));
+    mockOwnerBoundResponse(Response.json({ canceled: true }));
     mockOwnerBoundResponse(
       new Response('video', {
         headers: { 'content-type': 'video/mp4', 'content-length': '5' },
@@ -260,7 +260,7 @@ describe('owner-scoped render job proxies', () => {
   it('refuses unmarked job responses without health preflights', async () => {
     mocks.proxyFetch
       .mockResolvedValueOnce(Response.json({ jobId: 'job-1', status: 'running' }))
-      .mockResolvedValueOnce(Response.json({ cancelled: true }))
+      .mockResolvedValueOnce(Response.json({ canceled: true }))
       .mockResolvedValueOnce(
         new Response('video', {
           headers: { 'content-type': 'video/mp4', 'content-length': '5' },

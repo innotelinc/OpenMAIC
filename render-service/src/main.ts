@@ -565,7 +565,7 @@ export function createApp(deps: AppDeps): Hono {
     if (!ownerId) return c.json({ error: 'Invalid render identity' }, 400);
     const ok = await coordinator.cancelForOwner(c.req.param('jobId'), ownerId);
     if (!ok) return c.json({ error: 'Job not found' }, 404);
-    return c.json({ cancelled: true });
+    return c.json({ canceled: true });
   });
 
   app.get('/owner-bound/render/:jobId/download', async (c) => {
