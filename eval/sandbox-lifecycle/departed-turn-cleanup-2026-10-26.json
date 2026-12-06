@@ -11,11 +11,11 @@
   },
   "policy": {
     "active": "Genuine activity protects healthy queued/running teaching regardless of total turn age or silence.",
-    "cancelling": "At learner inactivity, persist idleAt/releaseAt in idle_turn_cleanup and request cancellation. The deadline is anchored to last use and cannot slide with scans, restarts or heartbeats.",
+    "canceling": "At learner inactivity, persist idleAt/releaseAt in idle_turn_cleanup and request cancellation. The deadline is anchored to last use and cannot slide with scans, restarts or heartbeats.",
     "safeRelease": "Queued-only or acknowledged turns quiesce writers and checkpoint. After expiry checkpointing uses only the remaining lease; no second renewal follows the source snapshot.",
     "committedRelease": "A short activity CAS commits releasing=true after a safe checkpoint. Return before that intent cancels release; return afterward completes deletion/recovery. Contention cannot erase the deadline or restart renewal.",
-    "uncertainRelease": "Unacknowledged running turns are durably cancelled and their leases revoked before discard intent/destruction. Previous checkpoint and loss notice remain.",
-    "recovery": "Real input clears only cancellable cleanup; already cancelled work requires explicit retry. Replacement binding clears old cleanup. Expired predecessor cleanup never suppresses renewal of a genuinely returning learner's pending replacement.",
+    "uncertainRelease": "Unacknowledged running turns are durably canceled and their leases revoked before discard intent/destruction. Previous checkpoint and loss notice remain.",
+    "recovery": "Real input clears only cancelable cleanup; already canceled work requires explicit retry. Replacement binding clears old cleanup. Expired predecessor cleanup never suppresses renewal of a genuinely returning learner's pending replacement.",
     "faultBoundary": "If the control database cannot persist fences/intents, intentional destructive release is refused and the remaining provider lease bounds compute."
   },
   "implementation": {

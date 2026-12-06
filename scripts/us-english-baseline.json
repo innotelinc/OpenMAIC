@@ -1,9 +1,6 @@
 {
   "version": 1,
   "findings": {
-    ".github/scripts/flaky-report.test.mjs": {
-      "cancelled": 3
-    },
     "app/api/agent/sessions/[id]/cancel/route.ts": {
       "cancelled": 1
     },
@@ -43,10 +40,6 @@
     "e2e/tests/pbl-v3-onboarding.spec.ts": {
       "cancelled": 1
     },
-    "eval/sandbox-lifecycle/departed-turn-cleanup-2026-10-26.json": {
-      "cancelled": 2,
-      "cancelling": 1
-    },
     "instrumentation.ts": {
       "cancelled": 1
     },
@@ -55,19 +48,6 @@
       "cancelling": 1,
       "practised": 1,
       "signalled": 1
-    },
-    "lib/i18n/workbench-locales/de-DE.json": {
-      "analyse": 2
-    },
-    "lib/i18n/workbench-locales/fr-FR.json": {
-      "analyse": 2,
-      "organisation": 1
-    },
-    "lib/media/adapters/minimax-video-adapter.ts": {
-      "cancelled": 2
-    },
-    "lib/media/adapters/openrouter-video-adapter.ts": {
-      "cancelled": 3
     },
     "lib/orchestration/summarizers/state-context.ts": {
       "summarise": 1,

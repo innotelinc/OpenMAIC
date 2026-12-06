@@ -73,7 +73,13 @@ interface MiniMaxFileRetrieveResponse {
 }
 
 interface MiniMaxV2Task {
-  status?: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'expired';
+  status?:
+    | 'queued'
+    | 'running'
+    | 'succeeded'
+    | 'failed'
+    | 'cancelled' // us-english-ignore — MiniMax's wire value, not our prose
+    | 'expired';
   content?: { url?: string };
   error?: { message?: string } | string;
 }
@@ -274,7 +280,11 @@ export async function generateWithMiniMaxVideo(
             V2_DIMENSIONS[options.aspectRatio || '16:9'] ?? V2_DIMENSIONS['16:9'];
           return { status: 'done', result: { url, width, height, duration: 6 } };
         }
-        if (task.status === 'failed' || task.status === 'cancelled' || task.status === 'expired') {
+        if (
+          task.status === 'failed' ||
+          task.status === 'cancelled' || // us-english-ignore — MiniMax's wire value, not our prose
+          task.status === 'expired'
+        ) {
           const message = typeof task.error === 'string' ? task.error : task.error?.message;
           return {
             status: 'failed',

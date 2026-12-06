@@ -35,7 +35,7 @@
   "teachingPolicyValidation": {
     "preFix": "New healthy queued/reasoning/tool-state regressions failed on the age cancellation policy.",
     "postFix": [
-      "Healthy queued and running reasoning/tool states older than fifteen minutes remain uncancelled, without changing teaching revision.",
+      "Healthy queued and running reasoning/tool states older than fifteen minutes remain uncanceled, without changing teaching revision.",
       "An aged active turn remains protected after learner departure; completion starts a fresh inactivity interval.",
       "A stale worker lease is reclaimed through the shared claim interface; old heartbeat and terminal writes are fenced.",
       "A recovered task completes, then its genuinely idle study checkpoints and releases."

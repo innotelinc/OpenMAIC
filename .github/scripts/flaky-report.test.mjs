@@ -21,6 +21,10 @@ import {
 const repo = { owner: 'THU-MAIC', repo: 'OpenMAIC' };
 const NOW = Date.parse('2026-10-27T09:00:00Z');
 
+// The Actions API spells the canceled conclusion this way, so fixtures carry what
+// a real run reports rather than our own spelling of the word.
+const GITHUB_CANCELLED = 'cancelled'; // us-english-ignore
+
 const makeRun = (id, extras = {}) => ({
   id,
   name: 'CI',
@@ -88,7 +92,11 @@ test('candidates are earlier attempts of re-run successes and failures fixed by 
     makeRun(8, { head_sha: 'mixed', workflow_id: 2, created_at: '2026-10-25T02:00:00Z' }),
     makeRun(9, { head_sha: 'mixed', event: 'push', created_at: '2026-10-25T02:00:00Z' }),
     // Canceled and still-running runs are not flaky.
-    makeRun(10, { head_sha: 'c', conclusion: 'cancelled', created_at: '2026-10-25T01:00:00Z' }),
+    makeRun(10, {
+      head_sha: 'c',
+      conclusion: GITHUB_CANCELLED,
+      created_at: '2026-10-25T01:00:00Z',
+    }),
     makeRun(11, { head_sha: 'c', created_at: '2026-10-25T02:00:00Z' }),
     makeRun(12, { run_attempt: 2, status: 'in_progress', conclusion: null }),
   ];
@@ -121,8 +129,8 @@ test('failed jobs keep only failed or timed out jobs and steps', () => {
       ['Checkout', 'success'],
       ['Unit Tests', 'failure'],
     ]),
-    makeJob(3, 'timed_out', [['Contracts', 'cancelled']]),
-    makeJob(4, 'cancelled'),
+    makeJob(3, 'timed_out', [['Contracts', GITHUB_CANCELLED]]),
+    makeJob(4, GITHUB_CANCELLED),
   ]);
   assert.deepEqual(
     jobs.map((j) => [j.id, j.steps]),

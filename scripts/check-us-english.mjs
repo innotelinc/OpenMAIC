@@ -16,8 +16,9 @@
  *
  * A baseline records today's findings so a fork with pre-existing debt can adopt
  * the guard: an occurrence beyond the recorded count still fails. Generated
- * lockfiles, non-English translation catalogs and the baseline record itself are
- * not this project's prose and are skipped — the baseline quotes every British
+ * lockfiles, non-English translation catalogs — a `locales/` directory or a file
+ * named by its language tag — and the baseline record itself are not this
+ * project's prose and are skipped — the baseline quotes every British
  * form it counts, and it did not exist when it was written.
  *
  * Exit status: 0 clean, 1 findings, 2 no Git checkout or unreadable baseline.
@@ -156,8 +157,12 @@ const LOCKFILE =
 /** Translation catalogs: only the English one is this project's text. */
 const TRANSLATION_CATALOG = /(^|\/)(locales?)\/([^/]+)\//;
 
-/** A catalog named by its language tag (`locales/ko-KR.json`), rather than a directory. */
-const LOCALE_JSON_CATALOG = /(^|\/)locales?\/([a-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*)\.json$/i;
+/**
+ * A catalog named by its language tag (`locales/ko-KR.json`,
+ * `workbench-locales/ko-KR.json`), rather than a directory of catalogs.
+ */
+const LOCALE_JSON_CATALOG =
+  /(^|\/)[a-z0-9._-]*locales?\/([a-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*)\.json$/i;
 
 /** Whether this path is outside what the guard checks. */
 export function isSkipped(file) {

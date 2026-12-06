@@ -99,6 +99,10 @@ describe('the US English guard', () => {
     assert.equal(isSkipped('lib/i18n/locales/pt.json'), true);
     assert.equal(isSkipped('lib/i18n/locales/en-US.json'), false);
     assert.equal(isSkipped('lib/i18n/locales/en.json'), false);
+    // The catalog directory can carry a prefix, as long as it says "locales".
+    assert.equal(isSkipped('lib/i18n/workbench-locales/fr-FR.json'), true);
+    assert.equal(isSkipped('lib/i18n/workbench-locales/ja-JP.json'), true);
+    assert.equal(isSkipped('lib/i18n/workbench-locales/en-US.json'), false);
     // A source file that merely lives beside the catalogs is still this project's text.
     assert.equal(isSkipped('lib/i18n/locales/index.ts'), false);
     assert.equal(isSkipped('docs/Guide.md'), false);

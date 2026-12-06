@@ -9,7 +9,8 @@
  *             → 202 { id, polling_url, status }
  * - Poll:     GET  /videos/{jobId}
  *             → { id, status, unsigned_urls?, error? }
- *               status ∈ pending | in_progress | completed | failed | cancelled | expired
+ *               status ∈ pending | in_progress | completed | failed
+ *               | cancelled | expired   (OpenRouter's own wire spelling; us-english-ignore)
  * - Content:  GET  /videos/{jobId}/content?index=0 → video/mp4 bytes
  * - Catalog:  GET  /videos/models → { data: [{ id, name? }] }
  *
@@ -57,7 +58,13 @@ function getDimensions(aspectRatio?: string): { width: number; height: number } 
 
 interface OpenRouterVideoJob {
   id?: string;
-  status?: 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled' | 'expired';
+  status?:
+    | 'pending'
+    | 'in_progress'
+    | 'completed'
+    | 'failed'
+    | 'cancelled' // us-english-ignore — OpenRouter's wire value, not our prose
+    | 'expired';
   polling_url?: string;
   generation_id?: string;
   unsigned_urls?: string[];
@@ -112,7 +119,7 @@ async function resolveJob(
       };
     }
     case 'failed':
-    case 'cancelled':
+    case 'cancelled': // us-english-ignore — OpenRouter's wire value, not our prose
     case 'expired':
       return {
         status: 'failed',
