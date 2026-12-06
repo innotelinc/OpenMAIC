@@ -40,117 +40,124 @@
  * vulnerability), "mitre" (MITRE), "tyre" (Tyre, Lebanon) and "draught"
  * (draught beer).
  */
-import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const RULES = [
-  { pattern: "artefacts?", use: "artifact" },
-  { pattern: "favourites?", use: "favorite" },
-  { pattern: "favour(?:able|ably|ed|ing|s)?", use: "favor" },
-  { pattern: "flavours?|flavoured|flavouring", use: "flavor" },
-  { pattern: "saviours?|savoured|savouring", use: "savor" },
-  { pattern: "colours?|coloured|colourful|colouring", use: "color" },
-  { pattern: "behaviours?|behavioural", use: "behavior" },
-  { pattern: "licences?", use: "license" },
-  { pattern: "organis(?:e|ed|es|er|ers|ing|ation|ations)", use: "organize / organization" },
-  { pattern: "initialis(?:e|ed|es|ing|ation|ations)", use: "initialize" },
-  { pattern: "normalis(?:e|ed|es|ing|ation|ations)", use: "normalize" },
-  { pattern: "serialis(?:e|ed|es|ing|ation|ations)", use: "serialize" },
-  { pattern: "analys(?:e|ed|ing)", use: "analyze" },
-  { pattern: "programmes?", use: "program" },
-  { pattern: "recognis(?:e|ed|es|ing)", use: "recognize" },
-  { pattern: "apologis(?:e|ed|es|ing)", use: "apologize" },
-  { pattern: "prioritis(?:e|ed|es|ing|ation)", use: "prioritize" },
-  { pattern: "customis(?:e|ed|es|ing|ation)", use: "customize" },
-  { pattern: "optimis(?:e|ed|es|ing|ation)", use: "optimize" },
-  { pattern: "summaris(?:e|ed|es|ing|ation)", use: "summarize" },
-  { pattern: "utilis(?:e|ed|es|ing|ation)", use: "utilize" },
-  { pattern: "emphasis(?:e|ed|es|ing)", use: "emphasize" },
-  { pattern: "minimis(?:e|ed|es|ing)", use: "minimize" },
-  { pattern: "maximis(?:e|ed|es|ing)", use: "maximize" },
-  { pattern: "realis(?:e|ed|es|ing|ation)", use: "realize" },
-  { pattern: "sanitis(?:e|ed|es|ing|ation)", use: "sanitize" },
-  { pattern: "fulfils?|fulfilment", use: "fulfill / fulfillment" },
-  { pattern: "enrols?|enrolments?", use: "enroll / enrollment" },
-  { pattern: "defences?", use: "defense" },
-  { pattern: "offences?", use: "offense" },
-  { pattern: "pretences?", use: "pretense" },
-  { pattern: "modelling|modelled", use: "modeling / modeled" },
-  { pattern: "labelling|labelled", use: "labeling / labeled" },
-  { pattern: "cancelling|cancelled", use: "canceling / canceled" },
-  { pattern: "travelling|travelled|travellers?", use: "traveling / traveled / traveler" },
-  { pattern: "fuelling|fuelled", use: "fueling / fueled" },
-  { pattern: "dialling|dialled", use: "dialing / dialed" },
-  { pattern: "signalling|signalled", use: "signaling / signaled" },
-  { pattern: "totalling|totalled", use: "totaling / totaled" },
-  { pattern: "equalling|equalled", use: "equaling / equaled" },
-  { pattern: "levelling|levelled", use: "leveling / leveled" },
-  { pattern: "marvellous", use: "marvelous" },
-  { pattern: "jewellery", use: "jewelry" },
-  { pattern: "counsellors?|counselling", use: "counselor / counseling" },
-  { pattern: "neighbours?|neighbourhoods?", use: "neighbor / neighborhood" },
-  { pattern: "honours?|honoured|honourable|honourably", use: "honor" },
-  { pattern: "rumours?", use: "rumor" },
-  { pattern: "humours?", use: "humor" },
-  { pattern: "labours?|laboured|labourers?", use: "labor" },
-  { pattern: "odours?", use: "odor" },
-  { pattern: "vapours?", use: "vapor" },
-  { pattern: "armours?|armoured", use: "armor" },
-  { pattern: "endeavours?|endeavoured|endeavouring", use: "endeavor" },
-  { pattern: "vigour|rigour", use: "vigor / rigor" },
-  { pattern: "harbours?", use: "harbor" },
-  { pattern: "parlours?", use: "parlor" },
-  { pattern: "splendour", use: "splendor" },
-  { pattern: "tumours?", use: "tumor" },
-  { pattern: "clamour", use: "clamor" },
-  { pattern: "metres?", use: "meter" },
-  { pattern: "litres?", use: "liter" },
-  { pattern: "fibres?", use: "fiber" },
-  { pattern: "cheques?", use: "check" },
-  { pattern: "kerbs?", use: "curb" },
-  { pattern: "ploughs?|ploughed|ploughing", use: "plow" },
-  { pattern: "manoeuvres?|manoeuvred|manoeuvring", use: "maneuver" },
-  { pattern: "aluminium", use: "aluminum" },
-  { pattern: "sulph(?:ur|uric|ate|ates)", use: "sulfur / sulfate" },
-  { pattern: "smoulders?|smouldered|smouldering", use: "smolder" },
-  { pattern: "cosy", use: "cozy" },
-  { pattern: "calibres?", use: "caliber" },
-  { pattern: "sombres?", use: "somber" },
-  { pattern: "lustres?", use: "luster" },
-  { pattern: "ochres?", use: "ocher" },
-  { pattern: "sabres?", use: "saber" },
-  { pattern: "pyjamas", use: "pajamas" },
-  { pattern: "speciality|specialities", use: "specialty" },
-  { pattern: "orientated", use: "oriented" },
-  { pattern: "learnt", use: "learned" },
-  { pattern: "spelt", use: "spelled" },
-  { pattern: "maths", use: "math" },
-  { pattern: "practis(?:e|ed|es|ing)", use: "practice" },
-  { pattern: "ageing", use: "aging" },
-  { pattern: "sceptics?|sceptical|scepticism", use: "skeptic / skeptical / skepticism" },
-  { pattern: "saleable", use: "salable" },
-  { pattern: "likeable", use: "likable" },
-  { pattern: "enquir(?:y|ies)", use: "inquiry" },
-  { pattern: "skilful", use: "skillful" },
-  { pattern: "wilful", use: "willful" },
-  { pattern: "instalments?", use: "installment" },
+  { pattern: 'artefacts?', use: 'artifact' },
+  { pattern: 'favourites?', use: 'favorite' },
+  { pattern: 'favour(?:able|ably|ed|ing|s)?', use: 'favor' },
+  { pattern: 'flavours?|flavoured|flavouring', use: 'flavor' },
+  { pattern: 'saviours?|savoured|savouring', use: 'savor' },
+  { pattern: 'colours?|coloured|colourful|colouring', use: 'color' },
+  { pattern: 'behaviours?|behavioural', use: 'behavior' },
+  { pattern: 'licences?', use: 'license' },
+  { pattern: 'organis(?:e|ed|es|er|ers|ing|ation|ations)', use: 'organize / organization' },
+  { pattern: 'initialis(?:e|ed|es|ing|ation|ations)', use: 'initialize' },
+  { pattern: 'normalis(?:e|ed|es|ing|ation|ations)', use: 'normalize' },
+  { pattern: 'serialis(?:e|ed|es|ing|ation|ations)', use: 'serialize' },
+  { pattern: 'analys(?:e|ed|ing)', use: 'analyze' },
+  { pattern: 'programmes?', use: 'program' },
+  { pattern: 'recognis(?:e|ed|es|ing)', use: 'recognize' },
+  { pattern: 'apologis(?:e|ed|es|ing)', use: 'apologize' },
+  { pattern: 'prioritis(?:e|ed|es|ing|ation)', use: 'prioritize' },
+  { pattern: 'customis(?:e|ed|es|ing|ation)', use: 'customize' },
+  { pattern: 'optimis(?:e|ed|es|ing|ation)', use: 'optimize' },
+  { pattern: 'summaris(?:e|ed|es|ing|ation)', use: 'summarize' },
+  { pattern: 'utilis(?:e|ed|es|ing|ation)', use: 'utilize' },
+  { pattern: 'emphasis(?:e|ed|es|ing)', use: 'emphasize' },
+  { pattern: 'minimis(?:e|ed|es|ing)', use: 'minimize' },
+  { pattern: 'maximis(?:e|ed|es|ing)', use: 'maximize' },
+  { pattern: 'realis(?:e|ed|es|ing|ation)', use: 'realize' },
+  { pattern: 'sanitis(?:e|ed|es|ing|ation)', use: 'sanitize' },
+  { pattern: 'fulfils?|fulfilment', use: 'fulfill / fulfillment' },
+  { pattern: 'enrols?|enrolments?', use: 'enroll / enrollment' },
+  { pattern: 'defences?', use: 'defense' },
+  { pattern: 'offences?', use: 'offense' },
+  { pattern: 'pretences?', use: 'pretense' },
+  { pattern: 'modelling|modelled', use: 'modeling / modeled' },
+  { pattern: 'labelling|labelled', use: 'labeling / labeled' },
+  { pattern: 'cancelling|cancelled', use: 'canceling / canceled' },
+  { pattern: 'travelling|travelled|travellers?', use: 'traveling / traveled / traveler' },
+  { pattern: 'fuelling|fuelled', use: 'fueling / fueled' },
+  { pattern: 'dialling|dialled', use: 'dialing / dialed' },
+  { pattern: 'signalling|signalled', use: 'signaling / signaled' },
+  { pattern: 'totalling|totalled', use: 'totaling / totaled' },
+  { pattern: 'equalling|equalled', use: 'equaling / equaled' },
+  { pattern: 'levelling|levelled', use: 'leveling / leveled' },
+  { pattern: 'marvellous', use: 'marvelous' },
+  { pattern: 'jewellery', use: 'jewelry' },
+  { pattern: 'counsellors?|counselling', use: 'counselor / counseling' },
+  { pattern: 'neighbours?|neighbourhoods?', use: 'neighbor / neighborhood' },
+  { pattern: 'honours?|honoured|honourable|honourably', use: 'honor' },
+  { pattern: 'rumours?', use: 'rumor' },
+  { pattern: 'humours?', use: 'humor' },
+  { pattern: 'labours?|laboured|labourers?', use: 'labor' },
+  { pattern: 'odours?', use: 'odor' },
+  { pattern: 'vapours?', use: 'vapor' },
+  { pattern: 'armours?|armoured', use: 'armor' },
+  { pattern: 'endeavours?|endeavoured|endeavouring', use: 'endeavor' },
+  { pattern: 'vigour|rigour', use: 'vigor / rigor' },
+  { pattern: 'harbours?', use: 'harbor' },
+  { pattern: 'parlours?', use: 'parlor' },
+  { pattern: 'splendour', use: 'splendor' },
+  { pattern: 'tumours?', use: 'tumor' },
+  { pattern: 'clamour', use: 'clamor' },
+  { pattern: 'metres?', use: 'meter' },
+  { pattern: 'litres?', use: 'liter' },
+  { pattern: 'fibres?', use: 'fiber' },
+  { pattern: 'cheques?', use: 'check' },
+  { pattern: 'kerbs?', use: 'curb' },
+  { pattern: 'ploughs?|ploughed|ploughing', use: 'plow' },
+  { pattern: 'manoeuvres?|manoeuvred|manoeuvring', use: 'maneuver' },
+  { pattern: 'aluminium', use: 'aluminum' },
+  { pattern: 'sulph(?:ur|uric|ate|ates)', use: 'sulfur / sulfate' },
+  { pattern: 'smoulders?|smouldered|smouldering', use: 'smolder' },
+  { pattern: 'cosy', use: 'cozy' },
+  { pattern: 'calibres?', use: 'caliber' },
+  { pattern: 'sombres?', use: 'somber' },
+  { pattern: 'lustres?', use: 'luster' },
+  { pattern: 'ochres?', use: 'ocher' },
+  { pattern: 'sabres?', use: 'saber' },
+  { pattern: 'pyjamas', use: 'pajamas' },
+  { pattern: 'speciality|specialities', use: 'specialty' },
+  { pattern: 'orientated', use: 'oriented' },
+  { pattern: 'learnt', use: 'learned' },
+  { pattern: 'spelt', use: 'spelled' },
+  { pattern: 'maths', use: 'math' },
+  { pattern: 'practis(?:e|ed|es|ing)', use: 'practice' },
+  { pattern: 'ageing', use: 'aging' },
+  { pattern: 'sceptics?|sceptical|scepticism', use: 'skeptic / skeptical / skepticism' },
+  { pattern: 'saleable', use: 'salable' },
+  { pattern: 'likeable', use: 'likable' },
+  { pattern: 'enquir(?:y|ies)', use: 'inquiry' },
+  { pattern: 'skilful', use: 'skillful' },
+  { pattern: 'wilful', use: 'willful' },
+  { pattern: 'instalments?', use: 'installment' },
 ];
 
 /** Files that have to spell the British forms in order to check for them. */
-const ALLOWED_FILES = new Set(["scripts/check-us-english.mjs", "scripts/check-us-english.test.mjs"]);
+const ALLOWED_FILES = new Set([
+  'scripts/check-us-english.mjs',
+  'scripts/check-us-english.test.mjs',
+]);
 
 /** The recorded findings themselves: each entry quotes the form it counts. */
 const BASELINE_FILE = /(^|\/)us-english-baseline\.json$/;
 
 /** A line carrying this marker is a quotation, not this repository's spelling. */
-const IGNORE_MARKER = "us-english-ignore";
+const IGNORE_MARKER = 'us-english-ignore';
 
 /** Generated manifests: their strings belong to dependencies, not this prose. */
-const LOCKFILE = /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|poetry\.lock|uv\.lock|Pipfile\.lock|composer\.lock|Gemfile\.lock)$/;
+const LOCKFILE =
+  /(^|\/)(package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|poetry\.lock|uv\.lock|Pipfile\.lock|composer\.lock|Gemfile\.lock)$/;
 
 /** Translation catalogs: only the English one is this project's text. */
 const TRANSLATION_CATALOG = /(^|\/)(locales?)\/([^/]+)\//;
+
+/** A catalog named by its language tag (`locales/ko-KR.json`), rather than a directory. */
+const LOCALE_JSON_CATALOG = /(^|\/)locales?\/([a-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*)\.json$/i;
 
 /** Whether this path is outside what the guard checks. */
 export function isSkipped(file) {
@@ -158,11 +165,15 @@ export function isSkipped(file) {
   if (LOCKFILE.test(file)) return true;
   if (BASELINE_FILE.test(file)) return true;
   const catalog = TRANSLATION_CATALOG.exec(file);
-  return Boolean(catalog && !/^en(?:[-_]|$)/i.test(catalog[3]));
+  const language = catalog ? catalog[3] : LOCALE_JSON_CATALOG.exec(file)?.[2];
+  return Boolean(language && !/^en(?:[-_]|$)/i.test(language));
 }
 
-const COMBINED = new RegExp(`\\b(?:${RULES.map((rule) => rule.pattern).join("|")})\\b`, "gi");
-const MATCHERS = RULES.map((rule) => ({ use: rule.use, regex: new RegExp(`^(?:${rule.pattern})$`, "i") }));
+const COMBINED = new RegExp(`\\b(?:${RULES.map((rule) => rule.pattern).join('|')})\\b`, 'gi');
+const MATCHERS = RULES.map((rule) => ({
+  use: rule.use,
+  regex: new RegExp(`^(?:${rule.pattern})$`, 'i'),
+}));
 
 /**
  * Every British form in `text`, in order, with the US spelling to use instead.
@@ -198,8 +209,8 @@ export function applyBaseline(findings, baseline) {
 }
 
 function loadBaseline(path) {
-  const data = JSON.parse(readFileSync(path, "utf8"));
-  return data && typeof data.findings === "object" ? data.findings : data;
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  return data && typeof data.findings === 'object' ? data.findings : data;
 }
 
 /** Record every current finding, sorted, so the file diffs cleanly. */
@@ -220,19 +231,19 @@ function writeBaseline(findings, path) {
 
 /** Every tracked path, NUL-separated so a name with spaces stays one entry. */
 function trackedFiles(paths) {
-  const args = ["ls-files", "-z"];
-  if (paths.length > 0) args.push("--", ...paths);
-  const output = execFileSync("git", args, { maxBuffer: 64 * 1024 * 1024 });
-  return output.toString("utf8").split("\0").filter(Boolean);
+  const args = ['ls-files', '-z'];
+  if (paths.length > 0) args.push('--', ...paths);
+  const output = execFileSync('git', args, { maxBuffer: 64 * 1024 * 1024 });
+  return output.toString('utf8').split('\0').filter(Boolean);
 }
 
 function main(paths, options = {}) {
-  const scope = paths.length > 0 ? paths.join(" ") : "repository";
+  const scope = paths.length > 0 ? paths.join(' ') : 'repository';
   let files;
   try {
     files = trackedFiles(paths);
   } catch {
-    console.error("check-us-english: git ls-files failed; run this inside the repository.");
+    console.error('check-us-english: git ls-files failed; run this inside the repository.');
     return 2;
   }
 
@@ -251,7 +262,7 @@ function main(paths, options = {}) {
     // A NUL in the first block means binary; tracked images and PDFs are not text.
     if (bytes.subarray(0, 8000).includes(0)) continue;
 
-    const text = bytes.toString("utf8");
+    const text = bytes.toString('utf8');
     if (!text) continue;
     scanned += 1;
 
@@ -265,7 +276,9 @@ function main(paths, options = {}) {
 
   if (options.writeBaseline) {
     writeBaseline(findings, options.writeBaseline);
-    console.log(`check-us-english: wrote ${findings.length} finding(s) to ${options.writeBaseline}`);
+    console.log(
+      `check-us-english: wrote ${findings.length} finding(s) to ${options.writeBaseline}`,
+    );
     return 0;
   }
 
@@ -285,19 +298,19 @@ function main(paths, options = {}) {
   }
 
   if (reported.length === 0) {
-    const suffix = baselined > 0 ? `, ${baselined} baselined` : "";
+    const suffix = baselined > 0 ? `, ${baselined} baselined` : '';
     console.log(`check-us-english: ${scope} — ${scanned} tracked text file(s)${suffix}, ok`);
     return 0;
   }
 
   console.error(`check-us-english: ${reported.length} British spelling(s) in ${scope}:`);
-  console.error("");
+  console.error('');
   for (const finding of reported.slice(0, 200)) {
     console.error(`  ${finding.file}:${finding.line}  ${finding.word} → use "${finding.use}"`);
   }
   if (reported.length > 200) console.error(`  … and ${reported.length - 200} more`);
-  console.error("");
-  console.error("Use the US form, or put `us-english-ignore` on a line that quotes one.");
+  console.error('');
+  console.error('Use the US form, or put `us-english-ignore` on a line that quotes one.');
   return 1;
 }
 
@@ -306,8 +319,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const options = {};
   const paths = [];
   for (let index = 0; index < args.length; index += 1) {
-    if (args[index] === "--baseline") options.baseline = args[(index += 1)];
-    else if (args[index] === "--write-baseline") options.writeBaseline = args[(index += 1)];
+    if (args[index] === '--baseline') options.baseline = args[(index += 1)];
+    else if (args[index] === '--write-baseline') options.writeBaseline = args[(index += 1)];
     else paths.push(args[index]);
   }
   process.exitCode = main(paths, options);
