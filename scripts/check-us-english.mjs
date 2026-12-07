@@ -19,7 +19,10 @@
  * lockfiles, non-English translation catalogs — a `locales/` directory or a file
  * named by its language tag — and the baseline record itself are not this
  * project's prose and are skipped — the baseline quotes every British
- * form it counts, and it did not exist when it was written.
+ * form it counts, and it did not exist when it was written. English catalogs
+ * are this project's prose, so they are checked like any other file; only
+ * their string values count, because their keys name shared wire vocabulary
+ * (`cancelled`) that every catalog carries.
  *
  * Exit status: 0 clean, 1 findings, 2 no Git checkout or unreadable baseline.
  *
@@ -164,14 +167,25 @@ const TRANSLATION_CATALOG = /(^|\/)(locales?)\/([^/]+)\//;
 const LOCALE_JSON_CATALOG =
   /(^|\/)[a-z0-9._-]*locales?\/([a-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*)\.json$/i;
 
+/** The language tag this path names as a translation catalog, if any. */
+function catalogLanguage(file) {
+  const catalog = TRANSLATION_CATALOG.exec(file);
+  return catalog ? catalog[3] : LOCALE_JSON_CATALOG.exec(file)?.[2];
+}
+
 /** Whether this path is outside what the guard checks. */
 export function isSkipped(file) {
   if (ALLOWED_FILES.has(file)) return true;
   if (LOCKFILE.test(file)) return true;
   if (BASELINE_FILE.test(file)) return true;
-  const catalog = TRANSLATION_CATALOG.exec(file);
-  const language = catalog ? catalog[3] : LOCALE_JSON_CATALOG.exec(file)?.[2];
+  const language = catalogLanguage(file);
   return Boolean(language && !/^en(?:[-_]|$)/i.test(language));
+}
+
+/** An English catalog is this project's prose, even though it is JSON. */
+export function isEnglishCatalog(file) {
+  const language = catalogLanguage(file);
+  return Boolean(language && /^en(?:[-_]|$)/i.test(language));
 }
 
 const COMBINED = new RegExp(`\\b(?:${RULES.map((rule) => rule.pattern).join('|')})\\b`, 'gi');
@@ -192,6 +206,17 @@ export function findBritish(text) {
     if (rule) found.push({ word, index: match.index ?? 0, use: rule.use });
   }
   return found;
+}
+
+/** A quoted JSON property name: a vocabulary key, not prose. */
+const JSON_KEY = /"(?:[^"\\]|\\.)*"(?=\s*:)/g;
+
+/**
+ * Every British form in one line of `file`. In an English catalog only the
+ * string values are prose; the keys name wire vocabulary left to the code.
+ */
+export function findBritishInLine(line, file) {
+  return findBritish(isEnglishCatalog(file) ? line.replace(JSON_KEY, '') : line);
 }
 
 /** Allow up to the recorded count of each word in each file; keep the rest. */
@@ -273,7 +298,7 @@ function main(paths, options = {}) {
 
     text.split(/\r?\n/).forEach((line, index) => {
       if (line.includes(IGNORE_MARKER)) return;
-      for (const hit of findBritish(line)) {
+      for (const hit of findBritishInLine(line, file)) {
         findings.push({ file, line: index + 1, ...hit });
       }
     });

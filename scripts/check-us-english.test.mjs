@@ -9,7 +9,13 @@
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { applyBaseline, findBritish, isSkipped } from './check-us-english.mjs';
+import {
+  applyBaseline,
+  findBritish,
+  findBritishInLine,
+  isEnglishCatalog,
+  isSkipped,
+} from './check-us-english.mjs';
 
 const pairs = (text) => findBritish(text).map((hit) => [hit.word, hit.use]);
 
@@ -106,6 +112,24 @@ describe('the US English guard', () => {
     // A source file that merely lives beside the catalogs is still this project's text.
     assert.equal(isSkipped('lib/i18n/locales/index.ts'), false);
     assert.equal(isSkipped('docs/Guide.md'), false);
+  });
+
+  it('checks English catalog values but not their shared vocabulary keys', () => {
+    const catalog = 'lib/i18n/locales/en-US.json';
+    const linePairs = (line) => findBritishInLine(line, catalog).map((hit) => [hit.word, hit.use]);
+    // The key names wire vocabulary every catalog shares; the value is prose.
+    assert.deepEqual(linePairs('  "cancelled": "Canceled",'), []);
+    assert.deepEqual(linePairs('  "cancelled": "Cancelled",'), [
+      ['Cancelled', 'canceling / canceled'],
+    ]);
+    assert.deepEqual(linePairs('  "disconnectBody": "The plan is not cancelled.",'), [
+      ['cancelled', 'canceling / canceled'],
+    ]);
+    // Only the English catalog is prose; the guard skips the others first.
+    assert.equal(isEnglishCatalog('lib/i18n/locales/en-US.json'), true);
+    assert.equal(isEnglishCatalog('lib/i18n/workbench-locales/en-US.json'), true);
+    assert.equal(isEnglishCatalog('lib/i18n/locales/fr-FR.json'), false);
+    assert.equal(isSkipped('lib/i18n/locales/de-DE.json'), true);
   });
 
   it('allows a baseline count and reports anything beyond it', () => {

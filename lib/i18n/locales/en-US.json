@@ -1043,7 +1043,7 @@
         "scenario": {
           "summary": "You completed all {{acts}} acts of this scenario. Here's how the role-play went.",
           "whatYouDidWell": "What you did well",
-          "skillsPracticed": "Skills you practised",
+          "skillsPracticed": "Skills you practiced",
           "statGoals": "Goals met",
           "statActs": "Acts completed",
           "goalReviewTitle": "Act-by-act review",
@@ -1844,7 +1844,7 @@
       "manageAccount": "Manage account",
       "disconnect": "Disconnect",
       "disconnectTitle": "Disconnect this plan?",
-      "disconnectBody": "After disconnecting, this plan will no longer be used for new requests. Your subscription with the provider is not cancelled.",
+      "disconnectBody": "After disconnecting, this plan will no longer be used for new requests. Your subscription with the provider is not canceled.",
       "statusNotConnected": "Not connected",
       "balanceManagement": "Balance management",
       "modelPlan": "View model plan",
@@ -2878,7 +2878,7 @@
       "unknown": "Unknown",
       "closed": "Closed",
       "failed": "Failed",
-      "cancelled": "Cancelled",
+      "cancelled": "Canceled",
       "missing": "Missing",
       "destroying": "Releasing",
       "timed_out": "Timed out"
@@ -3115,7 +3115,7 @@
       "buildHint": "Building checks the current implementation. It is not the project assessment.",
       "collectHint": "The result belongs to the source version that was built.",
       "reviewHint": "Read the question in the conversation and respond in your own words.",
-      "completeHint": "The assistant signalled completion. Server checks and your Continue action still control progression."
+      "completeHint": "The assistant signaled completion. Server checks and your Continue action still control progression."
     },
     "workbench": {
       "unsaved": "Unsaved changes. Save or discard before switching files or running commands.",
@@ -3137,7 +3137,7 @@
         "starting": "Starting",
         "running": "Running",
         "exited": "Exited",
-        "cancelled": "Cancelled",
+        "cancelled": "Canceled",
         "timed_out": "Timed out",
         "failed": "Execution failed",
         "unknown": "Execution status unknown"
@@ -3247,7 +3247,7 @@
       "collect": "Collecting results…",
       "compile": "Starting build…",
       "retry": "Retrying response…",
-      "cancel": "Cancelling response…",
+      "cancel": "Canceling response…",
       "refresh": "Refreshing progress…",
       "read": "Reading file…",
       "create": "Creating file…",

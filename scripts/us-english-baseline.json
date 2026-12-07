@@ -16,12 +16,6 @@
     "instrumentation.ts": {
       "cancelled": 1
     },
-    "lib/i18n/locales/en-US.json": {
-      "cancelled": 5,
-      "cancelling": 1,
-      "practised": 1,
-      "signalled": 1
-    },
     "lib/orchestration/summarizers/state-context.ts": {
       "summarise": 1,
       "summarising": 1
