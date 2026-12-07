@@ -1055,7 +1055,7 @@ async function executeSession(
 
   const store = await getAgentSessionStore();
   let leaseLost = false;
-  let cancelled = false;
+  let canceled = false;
   let cancelRequestedAt: number | null = null;
   let chain: Promise<void> = Promise.resolve();
   let criticalWriteError: unknown;
@@ -1337,7 +1337,7 @@ async function executeSession(
       .then((requestedAt) => {
         if (requestedAt !== null) {
           cancelRequestedAt = requestedAt;
-          cancelled = true;
+          canceled = true;
           abort.abort();
         }
       })
@@ -2252,7 +2252,7 @@ async function executeSession(
         (teaching?.needsTurnReceipt()
           ? 'Teaching turn ended without recording a review question or stage completion. Retry to continue the current review.'
           : undefined);
-      const shutdown = ctx.shuttingDown && abort.signal.aborted && !cancelled;
+      const shutdown = ctx.shuttingDown && abort.signal.aborted && !canceled;
       if (shutdown || tripwireViolated || (leaseLost && abort.signal.aborted)) {
         emit(LIFECYCLE.sessionInterrupted, {
           reason: shutdown
@@ -2269,10 +2269,10 @@ async function executeSession(
       }
 
       cancelRequestedAt ??= await store.getCancelRequestedAt(id);
-      const settledCancelled = cancelled || cancelRequestedAt !== null;
-      if (settledCancelled) abort.abort();
-      const error = !settledCancelled && loopError ? loopError : undefined;
-      const status = settledCancelled ? 'cancelled' : error ? 'failed' : 'succeeded';
+      const settledCanceled = canceled || cancelRequestedAt !== null;
+      if (settledCanceled) abort.abort();
+      const error = !settledCanceled && loopError ? loopError : undefined;
+      const status = settledCanceled ? 'canceled' : error ? 'failed' : 'succeeded';
       emit(LIFECYCLE.sessionEnd, {
         status,
         toolCalls,
@@ -2284,7 +2284,7 @@ async function executeSession(
         ...(error ? { error } : {}),
         resetAttempt: status !== 'failed',
         expectedAttempt: attempt,
-        ...(settledCancelled && cancelRequestedAt !== null
+        ...(settledCanceled && cancelRequestedAt !== null
           ? { consumeCancelRequestedAt: cancelRequestedAt }
           : {}),
       });
@@ -2292,7 +2292,7 @@ async function executeSession(
         markLeaseLost();
         return;
       }
-      if (!settledCancelled) {
+      if (!settledCanceled) {
         await requeueIfUndelivered('settle');
       }
       log.info(`session ${id} -> ${status} (attempt ${attempt}, ${toolCalls} tool calls)`);

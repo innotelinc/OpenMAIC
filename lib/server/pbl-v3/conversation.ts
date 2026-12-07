@@ -69,7 +69,7 @@ export function projectConversation(
   events: PersistedAgentSessionEvent[],
   role: AgentRole,
   running: boolean,
-  terminalStatus?: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'missing',
+  terminalStatus?: 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled' | 'missing',
   history = false,
 ): LearningConversationEntry[] {
   const entries: LearningConversationEntry[] = [];
@@ -192,13 +192,16 @@ export function projectConversation(
     }
     if (event.type === 'session_end' || event.type === 'session_interrupted') {
       settle(event.ts);
+      const endStatus = data.status;
       getAssistant(event).status =
         event.type === 'session_interrupted'
           ? 'interrupted'
-          : data.status === 'failed' || data.status === 'cancelled'
-            ? data.status
-            : 'succeeded';
-      if (data.status === 'failed') getAssistant(event).failure = learningRunFailure(data.error);
+          : endStatus === 'failed'
+            ? 'failed'
+            : endStatus === 'canceled' || endStatus === 'cancelled' // us-english-ignore — earlier releases wrote this
+              ? 'canceled'
+              : 'succeeded';
+      if (endStatus === 'failed') getAssistant(event).failure = learningRunFailure(data.error);
       assistant = undefined;
       continue;
     }
@@ -316,9 +319,7 @@ export function projectConversation(
     settle(events.at(-1)?.ts ?? 0);
     if (assistant)
       assistant.status =
-        terminalStatus === 'failed' || terminalStatus === 'cancelled'
-          ? terminalStatus
-          : 'succeeded';
+        terminalStatus === 'failed' || terminalStatus === 'canceled' ? terminalStatus : 'succeeded';
   } else if (!assistant && (terminalStatus === 'queued' || !entries.length)) {
     // A queued retry may not have appended its start frame yet. Never animate its old reply.
     const last = events.at(-1);
@@ -334,7 +335,7 @@ export function projectConversation(
       // Empty failures belong in the run banner, not in fabricated replies.
       // Retain partial replies, active waiters and cancellation history.
       e.status === 'running' ||
-      e.status === 'cancelled' ||
+      e.status === 'canceled' ||
       e.status === 'interrupted',
   );
   if (events.some((event) => record(event.data).pblHistoryBefore) && visible.length)

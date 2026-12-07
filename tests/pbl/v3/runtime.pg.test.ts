@@ -2099,7 +2099,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       signal: abort.signal,
     });
     abort.abort();
-    await expect(invoke(config, 'read_next_skill')).rejects.toThrow('cancelled');
+    await expect(invoke(config, 'read_next_skill')).rejects.toThrow('canceled');
     await agents.finishSession(first.sessionId, 'receipt-worker', {
       status: 'succeeded',
       expectedAttempt: meta!.attempt,
@@ -2478,7 +2478,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       { from: 'en-US', to: 'zh-CN' },
       { from: 'ja-JP', to: 'fr-FR' },
     ].flatMap((locales) =>
-      (['failed', 'cancelled'] as const).map((status) => ({ ...locales, status })),
+      (['failed', 'canceled'] as const).map((status) => ({ ...locales, status })),
     ),
   )(
     'uses the explicit retry UI locale after $status from $from to $to without adding learner evidence',
@@ -2531,7 +2531,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
         expect(await listAgentUserMessages(agents, queued.sessionId)).toEqual(inputs);
       } finally {
         await agents.finishSession(queued.sessionId, 'locale-worker', {
-          status: 'cancelled',
+          status: 'canceled',
           expectedAttempt: retry!.attempt,
         });
       }
@@ -2655,7 +2655,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       canRetry: true,
     });
   });
-  it('ends a cancelled report claim without allowing late analysis to overwrite its retry', async () => {
+  it('ends a canceled report claim without allowing late analysis to overwrite its retry', async () => {
     const study = await unpreparedStudy();
     await pool.query(
       "UPDATE pbl_v3_studies SET state=jsonb_set(state,'{status}','\"completed\"') WHERE id=$1",
@@ -3921,7 +3921,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     });
   }, 30_000);
 
-  it.each(['succeeded', 'failed', 'cancelled'] as const)(
+  it.each(['succeeded', 'failed', 'canceled'] as const)(
     'reconciles an already persisted %s terminal frame without publishing it twice',
     async (status) => {
       const { study, sessionId } = await executionFixture();
@@ -4572,7 +4572,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await vi.waitFor(() => expect(release).toBeTypeOf('function'));
     try {
       await expireStalledTeachingTurns();
-      expect((await agents.getSession(sessionId))!.status).toBe('cancelled');
+      expect((await agents.getSession(sessionId))!.status).toBe('canceled');
     } finally {
       release();
       await locked;
@@ -5553,11 +5553,11 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       invoke(resumed, 'read_next_skill', { studentFeedback: 'Please start.' }),
     ).rejects.toThrow();
     await agents.finishSession(queued.sessionId, 'failure-worker', {
-      status: 'cancelled',
+      status: 'canceled',
       expectedAttempt: retried!.attempt,
     });
     expect((await learningView(principal, study.id)).roleRun).toMatchObject({
-      status: 'cancelled',
+      status: 'canceled',
       canRetry: true,
     });
   });
@@ -6121,7 +6121,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     },
     30000,
   );
-  it.each(['cancelled', 'takeover'] as const)(
+  it.each(['canceled', 'takeover'] as const)(
     'keeps a committed review waiting after %s before the display receipt, then accepts a real reply',
     async (interruption) => {
       const study = await freshStudy();
@@ -6150,9 +6150,9 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       await invoke(config, 'read_next_skill');
       await invoke(config, 'request_skill_review', { question: 'Explain the saved review.' });
       // No tool event or transcript receipt has been written: the binding is the durable fact.
-      if (interruption === 'cancelled') {
+      if (interruption === 'canceled') {
         await agents.finishSession(queued.sessionId, handle.workerId, {
-          status: 'cancelled',
+          status: 'canceled',
           expectedAttempt: meta!.attempt,
         });
         await study.send('retry');
@@ -10475,7 +10475,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await maintainStudy(store, fresh.id, principal.ownerId);
     expect(await agents.isCancelRequested(queued.sessionId)).toBe(true);
     await agents.finishSession(queued.sessionId, 'departure-ack-worker', {
-      status: 'cancelled',
+      status: 'canceled',
       expectedAttempt: claimed!.attempt,
     });
     await maintainStudy(store, fresh.id, principal.ownerId);
@@ -10507,7 +10507,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await stageExplicitCleanup(fresh.id);
     await maintainStudy(store, fresh.id, principal.ownerId);
     await agents.finishSession(queued.sessionId, 'acknowledged-worker', {
-      status: 'cancelled',
+      status: 'canceled',
       expectedAttempt: claim!.attempt,
     });
     await pool.query(
@@ -10648,10 +10648,10 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     const renewals = mocked.renewals.length;
     await maintainStudy(new LearningStore(pool), fresh.id, principal.ownerId);
     expect(mocked.renewals).toHaveLength(renewals);
-    expect((await agents.getSession(queued.sessionId))?.status).toBe('cancelled');
+    expect((await agents.getSession(queued.sessionId))?.status).toBe('canceled');
   });
 
-  it('allows a returning learner to stop cleanup and explicitly retry a cancelled turn', async () => {
+  it('allows a returning learner to stop cleanup and explicitly retry a canceled turn', async () => {
     const fresh = await freshStudy();
     const queued = (await fresh.send('chat')) as { sessionId: string };
     const claim = await agents.claimNextSession('return-worker', process.pid, {
@@ -10667,7 +10667,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await maintainStudy(new LearningStore(pool), fresh.id, principal.ownerId);
     expect((await agents.getSession(queued.sessionId))?.status).toBe('running');
     await agents.finishSession(queued.sessionId, 'return-worker', {
-      status: 'cancelled',
+      status: 'canceled',
       expectedAttempt: claim!.attempt,
     });
     await maintainStudy(store, fresh.id, principal.ownerId);
@@ -10680,7 +10680,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     expect((await store.get(fresh.id, principal.ownerId)).archive_discard).toBeNull();
   });
 
-  it('fences explicit release while the cancelled turn teaching mutex is held', async () => {
+  it('fences explicit release while the canceled turn teaching mutex is held', async () => {
     const fresh = await freshStudy();
     const queued = (await fresh.send('chat')) as { sessionId: string };
     await agents.claimNextSession('locked-worker', process.pid, {
@@ -10729,7 +10729,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
       await stageExplicitCleanup(fresh.id);
       await maintainStudy(store, fresh.id, principal.ownerId);
       await agents.finishSession(queued.sessionId, 'return-archive', {
-        status: 'cancelled',
+        status: 'canceled',
         expectedAttempt: claim!.attempt,
       });
       const row = await store.get(fresh.id, principal.ownerId);
@@ -10787,7 +10787,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await stageExplicitCleanup(fresh.id);
     await maintainStudy(store, fresh.id, principal.ownerId);
     await agents.finishSession(queued.sessionId, 'busy-delete', {
-      status: 'cancelled',
+      status: 'canceled',
       expectedAttempt: claim!.attempt,
     });
     await pool.query(
@@ -10921,7 +10921,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     await stageExplicitCleanup(fresh.id);
     await maintainStudy(store, fresh.id, principal.ownerId);
     await agents.finishSession(queued.sessionId, 'crossing-deadline', {
-      status: 'cancelled',
+      status: 'canceled',
       expectedAttempt: claim!.attempt,
     });
     await pool.query(
@@ -11009,7 +11009,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     }
   });
 
-  it('does not re-lease a forced-cancelled local run before its old setup settles', async () => {
+  it('does not re-lease a forced-canceled local run before its old setup settles', async () => {
     const fresh = await freshStudy();
     await fresh.send('checkpoint');
     const queued = (await fresh.send('chat')) as { sessionId: string };
@@ -11390,7 +11390,7 @@ describe.skipIf(!url)('PBL v3 teaching runtime with real PG', () => {
     expect(await environmentState(environmentId)).toBe('destroyed');
   });
 
-  it.each(['succeeded', 'failed', 'cancelled'] as const)(
+  it.each(['succeeded', 'failed', 'canceled'] as const)(
     'releases at the first pass after a %s turn ends past the learner idle deadline',
     async (status) => {
       const fresh = await freshStudy();

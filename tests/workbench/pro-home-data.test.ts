@@ -480,9 +480,9 @@ describe('awaiting an answer', () => {
     expect(sessionRowMark({ status: 'running', awaitingAnswer: true })).toBe('running');
     expect(sessionRowMark({ status: 'queued' })).toBe('queued');
     expect(sessionRowMark({ status: 'failed', awaitingAnswer: true })).toBe('awaiting');
-    expect(sessionRowMark({ status: 'cancelled', awaitingAnswer: true })).toBe('awaiting');
+    expect(sessionRowMark({ status: 'canceled', awaitingAnswer: true })).toBe('awaiting');
     expect(sessionRowMark({ status: 'failed' })).toBe('failed');
     expect(sessionRowMark({ status: 'succeeded' })).toBeNull();
-    expect(sessionRowMark({ status: 'cancelled' })).toBeNull();
+    expect(sessionRowMark({ status: 'canceled' })).toBeNull();
   });
 });

@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (!meta || meta.ownerId !== ownerId) {
       return new Response('Not found', { status: 404, headers: responseHeaders });
     }
-    if (meta.status === 'succeeded' || meta.status === 'failed' || meta.status === 'cancelled') {
+    if (meta.status === 'succeeded' || meta.status === 'failed' || meta.status === 'canceled') {
       return NextResponse.json(
         {
           code: 'SESSION_ALREADY_TERMINAL',

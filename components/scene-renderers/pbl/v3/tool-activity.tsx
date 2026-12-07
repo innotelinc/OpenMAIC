@@ -177,7 +177,7 @@ export function ToolActivity({ tools, t }: { tools: ToolPart[]; t: Translator })
     : tools.some((tool) => tool.status === 'failed')
       ? 'error'
       : tools.some((tool) => tool.status === 'interrupted')
-        ? 'cancelled'
+        ? 'canceled'
         : 'done';
   return (
     <div className={styles.toolGroup.group} data-open={open} data-testid="workbench-tool-group">
@@ -187,7 +187,7 @@ export function ToolActivity({ tools, t }: { tools: ToolPart[]; t: Translator })
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        <StatusDot status={status === 'cancelled' ? 'suspended' : status} />
+        <StatusDot status={status === 'canceled' ? 'suspended' : status} />
         <span className={styles.toolGroup.icon} aria-hidden="true">
           <List size={13} />
         </span>
@@ -197,7 +197,7 @@ export function ToolActivity({ tools, t }: { tools: ToolPart[]; t: Translator })
         <span className={styles.toolGroup.meta}>
           ·{' '}
           {t(
-            status === 'cancelled' ? 'pblV3.toolDetails.stopped' : `workbench.tool.group.${status}`,
+            status === 'canceled' ? 'pblV3.toolDetails.stopped' : `workbench.tool.group.${status}`,
           )}
         </span>
         <span className={styles.toolGroup.car} aria-hidden="true">

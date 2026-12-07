@@ -255,7 +255,7 @@ export type SessionStatus =
   | 'running'
   | 'succeeded'
   | 'failed'
-  | 'cancelled';
+  | 'canceled';
 
 /**
  * The base key of the LEGACY unbound course row (a v1 page checkpoint carried no
@@ -1718,7 +1718,9 @@ export function foldEvent(state: WorkbenchFold, event: WorkbenchEvent): Workbenc
       break;
     }
     case 'session_end': {
-      const status = (data.status as SessionStatus) ?? 'succeeded';
+      const reported = data.status as SessionStatus | 'cancelled' | undefined; // us-english-ignore
+      const status: SessionStatus =
+        reported === 'cancelled' ? 'canceled' : (reported ?? 'succeeded'); // us-english-ignore
       next.status = status;
       // A run ending is not a conversation ending. Success leaves no mark:
       // the next user bubble is the break. Cancel is a small centered note.
@@ -1753,7 +1755,7 @@ export function foldEvent(state: WorkbenchFold, event: WorkbenchEvent): Workbenc
         ];
         break;
       }
-      if (status === 'cancelled') {
+      if (status === 'canceled') {
         // Display backstop for the stop button. The runner aborts its in-flight
         // tool calls, so a well-behaved tool reports its own error and its card
         // settles through `tool_execution_end` like any other. Anything that
@@ -2129,15 +2131,15 @@ export function terminalStatusFromCancelError(error: unknown): SessionStatus | n
   if (!(error instanceof WorkbenchApiError) || error.status !== 409) return null;
   if (error.errorCode) {
     if (error.errorCode !== 'SESSION_ALREADY_TERMINAL') return null;
-    return error.terminalStatus === 'succeeded' ||
-      error.terminalStatus === 'failed' ||
-      error.terminalStatus === 'cancelled'
-      ? error.terminalStatus
-      : null;
+    const terminal = error.terminalStatus as SessionStatus | 'cancelled' | undefined; // us-english-ignore
+    if (terminal === 'succeeded' || terminal === 'failed' || terminal === 'canceled')
+      return terminal;
+    return terminal === 'cancelled' ? 'canceled' : null; // us-english-ignore
   }
   // Rolling-deploy compatibility with an older route that returned only text.
-  const match = /^session is already (succeeded|failed|cancelled)$/.exec(error.message);
-  return (match?.[1] as SessionStatus | undefined) ?? null;
+  const match = /^session is already (succeeded|failed|canceled|cancelled)$/.exec(error.message); // us-english-ignore
+  const legacy = match?.[1];
+  return legacy === 'cancelled' ? 'canceled' : ((legacy as SessionStatus | undefined) ?? null); // us-english-ignore
 }
 
 /** Handle a terminal cancel conflict; mutate only if its session is still attached. */

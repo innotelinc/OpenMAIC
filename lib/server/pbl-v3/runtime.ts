@@ -651,8 +651,8 @@ export async function commandStudy(
               meta.status,
               (await listAgentUserMessages(sessionStore, binding.session_id)).at(-1)?.seq,
             );
-          if (!binding || !meta || (!['failed', 'cancelled'].includes(meta.status) && !unclosed))
-            throw sandboxConflict('Only a failed or cancelled teaching turn can be retried.');
+          if (!binding || !meta || (!['failed', 'canceled'].includes(meta.status) && !unclosed))
+            throw sandboxConflict('Only a failed or canceled teaching turn can be retried.');
           await writeSessionGrant(
             db,
             { owner_id: row.owner_id, id: requireEnvironment(row) },
@@ -1074,7 +1074,7 @@ export async function learningView(
     );
     roleRun = {
       status: unclosed ? 'failed' : (meta?.status ?? 'missing'),
-      canRetry: !!meta && (unclosed || ['failed', 'cancelled'].includes(meta.status)),
+      canRetry: !!meta && (unclosed || ['failed', 'canceled'].includes(meta.status)),
       failureCode: meta?.status === 'failed' ? executionFailureCode(meta.error) : null,
       // Never expose raw provider errors, URLs, or credentials to the browser.
       failure: unclosed

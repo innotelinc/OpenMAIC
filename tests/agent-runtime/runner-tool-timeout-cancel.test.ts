@@ -10,7 +10,7 @@
  *   in the transcript at the configured bound, and the session keeps running
  *   and settles normally (the session does NOT die);
  * - a cancel request that lands while a tool is hung settles the session as
- *   `cancelled` promptly — without waiting for the tool to finish — and the
+ *   `canceled` promptly — without waiting for the tool to finish — and the
  *   abort signal is delivered to the tool's in-flight work;
  * - V3 teaching turns have no total duration, output or tool-count cap, while
  *   cancellation, shutdown, and lease-loss retain their meaning.
@@ -311,7 +311,7 @@ describe('runner: global tool-call execution bound', () => {
 });
 
 describe('runner: cancel of a hung tool', () => {
-  it('settles the session as cancelled promptly without waiting for the tool', async () => {
+  it('settles the session as canceled promptly without waiting for the tool', async () => {
     vi.useFakeTimers();
     // The tool budget is far beyond the test window: only the cancel can end
     // the call within it.
@@ -336,7 +336,7 @@ describe('runner: cancel of a hung tool', () => {
 
     // The user cancels while the tool is still hung. The runner observes the
     // cancel at its next checkpoint and the tool-call race settles on the
-    // abort signal — the session must reach `cancelled` within one poll
+    // abort signal — the session must reach `canceled` within one poll
     // interval, nowhere near the 60s tool budget.
     cancelRequested = true;
     await vi.advanceTimersByTimeAsync(5_000);
@@ -346,7 +346,7 @@ describe('runner: cancel of a hung tool', () => {
       SESSION_ID,
       WORKER_ID,
       expect.objectContaining({
-        status: 'cancelled',
+        status: 'canceled',
         resetAttempt: true,
         expectedAttempt: 1,
         consumeCancelRequestedAt: 123,
@@ -358,7 +358,7 @@ describe('runner: cancel of a hung tool', () => {
     expect(captured[0]?.aborted).toBe(true);
     // The hung tool's own promise never settled: the run ended on the cancel,
     // not on the tool.
-    expect(store.finishSession.mock.calls[0]?.[2]).toMatchObject({ status: 'cancelled' });
+    expect(store.finishSession.mock.calls[0]?.[2]).toMatchObject({ status: 'canceled' });
   });
 });
 
@@ -408,7 +408,7 @@ describe('runner: unbounded V3 teaching turns', () => {
         expect(store.finishSession).toHaveBeenCalledWith(
           meta.id,
           WORKER_ID,
-          expect.objectContaining({ status: 'cancelled' }),
+          expect.objectContaining({ status: 'canceled' }),
         );
       else expect(store.finishSession).not.toHaveBeenCalled();
       expect(ctx.running.size).toBe(0);

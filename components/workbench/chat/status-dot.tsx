@@ -32,7 +32,7 @@ export function normalizeStatusDot(status?: string): StatusDotKind {
     case 'connecting':
       return 'running';
     case 'suspended':
-    case 'cancelled':
+    case 'canceled':
       return 'suspended';
     default:
       return 'idle';

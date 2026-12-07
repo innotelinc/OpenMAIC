@@ -72,7 +72,7 @@ function AgentTurn({
   if (
     entry.parts.length &&
     !parts.length &&
-    !['running', 'failed', 'cancelled', 'interrupted'].includes(entry.status ?? '')
+    !['running', 'failed', 'canceled', 'interrupted'].includes(entry.status ?? '')
   )
     return null;
   return (
@@ -136,11 +136,11 @@ function AgentTurn({
         )}
         {entry.status === 'running' && !hasActiveIndicator && <WaitingBar t={t} />}
         {(entry.status === 'failed' ||
-          entry.status === 'cancelled' ||
+          entry.status === 'canceled' ||
           entry.status === 'interrupted') && (
           <p role="status" className="text-xs text-muted-foreground">
             {t(
-              `pblV3.run.${entry.status === 'cancelled' ? 'cancelled' : (entry.failure ?? 'unavailable')}`,
+              `pblV3.run.${entry.status === 'canceled' ? 'canceled' : (entry.failure ?? 'unavailable')}`,
             )}
           </p>
         )}

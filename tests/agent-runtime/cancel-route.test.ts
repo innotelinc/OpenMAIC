@@ -42,7 +42,7 @@ describe('POST agent session cancellation', () => {
     await expect(response.json()).resolves.toEqual({ id: 'session-1', cancelRequested: true });
   });
 
-  it.each(['succeeded', 'failed', 'cancelled'] as const)(
+  it.each(['succeeded', 'failed', 'canceled'] as const)(
     'returns a structured terminal conflict for %s',
     async (status) => {
       mocks.getSession.mockResolvedValue({ id: 'session-1', ownerId: 'owner-1', status });

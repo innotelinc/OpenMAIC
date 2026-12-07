@@ -329,6 +329,65 @@ WHERE s.id = pending.session_id AND s.open_question_seq IS NULL;
 `;
 
 /**
+ * Version 5: spell the terminal status `canceled`, the US form. The baseline
+ * constraint cannot be edited (its checksum is recorded on every database it
+ * ran on), so this drops it, rewrites the rows an earlier release settled with
+ * the old spelling, and installs the constraint over the new vocabulary. The
+ * constraint is installed `NOT VALID` and validated separately, as the other
+ * constraint migrations do, so its ACCESS EXCLUSIVE lock is released before
+ * PostgreSQL scans existing rows.
+ */
+const AGENT_SESSION_PG_CANCELED_STATUS_V5 = `
+ALTER TABLE agent_sessions
+  DROP CONSTRAINT IF EXISTS agent_sessions_status_known;
+
+ALTER TABLE agent_owner_session_events
+  DROP CONSTRAINT IF EXISTS agent_owner_session_events_status_known;
+
+UPDATE agent_sessions SET status = 'canceled' WHERE status = 'cancelled'; -- us-english-ignore — earlier releases wrote this spelling
+
+UPDATE agent_owner_session_events SET status = 'canceled' WHERE status = 'cancelled'; -- us-english-ignore — earlier releases wrote this spelling
+
+ALTER TABLE agent_sessions
+  ADD CONSTRAINT agent_sessions_status_known
+  CHECK (status IN ('queued','running','succeeded','failed','canceled'))
+  NOT VALID;
+
+ALTER TABLE agent_owner_session_events
+  ADD CONSTRAINT agent_owner_session_events_status_known
+  CHECK (status IS NULL OR status IN ('queued','running','succeeded','failed','canceled'))
+  NOT VALID;
+
+DO $agent_session_status_validation$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'agent_sessions'::regclass
+      AND conname = 'agent_sessions_status_known'
+      AND NOT convalidated
+  ) THEN
+    ALTER TABLE agent_sessions
+      VALIDATE CONSTRAINT agent_sessions_status_known;
+  END IF;
+END
+$agent_session_status_validation$;
+
+DO $agent_session_owner_status_validation$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'agent_owner_session_events'::regclass
+      AND conname = 'agent_owner_session_events_status_known'
+      AND NOT convalidated
+  ) THEN
+    ALTER TABLE agent_owner_session_events
+      VALIDATE CONSTRAINT agent_owner_session_events_status_known;
+  END IF;
+END
+$agent_session_owner_status_validation$;
+`;
+
+/**
  * The agent-session backend's migrations, for the default table names
  * (recorded under the store `agent-session`). Both run outside a transaction:
  * each constraint install must release its ACCESS EXCLUSIVE lock before the
@@ -356,6 +415,12 @@ export const AGENT_SESSION_PG_MIGRATIONS: SchemaMigrationSet = {
       name: 'open_question_seq',
       up: AGENT_SESSION_PG_OPEN_QUESTION_V4,
       transaction: true,
+    },
+    {
+      version: 5,
+      name: 'canceled_status',
+      up: AGENT_SESSION_PG_CANCELED_STATUS_V5,
+      transaction: false,
     },
   ],
 };
@@ -413,6 +478,8 @@ function renameTables(names: AgentSessionTableNames, sql: string): string {
     .replaceAll(`LOCK TABLE ${names.ownerEvents} IN`, `LOCK TABLE ${o} IN`)
     .replaceAll(`ALTER TABLE ${names.sessions}\n`, `ALTER TABLE ${s}\n`)
     .replaceAll(`ALTER TABLE ${names.ownerEvents}\n`, `ALTER TABLE ${o}\n`)
+    .replaceAll(`UPDATE ${names.ownerEvents} SET`, `UPDATE ${o} SET`)
+    .replaceAll(`UPDATE ${names.sessions} SET`, `UPDATE ${s} SET`)
     .replaceAll(`REFERENCES ${names.sessions}`, `REFERENCES ${s}`)
     .replaceAll(`ON ${names.sessions}`, `ON ${s}`)
     .replaceAll(`ON ${names.entries}`, `ON ${t}`)
@@ -854,7 +921,7 @@ export class PgAgentSessionStore
         // the user already canceled). Settle it as canceled under the same
         // lock the claim would have used, then keep scanning.
         if (previous.cancel_requested_at !== null && previous.cancel_requested_at !== undefined) {
-          await this.settleCancelledAtClaim(tx, candidate.id, now, previous.attempt);
+          await this.settleCanceledAtClaim(tx, candidate.id, now, previous.attempt);
           return null;
         }
         // PostgreSQL evaluates every SET expression from the locked pre-update
@@ -902,12 +969,12 @@ export class PgAgentSessionStore
   /**
    * Terminal bookkeeping for a cancel-requested session the claim scan just
    * encountered, mirroring what the runner's own cancel path does: the row
-   * settles as `cancelled` with the attempt reset and the cancel request
+   * settles as `canceled` with the attempt reset and the cancel request
    * cleared, the owner projection records the terminal status, and the event
    * log receives a `session_end` frame so the stream shows the terminal
    * transition even though no lease holder ever ran this attempt.
    */
-  private async settleCancelledAtClaim(
+  private async settleCanceledAtClaim(
     tx: Queryable,
     sessionId: string,
     now: number,
@@ -915,7 +982,7 @@ export class PgAgentSessionStore
   ): Promise<void> {
     const result = await tx.query<SessionRow>(
       `UPDATE ${this.table('sessions')}
-       SET status = 'cancelled', attempt = 0, error = NULL,
+       SET status = 'canceled', attempt = 0, error = NULL,
            lease_worker_id = NULL, lease_worker_pid = NULL, lease_heartbeat_at = NULL,
            cancel_requested_at = NULL, updated_at = now()
        WHERE id = $1 AND deleted_at IS NULL AND cancel_requested_at IS NOT NULL
@@ -925,14 +992,14 @@ export class PgAgentSessionStore
     const row = result.rows[0];
     if (!row) return;
     await this.appendProjection(
-      { type: 'session_status', sessionId, ts: now, status: 'cancelled', attempt: 0 },
+      { type: 'session_status', sessionId, ts: now, status: 'canceled', attempt: 0 },
       tx,
     );
     await this.insertEvent(tx, sessionId, {
       ts: now,
       attempt,
       type: AGENT_SESSION_LIFECYCLE.sessionEnd,
-      data: { status: 'cancelled' },
+      data: { status: 'canceled' },
     });
   }
 
@@ -1447,7 +1514,7 @@ export class PgAgentSessionStore
        SET status = 'queued', attempt = CASE WHEN $2::boolean THEN 0 ELSE attempt END,
            error = NULL, cancel_requested_at = NULL, updated_at = now()
        WHERE id = $1 AND deleted_at IS NULL
-         AND status IN ('succeeded', 'failed', 'cancelled') RETURNING attempt`,
+         AND status IN ('succeeded', 'failed', 'canceled') RETURNING attempt`,
       [sessionId, reset],
     );
     const row = result.rows[0];
@@ -1498,7 +1565,7 @@ export class PgAgentSessionStore
           [sessionId],
         );
         if (pending.rows[0])
-          await this.settleCancelledAtClaim(tx, sessionId, ts, Number(pending.rows[0].attempt));
+          await this.settleCanceledAtClaim(tx, sessionId, ts, Number(pending.rows[0].attempt));
       }
     });
   }

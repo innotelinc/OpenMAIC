@@ -347,7 +347,7 @@ function PBLV3WorkspaceContent({
     preparationFailed ||
     !!view?.lifecycleError ||
     reportOpen ||
-    !!(view?.roleRun && ['failed', 'missing', 'cancelled'].includes(view.roleRun.status));
+    !!(view?.roleRun && ['failed', 'missing', 'canceled'].includes(view.roleRun.status));
   const onboardingAvailable =
     layoutReady &&
     !!view &&

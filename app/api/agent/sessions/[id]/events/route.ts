@@ -177,7 +177,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
             event.type === LIFECYCLE.sessionEnd &&
             (data?.status === 'succeeded' ||
               data?.status === 'failed' ||
-              data?.status === 'cancelled');
+              data?.status === 'canceled' ||
+              data?.status === 'cancelled'); // us-english-ignore — earlier releases wrote this
           // A terminal session_end is normally the last frame. Any later
           // durable frame proves activity resumed (usually user_message then
           // session_start/session_resumed), so polling switches both ways.

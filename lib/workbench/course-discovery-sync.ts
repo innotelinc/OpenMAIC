@@ -116,7 +116,7 @@ export function useGeneratedCourseDiscoverySync({
   }, [pageCount, reload, sessionId, stageId, status]);
 
   useEffect(() => {
-    const terminal = status === 'succeeded' || status === 'failed' || status === 'cancelled';
+    const terminal = status === 'succeeded' || status === 'failed' || status === 'canceled';
     if (!terminal) {
       terminalRef.current = false;
       return;

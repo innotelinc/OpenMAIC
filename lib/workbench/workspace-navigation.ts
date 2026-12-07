@@ -30,8 +30,8 @@ export function presentWorkspaceSession(
       return { labelKey: 'workspace.sessionStatus.succeeded', tone: 'idle' };
     case 'failed':
       return { labelKey: 'workspace.sessionStatus.failed', tone: 'error' };
-    case 'cancelled':
-      return { labelKey: 'workspace.sessionStatus.cancelled', tone: 'idle' };
+    case 'canceled':
+      return { labelKey: 'workspace.sessionStatus.canceled', tone: 'idle' };
   }
 }
 

@@ -133,12 +133,12 @@ async function renewDeferredStudy(
       `SELECT 1 FROM sandbox_commands WHERE environment_id=$1 AND purpose IS DISTINCT FROM 'application' AND (
          ((result_json IS NULL OR result_json->>'state' IN ('starting','running','unknown'))
            AND created_at >= $2)
-         -- 'cancelled' is the spelling an earlier release wrote into result_json, so the scan keeps
+         -- 'cancelled' is the spelling an earlier release wrote into result_json, so the scan keeps -- us-english-ignore
          -- matching those rows.
          OR (result_json->>'state' IN ('exited','failed','canceled','cancelled','timed_out') AND updated_at >= $3)) -- us-english-ignore
        UNION ALL
        SELECT 1 FROM pbl_v3_roles r JOIN agent_sessions a ON a.id=r.session_id
-         WHERE r.study_id=$4 AND a.status IN ('succeeded','failed','cancelled') AND a.updated_at >= $3
+         WHERE r.study_id=$4 AND a.status IN ('succeeded','failed','canceled') AND a.updated_at >= $3
        LIMIT 1`,
       [
         environmentId,

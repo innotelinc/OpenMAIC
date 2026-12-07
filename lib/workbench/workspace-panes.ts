@@ -302,12 +302,12 @@ export type PaneSessionStatus =
   | 'running'
   | 'succeeded'
   | 'failed'
-  | 'cancelled';
+  | 'canceled';
 
 const TERMINAL_SESSION_STATUSES: ReadonlySet<PaneSessionStatus> = new Set([
   'succeeded',
   'failed',
-  'cancelled',
+  'canceled',
 ]);
 
 /**

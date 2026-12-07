@@ -252,7 +252,7 @@ export function runAgentSessionStoreContract(
           maxAttempts: 3,
         }),
       ).resolves.toBeNull();
-      expect(await store.getSession('session-1')).toMatchObject({ status: 'cancelled' });
+      expect(await store.getSession('session-1')).toMatchObject({ status: 'canceled' });
     });
 
     async function lastStatusSummary(store: AgentSessionContractStore) {
@@ -308,11 +308,11 @@ export function runAgentSessionStoreContract(
       // it was asked is still the open one.
       await store.requestCancel('session-1', { settle: true });
       expect(await store.getSession('session-1')).toMatchObject({
-        status: 'cancelled',
+        status: 'canceled',
         awaitingAnswer: true,
       });
       expect(await lastStatusSummary(store)).toMatchObject({
-        status: 'cancelled',
+        status: 'canceled',
         awaitingAnswer: true,
       });
     });
@@ -604,7 +604,7 @@ export function runAgentSessionStoreContract(
         await store.requestCancel('session-1', { settle: true });
         await store.requestCancel('session-1', { settle: true });
         expect(await store.getSession('session-1')).toMatchObject({
-          status: 'cancelled',
+          status: 'canceled',
           attempt: 0,
         });
         expect((await store.getSession('session-1'))?.lease).toBeUndefined();
@@ -658,7 +658,7 @@ export function runAgentSessionStoreContract(
 
       await expect(
         store.finishSession('session-1', 'worker-a', {
-          status: 'cancelled',
+          status: 'canceled',
           resetAttempt: true,
           expectedAttempt: 1,
           consumeCancelRequestedAt: firstRequest!,
@@ -674,7 +674,7 @@ export function runAgentSessionStoreContract(
       expect(await store.isCancelRequested('session-1')).toBe(true);
     });
 
-    test('settles a cancel-requested queued session as cancelled on claim, never leasing it', async () => {
+    test('settles a cancel-requested queued session as canceled on claim, never leasing it', async () => {
       const store = makeStore();
       await store.createSession(makeAgentSessionInput());
       await store.requestCancel('session-1');
@@ -689,18 +689,18 @@ export function runAgentSessionStoreContract(
       expect(claim).toBeNull();
 
       const meta = await store.getSession('session-1');
-      expect(meta).toMatchObject({ status: 'cancelled', attempt: 0 });
+      expect(meta).toMatchObject({ status: 'canceled', attempt: 0 });
       expect(meta?.lease).toBeUndefined();
       expect(await store.isCancelRequested('session-1')).toBe(false);
       // The event log carries the terminal frame and the owner projection
       // records the terminal status, exactly like the runner's cancel path.
       const events = await store.readEventsAfter('session-1', 0);
       expect(events.at(-1)).toMatchObject({ type: AGENT_SESSION_LIFECYCLE.sessionEnd });
-      expect((events.at(-1)?.data as { status?: unknown } | undefined)?.status).toBe('cancelled');
+      expect((events.at(-1)?.data as { status?: unknown } | undefined)?.status).toBe('canceled');
       const projection = await store.readAfter('owner-a', BigInt(0));
       expect(projection.at(-1)).toMatchObject({
         type: 'session_status',
-        status: 'cancelled',
+        status: 'canceled',
         attempt: 0,
       });
     });

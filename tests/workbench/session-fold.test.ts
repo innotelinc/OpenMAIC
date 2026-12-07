@@ -185,10 +185,15 @@ describe('lifecycle events', () => {
     expect(state.chat.filter((n) => n.kind === 'boundary')).toHaveLength(0);
   });
 
-  it('session_end cancelled is a quiet caption, not a ruled section', () => {
-    const state = foldAll([ev('session_end', { status: 'cancelled' })]);
-    expect(state.status).toBe('cancelled');
+  it('session_end canceled is a quiet caption, not a ruled section', () => {
+    const state = foldAll([ev('session_end', { status: 'canceled' })]);
+    expect(state.status).toBe('canceled');
     expect(state.chat[0]).toMatchObject({ kind: 'boundary', text: '本轮生成已停止' });
+  });
+
+  it('maps the legacy spelling onto canceled on replay', () => {
+    const state = foldAll([ev('session_end', { status: 'cancelled' })]); // us-english-ignore — earlier releases wrote this
+    expect(state.status).toBe('canceled');
   });
 
   it('a follow-up session_resumed restarts the run without a chat row', () => {
@@ -1031,7 +1036,7 @@ describe('an answer ends with the classrooms it touched', () => {
     expect(cardsOf(state)).toEqual([['stage-a', 'stage-b']]);
   });
 
-  it('flushes an interrupted answer’s classrooms when the repaired run ends cancelled', () => {
+  it('flushes an interrupted answer’s classrooms when the repaired run ends canceled', () => {
     // A server restart parks the run (`session_interrupted`), the next instance
     // resumes it (`session_resumed`), and the stop lands before pi closes the
     // answer (`session_end` canceled) — so no `agent_end` ever drains the
@@ -1051,7 +1056,7 @@ describe('an answer ends with the classrooms it touched', () => {
       }),
       ev('session_interrupted', { reason: 'lease lost' }),
       ev('session_resumed', { reason: 'crash', repairedToolCalls: [] }),
-      ev('session_end', { status: 'cancelled' }),
+      ev('session_end', { status: 'canceled' }),
     ]);
     const courses = state.chat.filter((n) => n.kind === 'course');
     expect(courses).toHaveLength(1);
@@ -1327,14 +1332,14 @@ describe('user_question (the ask_user card)', () => {
     expect(cards[1]?.questionAnswered).toBeUndefined();
   });
 
-  it('a cancelled or failed run does NOT answer the question', () => {
+  it('a canceled or failed run does NOT answer the question', () => {
     // Only a user message is an answer. A run that died with the question on
     // screen leaves it clickable — that is exactly the state the user is in.
-    const cancelled = foldAll([
+    const canceled = foldAll([
       question({ question: '继续吗？', options: [{ id: 'y', label: '继续' }] }),
-      ev('session_end', { status: 'cancelled' }),
+      ev('session_end', { status: 'canceled' }),
     ]);
-    expect(cancelled.chat.find((n) => n.kind === 'question')?.questionAnswered).toBeUndefined();
+    expect(canceled.chat.find((n) => n.kind === 'question')?.questionAnswered).toBeUndefined();
   });
 
   it('a re-emitted identical question keeps ONE live card', () => {
@@ -1634,7 +1639,7 @@ describe('session_resumed with repairedToolCalls', () => {
   });
 });
 
-describe('session_end cancelled settles the tools left in flight', () => {
+describe('session_end canceled settles the tools left in flight', () => {
   // The runner aborts its in-flight calls, so a well-behaved tool reports its
   // own error and its card settles through `tool_execution_end`. This is the
   // display backstop for everything else: a tool that ignores the signal, or a
@@ -1649,7 +1654,7 @@ describe('session_end cancelled settles the tools left in flight', () => {
         args: { order: 3 },
       }),
       ev('tool_execution_start', { toolCallId: 'also-open', toolName: 'web_search', args: {} }),
-      ev('session_end', { status: 'cancelled' }),
+      ev('session_end', { status: 'canceled' }),
     ]);
     for (const id of ['in-flight', 'also-open']) {
       const card = state.chat.find((n) => n.toolCallId === id);
@@ -1662,7 +1667,7 @@ describe('session_end cancelled settles the tools left in flight', () => {
     // The caption still closes the run, and stays last.
     const rows = contentOf(state);
     expect(rows[rows.length - 1]).toMatchObject({ kind: 'boundary', text: '本轮生成已停止' });
-    expect(state.status).toBe('cancelled');
+    expect(state.status).toBe('canceled');
   });
 
   it('leaves a card that already reported its own abort error alone', () => {
@@ -1677,7 +1682,7 @@ describe('session_end cancelled settles the tools left in flight', () => {
         result: { content: [{ type: 'text', text: 'aborted by signal' }] },
         isError: true,
       }),
-      ev('session_end', { status: 'cancelled' }),
+      ev('session_end', { status: 'canceled' }),
     ]);
     const card = state.chat.find((n) => n.toolCallId === 'tc1');
     expect(card).toMatchObject({ toolState: 'failed', toolResultText: 'aborted by signal' });
@@ -1696,7 +1701,7 @@ describe('session_end cancelled settles the tools left in flight', () => {
         result: { content: [{ type: 'text', text: 'persisted' }], details: { order: 1 } },
         isError: false,
       }),
-      ev('session_end', { status: 'cancelled' }),
+      ev('session_end', { status: 'canceled' }),
     ]);
     expect(state.chat.find((n) => n.toolCallId === 'done1')).toMatchObject({
       toolState: 'done',
@@ -1718,7 +1723,7 @@ describe('session_end cancelled settles the tools left in flight', () => {
     const events = [
       ev('session_start', { prompt: 'p' }),
       ev('tool_execution_start', { toolCallId: 'tc1', toolName: 'web_search', args: {} }),
-      ev('session_end', { status: 'cancelled' }),
+      ev('session_end', { status: 'canceled' }),
     ];
     const live = foldAll(events);
     // A cold replay of the same prefix (what a reconnect or a reopened

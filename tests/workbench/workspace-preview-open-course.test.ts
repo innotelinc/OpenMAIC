@@ -17,7 +17,7 @@ interface MockSessionRow {
   readonly createdAt?: number;
   readonly title?: string | null;
   readonly prompt?: string;
-  readonly status?: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
+  readonly status?: 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled';
 }
 
 const mocks = vi.hoisted(() => ({
@@ -68,7 +68,7 @@ const mocks = vi.hoisted(() => ({
       | 'running'
       | 'succeeded'
       | 'failed'
-      | 'cancelled',
+      | 'canceled',
     attached: false,
     generationOpen: false,
     waitingKey: null as string | null,

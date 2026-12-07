@@ -70,7 +70,7 @@ export interface LearningView {
   messages: { role: 'user' | 'assistant'; text: string }[];
   needsOpening?: boolean;
   roleRun: {
-    status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'missing';
+    status: 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled' | 'missing';
     failure: import('./conversation').LearningRunFailure | null;
     failureCode?: import('@/lib/agent/runtime/request-failure').ExecutionFailureCode | null;
     canRetry: boolean;

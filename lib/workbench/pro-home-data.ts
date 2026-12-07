@@ -13,7 +13,7 @@ export interface ProHomeSessionItem {
    * fallback derived from `prompt` — see `lib/workbench/session-title`.
    */
   readonly title?: string | null;
-  readonly status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
+  readonly status: 'queued' | 'running' | 'succeeded' | 'failed' | 'canceled';
   /** Started beside an existing course (the session's durable flag); absent on older rows. */
   readonly existingCourse?: boolean;
   /**

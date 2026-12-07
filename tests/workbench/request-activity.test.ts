@@ -43,7 +43,7 @@ describe('the current request in the real conversation', () => {
   it('is never produced during a replay, and settles with the run', () => {
     expect(requestTrack([user, waiting], 'running', true)).toBeNull();
     const answered: ChatNode[] = [user, { key: 'a', kind: 'assistant', text: 'answer' }];
-    for (const status of ['succeeded', 'failed', 'cancelled', 'idle'] as const)
+    for (const status of ['succeeded', 'failed', 'canceled', 'idle'] as const)
       expect(requestTrack(answered, status, false)?.live).toBe(false);
   });
 

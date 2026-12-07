@@ -21,7 +21,7 @@ import {
 import type { SessionStatus } from '@/lib/workbench/session-store';
 
 const LIVE: SessionStatus[] = ['connecting', 'queued', 'running'];
-const TERMINAL: SessionStatus[] = ['succeeded', 'failed', 'cancelled'];
+const TERMINAL: SessionStatus[] = ['succeeded', 'failed', 'canceled'];
 
 describe('isComposerLive', () => {
   it('the fold live statuses show STOP with or without a pending send', () => {
@@ -76,7 +76,7 @@ describe('shouldDropPendingSend', () => {
     expect(
       shouldDropPendingSend({
         pendingSend: true,
-        status: 'cancelled',
+        status: 'canceled',
         startedStatus: 'succeeded',
       }),
     ).toBe(true);
@@ -117,7 +117,7 @@ describe('shouldDropPendingStop', () => {
     }
   });
 
-  it('lifts on any terminal status, not just cancelled', () => {
+  it('lifts on any terminal status, not just canceled', () => {
     // canceled is the normal answer; succeeded/failed mean the run reached the
     // finish line first, which is a correction to show, not an error to report.
     for (const status of TERMINAL) {

@@ -188,7 +188,7 @@ describe('EditDock lasso availability', () => {
     // `agentOwnsPaneCourse` releases ownership on a terminal status, so the old
     // gate made the lasso vanish exactly when the user sat down to edit the deck
     // the agent had just built.
-    for (const status of ['succeeded', 'failed', 'cancelled'] as const) {
+    for (const status of ['succeeded', 'failed', 'canceled'] as const) {
       const host = await renderDock({ status });
       expect(
         host.querySelector('[data-testid="element-ref-arm"]'),

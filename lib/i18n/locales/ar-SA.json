@@ -2437,7 +2437,7 @@
       "running": "Running",
       "succeeded": "Ready",
       "failed": "Needs attention",
-      "cancelled": "Stopped",
+      "canceled": "Stopped",
       "awaitingAnswer": "بانتظار إجابتك"
     },
     "backToWorkspace": "Back to workspace",
@@ -2981,7 +2981,7 @@
       "authentication": "The teaching model could not authenticate. Check the model configuration before retrying.",
       "timeout": "The teaching response timed out. You can retry this turn.",
       "unavailable": "The teaching response could not finish. Please retry shortly.",
-      "cancelled": "This teaching turn was cancelled. Retry it or send a new message.",
+      "canceled": "This teaching turn was cancelled. Retry it or send a new message.",
       "missing": "The teaching session is unavailable. Send a message to restart this review step; your learning progress is preserved."
     },
     "learningPath": "Learning path",

@@ -984,7 +984,7 @@ test('requires a current matching snapshot only for entry and prioritizes real f
   fixture.workbench.revision = fixture.view.revision;
   await fixture.publish();
   await expect(tour(page)).toBeVisible();
-  for (const status of ['failed', 'missing', 'cancelled'] as const) {
+  for (const status of ['failed', 'missing', 'canceled'] as const) {
     fixture.view.roleRun = { status, failure: null, canRetry: true };
     fixture.view.revision++;
     await fixture.publish();

@@ -689,17 +689,25 @@ describe('student conversation projection', () => {
       status: 'running',
       parts: [],
     });
-    history.push(event(3, 'session_end', { status: 'cancelled', error: 'SECRET' }));
+    history.push(event(3, 'session_end', { status: 'canceled', error: 'SECRET' }));
     const queued = projectConversation(history, 'mentor', true, 'queued');
-    expect(queued.map((p) => p.status)).toEqual([undefined, 'cancelled', 'running']);
+    expect(queued.map((p) => p.status)).toEqual([undefined, 'canceled', 'running']);
     history.push(
       event(4, 'session_start', {}, 2),
       event(5, 'message_end', message('Retry reply'), 2),
       event(6, 'session_end', { status: 'succeeded' }, 2),
     );
     const replay = projectConversation(history, 'mentor', false);
-    expect(replay.map((p) => p.status)).toEqual([undefined, 'cancelled', 'succeeded']);
+    expect(replay.map((p) => p.status)).toEqual([undefined, 'canceled', 'succeeded']);
     expect(JSON.stringify(replay)).not.toContain('SECRET');
+  });
+  it('maps the legacy spelling in a replay onto canceled', () => {
+    const history = [
+      event(1, 'user_message', { text: 'Explain' }),
+      event(2, 'session_start', {}),
+      event(3, 'session_end', { status: 'cancelled' }), // us-english-ignore — earlier releases wrote this
+    ];
+    expect(projectConversation(history, 'mentor', false)[1]?.status).toBe('canceled');
   });
   it('preserves full structured tool inputs, outputs and skill content', () => {
     const result = (value: unknown) => ({

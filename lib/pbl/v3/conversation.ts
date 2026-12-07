@@ -17,7 +17,7 @@ export interface LearningConversationEntry {
   inputId?: number;
   /** Learner send command, used to reconcile its local acknowledgement with HTTP/SSE. */
   commandId?: string;
-  status?: 'running' | 'succeeded' | 'failed' | 'cancelled' | 'interrupted';
+  status?: 'running' | 'succeeded' | 'failed' | 'canceled' | 'interrupted';
   failure?: LearningRunFailure;
   omitted?: boolean;
   speaker: 'user' | AgentRole;
@@ -216,7 +216,7 @@ export function deduplicateHandoffs(entries: readonly LearningConversationEntry[
       !parts.length &&
       !entry.boundary &&
       !entry.omitted &&
-      !['running', 'cancelled', 'interrupted'].includes(entry.status ?? '')
+      !['running', 'canceled', 'interrupted'].includes(entry.status ?? '')
     )
       return [];
     return [{ ...entry, parts }];

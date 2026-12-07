@@ -18,7 +18,7 @@ export function TeachingRunNotice({
   onRetry: () => void;
 }) {
   const { t } = useI18n();
-  if (!run || !['failed', 'cancelled', 'missing'].includes(run.status)) return null;
+  if (!run || !['failed', 'canceled', 'missing'].includes(run.status)) return null;
   return (
     <aside role="alert" className="pbl-recovery-notice" aria-busy={retrying}>
       <span className="pbl-recovery-icon" aria-hidden="true">

@@ -28,7 +28,7 @@ describe('workspace navigation projection', () => {
 
   it('renders terminal sessions as idle rather than pretending a run is active', () => {
     expect(presentWorkspaceSession('succeeded').tone).toBe('idle');
-    expect(presentWorkspaceSession('cancelled').tone).toBe('idle');
+    expect(presentWorkspaceSession('canceled').tone).toBe('idle');
   });
 
   it('names a locale key rather than baked-in copy, so the rail can be translated', () => {
@@ -38,7 +38,7 @@ describe('workspace navigation projection', () => {
       'running',
       'succeeded',
       'failed',
-      'cancelled',
+      'canceled',
     ] as const) {
       expect(presentWorkspaceSession(status).labelKey).toBe(`workspace.sessionStatus.${status}`);
     }

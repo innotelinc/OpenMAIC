@@ -491,6 +491,54 @@ FROM (
   GROUP BY question.session_id
 ) pending
 WHERE s.id = pending.session_id AND s.open_question_seq IS NULL;
+
+ALTER TABLE agent_sessions
+  DROP CONSTRAINT IF EXISTS agent_sessions_status_known;
+
+ALTER TABLE agent_owner_session_events
+  DROP CONSTRAINT IF EXISTS agent_owner_session_events_status_known;
+
+UPDATE agent_sessions SET status = 'canceled' WHERE status = 'cancelled'; -- us-english-ignore — earlier releases wrote this spelling
+
+UPDATE agent_owner_session_events SET status = 'canceled' WHERE status = 'cancelled'; -- us-english-ignore — earlier releases wrote this spelling
+
+ALTER TABLE agent_sessions
+  ADD CONSTRAINT agent_sessions_status_known
+  CHECK (status IN ('queued','running','succeeded','failed','canceled'))
+  NOT VALID;
+
+ALTER TABLE agent_owner_session_events
+  ADD CONSTRAINT agent_owner_session_events_status_known
+  CHECK (status IS NULL OR status IN ('queued','running','succeeded','failed','canceled'))
+  NOT VALID;
+
+DO $agent_session_status_validation$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'agent_sessions'::regclass
+      AND conname = 'agent_sessions_status_known'
+      AND NOT convalidated
+  ) THEN
+    ALTER TABLE agent_sessions
+      VALIDATE CONSTRAINT agent_sessions_status_known;
+  END IF;
+END
+$agent_session_status_validation$;
+
+DO $agent_session_owner_status_validation$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'agent_owner_session_events'::regclass
+      AND conname = 'agent_owner_session_events_status_known'
+      AND NOT convalidated
+  ) THEN
+    ALTER TABLE agent_owner_session_events
+      VALIDATE CONSTRAINT agent_owner_session_events_status_known;
+  END IF;
+END
+$agent_session_owner_status_validation$;
 `;
 
 const EXPECTED_USER_SKILL_PG_SCHEMA = `
@@ -930,9 +978,17 @@ describe.each(schemas)('$name is a pinned contract', ({ name, actual, expected, 
       const openQuestionBackfill =
         /^UPDATE agent_sessions s\s+SET open_question_seq = pending\.seq\s/.test(sql) &&
         /AND s\.open_question_seq IS NULL$/.test(sql);
+      // The status-spelling migration drops each status constraint before
+      // re-adding it NOT VALID, so the drop/add pair replays cleanly, and its
+      // two rewrites match no rows once the legacy spelling is gone.
+      const statusSpellingMigration =
+        /^ALTER TABLE [a-z0-9_]+\s+DROP CONSTRAINT IF EXISTS [a-z0-9_]+$/.test(sql) ||
+        /^ALTER TABLE [a-z0-9_]+\s+ADD CONSTRAINT [a-z0-9_]+[\s\S]*NOT VALID$/.test(sql) ||
+        /^UPDATE [a-z0-9_]+ SET status = 'canceled' WHERE status = 'cancelled'/.test(sql); // us-english-ignore
       expect(
         /^CREATE (TABLE|INDEX|UNIQUE INDEX) IF NOT EXISTS /.test(sql) ||
           openQuestionBackfill ||
+          statusSpellingMigration ||
           /^ALTER TABLE [a-z_]+\s+ADD COLUMN IF NOT EXISTS /.test(sql) ||
           localConstraintMigration ||
           constraintValidation ||

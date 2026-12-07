@@ -10,7 +10,7 @@ heartbeats are not evidence of model-request progress or failure.
 | `running` | Model/tool work, including waiting for upstream response; protect the environment. |
 | `succeeded` | This execution ended; normal learner-inactivity/archive rules apply. Stage completion is a separate teaching receipt. |
 | `failed` | Execution ended unsuccessfully; normal learner-inactivity/archive rules apply. Preserve progress and allow retry. |
-| `cancelled` | Execution ended after explicit cancellation; normal archive rules apply. |
+| `canceled` | Execution ended after explicit cancellation; normal archive rules apply. |
 
 ## Request failures
 
@@ -61,7 +61,7 @@ window is 30 minutes, configurable via `OPENMAIC_PBL_IDLE_TIMEOUT_MS`, measured
 from the last real learner input. Environment release requires **both** that
 inactivity and no queued/running Agent. Execution completion is not learner
 activity and grants no further reading window: once the turn is `succeeded`,
-`failed` or `cancelled` past the idle deadline, the next pass checkpoints and
+`failed` or `canceled` past the idle deadline, the next pass checkpoints and
 releases. Work that stays silent is ended by the watchdog below (15 minutes
 without execution progress), so departed silent work releases after at most
 the later of the two windows plus the scan cadence. Existing collection,
@@ -80,7 +80,7 @@ course or its resources.
 
 Release and replacement preparation never write `agent_sessions` or role
 bindings: the same session ids keep their status and error. A `failed` or
-`cancelled` turn remains retryable after the learner returns and `prepare`
+`canceled` turn remains retryable after the learner returns and `prepare`
 restores the checkpoint. When a restore rewinds progress, turns that finished
 before it keep their own verdict instead of reading as unfinished. A committed
 release reports the environment as not ready to passive views before deletion
@@ -122,7 +122,7 @@ Once the last progress is at least 15 minutes old, the next successful scan:
    already terminal state cannot be overwritten.
 2. Commits `failed` with `AGENT_EXECUTION_IDLE_TIMEOUT`, clears the worker lease
    and revokes the session grant in the same transaction. An explicit pending
-   cancellation retains `cancelled` semantics. If this turn/attempt already has
+   cancellation retains `canceled` semantics. If this turn/attempt already has
    a durable `session_end`, reconcile that existing verdict instead of publishing
    a contradictory duplicate. Explicit retry records a control-only admission
    marker, so reused attempt numbers cannot select an earlier turn's terminal.

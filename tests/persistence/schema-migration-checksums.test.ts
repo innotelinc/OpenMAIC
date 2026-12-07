@@ -180,6 +180,13 @@ const SHIPPED: readonly (readonly [
     '857da1dbde2235b46e7a94e7c93ec59c217f7b8a9df6571027d5ae00c9fab96f',
   ],
   [
+    'agent-session',
+    5,
+    'canceled_status',
+    false,
+    '4dad1d6b2fab842a638706e4515ee0a7b1f31e569292f117560c50c08ef0499f',
+  ],
+  [
     'agent-session-material',
     1,
     'baseline',

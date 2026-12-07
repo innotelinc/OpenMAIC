@@ -56,7 +56,7 @@ const SearchChatsParams = Type.Object({
       Type.Literal('running'),
       Type.Literal('succeeded'),
       Type.Literal('failed'),
-      Type.Literal('cancelled'),
+      Type.Literal('canceled'),
     ]),
   ),
   offset: Type.Optional(Type.Integer({ minimum: 0 })),

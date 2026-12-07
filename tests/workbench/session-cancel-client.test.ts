@@ -7,6 +7,7 @@ import {
   useWorkbenchStore,
   WorkbenchApiError,
 } from '@/lib/workbench/session-store';
+import type { SessionStatus } from '@/lib/workbench/session-store';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -14,7 +15,7 @@ afterEach(() => {
 });
 
 describe('cancelWorkbenchSession terminal conflict recovery', () => {
-  it.each(['succeeded', 'failed', 'cancelled'] as const)(
+  it.each(['succeeded', 'failed', 'canceled'] as const)(
     'preserves 409 and recognizes an already-%s session',
     async (status) => {
       vi.stubGlobal(
@@ -54,10 +55,21 @@ describe('cancelWorkbenchSession terminal conflict recovery', () => {
     expect(terminalStatusFromCancelError(new Error('session is already succeeded'))).toBeNull();
   });
 
-  it('falls back to the legacy 409 message when the structured code is absent', () => {
+  it('maps a legacy terminal conflict spelling onto canceled', () => {
+    const legacy = 'cancelled'; // us-english-ignore — earlier releases wrote this
     expect(
-      terminalStatusFromCancelError(new WorkbenchApiError('session is already cancelled', 409)),
-    ).toBe('cancelled');
+      terminalStatusFromCancelError(new WorkbenchApiError(`session is already ${legacy}`, 409)),
+    ).toBe('canceled');
+    expect(
+      terminalStatusFromCancelError(
+        new WorkbenchApiError(
+          'conflict',
+          409,
+          'SESSION_ALREADY_TERMINAL',
+          legacy as unknown as SessionStatus,
+        ),
+      ),
+    ).toBe('canceled');
   });
 
   it('does not let a late conflict from session A overwrite attached session B', () => {

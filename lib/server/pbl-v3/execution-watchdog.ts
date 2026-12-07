@@ -129,12 +129,15 @@ export async function expireStalledTeachingTurns(): Promise<void> {
         const recorded =
           terminalStatus === 'succeeded' ||
           terminalStatus === 'failed' ||
-          terminalStatus === 'cancelled';
+          terminalStatus === 'canceled' ||
+          terminalStatus === 'cancelled'; // us-english-ignore — earlier releases wrote this
         const status = recorded
-          ? terminalStatus
+          ? terminalStatus === 'succeeded' || terminalStatus === 'failed'
+            ? terminalStatus
+            : 'canceled'
           : session.cancel_requested_at == null
             ? 'failed'
-            : 'cancelled';
+            : 'canceled';
         const error = recorded
           ? typeof terminal?.error === 'string'
             ? terminal.error.replaceAll('\0', '')

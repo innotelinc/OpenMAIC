@@ -146,7 +146,7 @@ export async function teachingRunnerConfig(input: {
       }
     : null;
   const assertActive = (signal: AbortSignal) => {
-    if (signal.aborted) throw new Error('Teaching run cancelled.');
+    if (signal.aborted) throw new Error('Teaching run canceled.');
   };
   const buildFence = (signal: AbortSignal) => async (db: PoolClient) => {
     assertActive(signal);

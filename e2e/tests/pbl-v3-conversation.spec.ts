@@ -1127,11 +1127,11 @@ test('PBL conversation stays in the host classroom through expansion, scene navi
   await expect(conversation.getByText('A completed explanation', { exact: true })).toHaveCount(1);
   await expect(conversation.getByText('A partial explanation', { exact: true })).toHaveCount(0);
   await expect(conversation.getByTestId('workbench-waiting-bar')).toHaveCount(1);
-  finished.status = 'cancelled';
+  finished.status = 'canceled';
   view.busy = false;
   view.activitySequence++;
   await page.getByRole('button', { name: 'Refresh progress', exact: true }).click();
-  await expect(conversation.getByRole('status')).toContainText('This teaching turn was cancelled.');
+  await expect(conversation.getByRole('status')).toContainText('This teaching turn was canceled.');
   await expect(conversation.getByTestId('workbench-waiting-bar')).toHaveCount(0);
   finished.status = 'failed';
   finished.failure = 'timeout';

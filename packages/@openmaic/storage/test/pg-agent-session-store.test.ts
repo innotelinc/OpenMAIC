@@ -939,10 +939,10 @@ describe('PgAgentSessionStore with PGlite', () => {
     expect(indexNames).not.toContain('spec_session_entries_type_idx');
   });
 
-  test('settles a cancel-requested stale-running session as cancelled on claim, never attempt N+1', async () => {
+  test('settles a cancel-requested stale-running session as canceled on claim, never attempt N+1', async () => {
     // The incident shape: a worker dies mid-run with the cancel request set;
     // after the restart the claim scan must NOT re-lease the session for
-    // attempt 2 — it settles the pending cancel as `cancelled` instead.
+    // attempt 2 — it settles the pending cancel as `canceled` instead.
     let now = 1_000_000;
     const clocked = new PgAgentSessionStore(db, {
       ...optionsFor(db),
@@ -965,12 +965,12 @@ describe('PgAgentSessionStore with PGlite', () => {
     expect(retry).toBeNull();
 
     const meta = await clocked.getSession('session-1');
-    expect(meta).toMatchObject({ status: 'cancelled', attempt: 0 });
+    expect(meta).toMatchObject({ status: 'canceled', attempt: 0 });
     expect(meta?.lease).toBeUndefined();
     expect(await clocked.isCancelRequested('session-1')).toBe(false);
     const events = await clocked.readEventsAfter('session-1', 0);
     expect(events.at(-1)).toMatchObject({ type: AGENT_SESSION_LIFECYCLE.sessionEnd });
-    expect((events.at(-1)?.data as { status?: unknown } | undefined)?.status).toBe('cancelled');
+    expect((events.at(-1)?.data as { status?: unknown } | undefined)?.status).toBe('canceled');
   });
 
   test('claim scan settles a cancel-requested session and still claims the next queued one', async () => {
@@ -997,7 +997,7 @@ describe('PgAgentSessionStore with PGlite', () => {
     });
     // The scan keeps going after settling the cancel-requested candidate.
     expect(claim?.id).toBe('session-next');
-    expect(await clocked.getSession('session-cancel')).toMatchObject({ status: 'cancelled' });
+    expect(await clocked.getSession('session-cancel')).toMatchObject({ status: 'canceled' });
   });
 
   test('onSessionEventAppended fires inside the append transaction for every writer role', async () => {

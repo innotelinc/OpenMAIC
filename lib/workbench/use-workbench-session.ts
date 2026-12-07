@@ -158,7 +158,7 @@ export function useWorkbenchStream(sessionId: string | null): void {
             meta.status === 'running' ||
             meta.status === 'succeeded' ||
             meta.status === 'failed' ||
-            meta.status === 'cancelled'
+            meta.status === 'canceled'
               ? meta.status
               : undefined;
           const detailTitle = typeof meta.title === 'string' && meta.title ? meta.title : null;

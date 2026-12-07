@@ -247,7 +247,7 @@ describe('agentOwnsPaneCourse compatibility predicate', () => {
   });
 
   it('releases the relationship in every terminal state', () => {
-    for (const status of ['succeeded', 'failed', 'cancelled'] as const) {
+    for (const status of ['succeeded', 'failed', 'canceled'] as const) {
       expect(own({ status }), status).toBe(false);
       expect(
         own({ status, stageLinkStageIds: ['stage-a'], sessionStageId: 'stage-a' }),
