@@ -201,6 +201,9 @@ beforeAll(async () => {
 afterEach(async () => {
   __setAssetIdFactoryForTesting(null);
   await Promise.all(stores.splice(0).map((store) => store.close()));
+  // Each test opens its own namespace, and each namespace pins a Postgres WASM
+  // image; keeping them for the whole file exhausts memory and kills the run.
+  await server.closeNamespaces();
 });
 
 afterAll(async () => {
@@ -628,13 +631,27 @@ describe('asset HTTP handler contract', () => {
   });
 
   test.each([
-    ['name smuggled in a quoted filename', 'form-data; filename="x; name=meta; y"'],
-    ['unterminated quote', 'form-data; name="meta'],
-    ['trailing text after a quote', 'form-data; name="meta"junk'],
-    ['continuation parameter', 'form-data; name=meta; name*0=bytes'],
-    ['non-ASCII separator', 'form-data;\u00a0name=meta'],
-    ['bare LF in a quoted filename', 'form-data; name=meta; filename="a\nb"'],
-  ] as const)('platform parser rejects %s', async (_label, metaDisposition) => {
+    [
+      'name smuggled in a quoted filename',
+      'form-data; filename="x; name=meta; y"',
+      ['malformed multipart body'],
+    ],
+    ['unterminated quote', 'form-data; name="meta', ['malformed multipart body']],
+    // Some Node versions parse this leniently, drop the trailing text and yield
+    // a filename-less field, so the part fails the file-shape check instead.
+    [
+      'trailing text after a quote',
+      'form-data; name="meta"junk',
+      ['malformed multipart body', 'the meta part must be sent as a file'],
+    ],
+    ['continuation parameter', 'form-data; name=meta; name*0=bytes', ['malformed multipart body']],
+    ['non-ASCII separator', 'form-data;\u00a0name=meta', ['malformed multipart body']],
+    [
+      'bare LF in a quoted filename',
+      'form-data; name=meta; filename="a\nb"',
+      ['malformed multipart body'],
+    ],
+  ] as const)('platform parser rejects %s', async (_label, metaDisposition, reasons) => {
     const boundary = 'asset-test-boundary';
     const body = Buffer.concat([
       Buffer.from(
@@ -655,12 +672,13 @@ describe('asset HTTP handler contract', () => {
       body,
     });
     expect(response.status).toBe(400);
-    expect(JSON.parse(response.body.toString())).toEqual({
-      error: {
-        code: 'VALIDATION_FAILED',
-        message: '@openmaic/storage: malformed multipart body',
-      },
-    });
+    const rejection = JSON.parse(response.body.toString()) as {
+      error: { code: string; message: string };
+    };
+    expect(rejection.error.code).toBe('VALIDATION_FAILED');
+    expect(reasons.map((reason) => `@openmaic/storage: ${reason}`)).toContain(
+      rejection.error.message,
+    );
   });
 
   test('rejects a meta part without filename as text-decoded data', async () => {

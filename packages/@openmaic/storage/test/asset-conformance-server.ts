@@ -21,6 +21,13 @@ import {
 export interface AssetConformanceServer {
   baseUrl: string;
   fetch: typeof globalThis.fetch;
+  /**
+   * Close every namespace's database. Each namespace pins its own Postgres
+   * WASM image (about 200 MB that `close` cannot hand back to the OS), so a
+   * suite that mints a fresh namespace per test has to release them between
+   * tests rather than at the end of the file.
+   */
+  closeNamespaces(): Promise<void>;
   close(): Promise<void>;
 }
 
@@ -92,6 +99,12 @@ export async function startAssetConformanceServer(
     return state;
   };
 
+  const closeNamespaces = async (): Promise<void> => {
+    const open = [...states.values()];
+    states.clear();
+    await Promise.all(open.map((state) => state.db.close()));
+  };
+
   const server: Server = createServer((req, res) => {
     const state = stateFor(req);
     void state.ready.then(
@@ -121,11 +134,12 @@ export async function startAssetConformanceServer(
   return {
     baseUrl: `http://127.0.0.1:${address.port}`,
     fetch: globalThis.fetch.bind(globalThis),
+    closeNamespaces,
     close: async () => {
       await new Promise<void>((resolve, reject) => {
         server.close((error) => (error ? reject(error) : resolve()));
       });
-      await Promise.all([...states.values()].map((state) => state.db.close()));
+      await closeNamespaces();
     },
   };
 }
