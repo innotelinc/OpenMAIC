@@ -149,6 +149,74 @@ describe('schema migrations with PGlite', () => {
     expect((await db.query('SELECT 1 FROM agent_owner_session_events')).rows).toHaveLength(1);
   });
 
+  test('migration 5 rewrites the legacy cancel spelling in both status columns', async () => {
+    // Stop at the baseline: it is the vocabulary a live database held before
+    // version 5, so the seed needs no constraint bypass. Only the old spelling
+    // is storable here, which is exactly what the upgrade has to repair.
+    await applySchemaMigrations(db, {
+      store: 'agent-session',
+      migrations: [AGENT_SESSION_PG_MIGRATIONS.migrations[0]!],
+    });
+    await db.query(
+      `INSERT INTO agent_sessions (id, owner_id, prompt, stage_id, status)
+       VALUES ('stopped', 'owner-a', 'p', 'stage', 'cancelled'), -- us-english-ignore — the vocabulary being migrated
+              ('running', 'owner-a', 'p', 'stage', 'running'),
+              ('done', 'owner-b', 'p', 'stage', 'succeeded')`,
+    );
+    await db.query(
+      `INSERT INTO agent_owner_session_events
+         (owner_id, id, ts, session_id, type, status, attempt, data)
+       VALUES ('owner-a', 1, 1, 'stopped', 'session_status', 'cancelled', 1, '{}'::jsonb), -- us-english-ignore — the vocabulary being migrated
+              ('owner-a', 2, 2, 'running', 'session_status', NULL, 1, '{}'::jsonb)`,
+    );
+
+    await ensureAgentSessionSchema(db);
+
+    const sessions = await db.query<{ id: string; status: string }>(
+      `SELECT id, status FROM agent_sessions ORDER BY id`,
+    );
+    expect(sessions.rows).toEqual([
+      { id: 'done', status: 'succeeded' },
+      { id: 'running', status: 'running' },
+      { id: 'stopped', status: 'canceled' },
+    ]);
+    // The projection keeps its status in a column, so the rewrite covers the
+    // whole payload; a null status (a non-status event) stays null.
+    const ownerStatuses = await db.query<{ status: string | null }>(
+      `SELECT status FROM agent_owner_session_events ORDER BY id`,
+    );
+    expect(ownerStatuses.rows.map((row) => row.status)).toEqual(['canceled', null]);
+
+    // Both constraints were installed over the new vocabulary and validated:
+    // the upgrade does not leave a NOT VALID constraint behind.
+    const constraints = await db.query<{ conname: string; convalidated: boolean }>(
+      `SELECT conname, convalidated FROM pg_constraint
+        WHERE conrelid = 'agent_sessions'::regclass
+          AND conname = 'agent_sessions_status_known'
+       UNION ALL
+       SELECT conname, convalidated FROM pg_constraint
+        WHERE conrelid = 'agent_owner_session_events'::regclass
+          AND conname = 'agent_owner_session_events_status_known'
+       ORDER BY conname`,
+    );
+    expect(constraints.rows).toEqual([
+      { conname: 'agent_owner_session_events_status_known', convalidated: true },
+      { conname: 'agent_sessions_status_known', convalidated: true },
+    ]);
+
+    // The migrated tables refuse the old spelling and accept the new one.
+    await expect(
+      db.query(`UPDATE agent_sessions SET status = 'cancelled' WHERE id = 'running'`), // us-english-ignore — asserted to be rejected
+    ).rejects.toThrow(/agent_sessions_status_known/);
+    await expect(
+      db.query(
+        `UPDATE agent_owner_session_events SET status = 'cancelled' -- us-english-ignore — asserted to be rejected
+          WHERE owner_id = 'owner-a' AND id = 2`,
+      ),
+    ).rejects.toThrow(/agent_owner_session_events_status_known/);
+    await db.query(`UPDATE agent_sessions SET status = 'canceled' WHERE id = 'running'`);
+  });
+
   test('a one-time migration runs exactly once across restarts', async () => {
     const runs = vi.fn(async (queryable: MigrationQueryable) => {
       await queryable.query('INSERT INTO probe_runs DEFAULT VALUES');
